@@ -86,6 +86,16 @@ export default defineConfig({
         "effect/avoid-ts-ignore": "error",
         // Effect.all and Effect.forEach default to sequential. Name that choice at the call.
         "effect/require-effect-concurrency": "error",
+        // Effect.ignore followed by Effect.as drops a value the next call puts back.
+        "effect/no-effect-ignore-then-as": "error",
+        // yield* ref, deferred, fiber, and latch were removed in Effect v4.
+        "effect/avoid-yield-ref": "error",
+        // let inside a Layer or Context.Service factory hides fiber-visible state.
+        "effect/avoid-mutable-state": "error",
+        // Context.Tag, Effect.Service, and ServiceMap were removed. Use Context.Service.
+        "effect/context-tag-extends": "error",
+        // Option.match that returns [] or [value] is Arr.getSomes or Array.fromOption.
+        "effect/prefer-array-fromoption-over-option-match-empty": "error",
       },
     },
     {
