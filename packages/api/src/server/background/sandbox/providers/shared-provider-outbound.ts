@@ -1,3 +1,4 @@
+import * as Arr from "effect/Array"
 import * as Effect from "effect/Effect"
 import * as Match from "effect/Match"
 import * as Option from "effect/Option"
@@ -49,9 +50,7 @@ export const resolveSharedProviderOutboundHosts = Effect.fn(
     () => CLOUDFLARE_AI_GATEWAY_PROVIDER_NATIVE_HOST,
   )
 
-  return [litellmHost, cloudflareHost, cloudflareProviderNativeHost].flatMap((host) =>
-    Option.match(host, { onNone: () => [], onSome: (value) => [value] }),
-  )
+  return Arr.getSomes([litellmHost, cloudflareHost, cloudflareProviderNativeHost])
 })
 
 export interface SharedProviderCredential {

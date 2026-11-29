@@ -11,6 +11,7 @@ import {
   type Tool,
 } from "@modelcontextprotocol/sdk/types.js"
 import { runEffectPromise } from "../lib/effect-promise"
+import * as Arr from "effect/Array"
 import * as Match from "effect/Match"
 import * as Option from "effect/Option"
 import * as Schema from "effect/Schema"
@@ -82,11 +83,8 @@ function requireAllSourcesAvailable(
     Match.orElse(() => undefined),
   )
 
-  return requestedSourceIds.flatMap((sourceId) =>
-    Option.match(Option.fromNullishOr(sourceById.get(sourceId)), {
-      onNone: () => [],
-      onSome: (source) => [source],
-    }),
+  return Arr.getSomes(
+    requestedSourceIds.map((sourceId) => Option.fromNullishOr(sourceById.get(sourceId))),
   )
 }
 

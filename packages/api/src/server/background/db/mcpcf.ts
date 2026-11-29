@@ -1,3 +1,4 @@
+import * as Arr from "effect/Array"
 import * as Effect from "effect/Effect"
 import * as Match from "effect/Match"
 import * as Option from "effect/Option"
@@ -601,14 +602,7 @@ export class McpcfRegistryStore {
       concurrency: "unbounded",
     })
 
-    return serverOptions
-      .flatMap((server) =>
-        Option.match(server, {
-          onNone: () => [],
-          onSome: (record) => [record],
-        }),
-      )
-      .sort((left, right) => left.label.localeCompare(right.label))
+    return Arr.getSomes(serverOptions).sort((left, right) => left.label.localeCompare(right.label))
   })
 
   listAvailableServers = Effect.fn("db.mcpcf.listAvailableServers")(function* (
@@ -652,12 +646,7 @@ export class McpcfRegistryStore {
       concurrency: "unbounded",
     })
 
-    return serverOptions.flatMap((server) =>
-      Option.match(server, {
-        onNone: () => [],
-        onSome: (record) => [record],
-      }),
-    )
+    return Arr.getSomes(serverOptions)
   })
 
   listAvailableServersByIds = Effect.fn("db.mcpcf.listAvailableServersByIds")(function* (

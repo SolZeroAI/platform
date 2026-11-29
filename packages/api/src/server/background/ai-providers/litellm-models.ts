@@ -1,4 +1,5 @@
 import type { ReasoningEffort } from "@solzero/shared"
+import * as Arr from "effect/Array"
 import * as Match from "effect/Match"
 import * as Option from "effect/Option"
 import * as P from "effect/Predicate"
@@ -126,11 +127,10 @@ function readAdapter(value: unknown): Option.Option<LitellmAiSdkAdapter> {
 
 function readAdapterOverrides(value: unknown): Record<string, LitellmAiSdkAdapter> {
   return Object.fromEntries(
-    Object.entries(asRecord(value)).flatMap(([modelId, adapter]) =>
-      Option.match(readAdapter(adapter), {
-        onNone: () => [],
-        onSome: (normalized) => [[modelId, normalized] as const],
-      }),
+    Arr.getSomes(
+      Object.entries(asRecord(value)).map(([modelId, adapter]) =>
+        Option.map(readAdapter(adapter), (normalized) => [modelId, normalized] as const),
+      ),
     ),
   )
 }
@@ -454,11 +454,13 @@ export function normalizeModelInfoResponse(
   )
 
   const models = Object.fromEntries(
-    data.flatMap((entry) =>
-      Option.match(normalizeModelInfoEntry(entry, config.adapterOverrides, now), {
-        onNone: () => [],
-        onSome: (model) => [[model.id, model] as const],
-      }),
+    Arr.getSomes(
+      data.map((entry) =>
+        Option.map(
+          normalizeModelInfoEntry(entry, config.adapterOverrides, now),
+          (model) => [model.id, model] as const,
+        ),
+      ),
     ),
   )
 

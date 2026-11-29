@@ -1,3 +1,4 @@
+import * as Arr from "effect/Array"
 import * as Effect from "effect/Effect"
 import * as Match from "effect/Match"
 import * as Option from "effect/Option"
@@ -37,13 +38,7 @@ function booleanValue(value: unknown): boolean {
 function stringArrayValue(value: unknown): string[] {
   return Option.match(Option.filter(Option.some(value), Array.isArray), {
     onNone: () => [],
-    onSome: (items) =>
-      items.flatMap((item) =>
-        Option.match(stringValue(item), {
-          onNone: () => [],
-          onSome: (resolved) => [resolved],
-        }),
-      ),
+    onSome: (items) => Arr.getSomes(items.map((item) => stringValue(item))),
   })
 }
 

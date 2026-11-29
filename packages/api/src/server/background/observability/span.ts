@@ -1,3 +1,4 @@
+import * as Arr from "effect/Array"
 import * as Cause from "effect/Cause"
 import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
@@ -16,11 +17,13 @@ export type SpanAttributeInput = Record<string, SpanAttributeValue | null | unde
 
 export function spanAttributeInput(fields: Record<string, unknown>): SpanAttributeInput {
   return Object.fromEntries(
-    Object.entries(fields).flatMap(([key, value]) =>
-      Option.match(spanAttributeValue(value), {
-        onNone: (): Array<[string, SpanAttributeValue]> => [],
-        onSome: (attribute) => [[key, attribute]],
-      }),
+    Arr.getSomes(
+      Object.entries(fields).map(([key, value]) =>
+        Option.map(spanAttributeValue(value), (attribute): [string, SpanAttributeValue] => [
+          key,
+          attribute,
+        ]),
+      ),
     ),
   )
 }
@@ -43,11 +46,13 @@ export function setCloudflareSpanAttributes(
 
 export function toSpanAttributes(fields: SpanAttributeInput): Record<string, SpanAttributeValue> {
   return Object.fromEntries(
-    Object.entries(fields).flatMap(([key, value]) =>
-      Option.match(spanAttributeValue(value), {
-        onNone: (): Array<[string, string | number | boolean]> => [],
-        onSome: (attribute) => [[key, attribute]],
-      }),
+    Arr.getSomes(
+      Object.entries(fields).map(([key, value]) =>
+        Option.map(spanAttributeValue(value), (attribute): [string, SpanAttributeValue] => [
+          key,
+          attribute,
+        ]),
+      ),
     ),
   )
 }

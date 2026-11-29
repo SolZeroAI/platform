@@ -1,3 +1,4 @@
+import * as Arr from "effect/Array"
 import * as Effect from "effect/Effect"
 import * as Match from "effect/Match"
 import * as Option from "effect/Option"
@@ -38,11 +39,10 @@ function stringRecord(value: unknown): Record<string, string> {
   )
 
   return Object.fromEntries(
-    Object.entries(record).flatMap(([key, recordValue]) =>
-      Option.match(stringValue(recordValue), {
-        onNone: () => [],
-        onSome: (resolved) => [[key, resolved] as const],
-      }),
+    Arr.getSomes(
+      Object.entries(record).map(([key, recordValue]) =>
+        Option.map(stringValue(recordValue), (resolved) => [key, resolved] as const),
+      ),
     ),
   )
 }
