@@ -87,86 +87,74 @@ export function getWorkflowSaveChangeSummary(
     return previousEdge ? formatJson(previousEdge) !== formatJson(edge) : false
   })
 
-  if (addedNodes.length > 0) {
-    for (const node of addedNodes) {
+  for (const node of addedNodes) {
+    changes.push(
+      createWorkflowSaveChange(
+        `Add node "${formatWorkflowNodeLabel(node)}"`,
+        [
+          `Type: ${formatWorkflowNodeType(node)}`,
+          `ID: ${node.id}`,
+          ...getWorkflowNodeOptionDetails("Options", node.options),
+          `Position: ${formatWorkflowPosition(node.position)}`,
+        ],
+        getWorkflowNodeSaveChangeSubject(node),
+      ),
+    )
+  }
+
+  for (const node of removedNodes) {
+    changes.push(
+      createWorkflowSaveChange(
+        `Remove node "${formatWorkflowNodeLabel(node)}"`,
+        [
+          `Type: ${formatWorkflowNodeType(node)}`,
+          `ID: ${node.id}`,
+          `Position: ${formatWorkflowPosition(node.position)}`,
+        ],
+        getWorkflowNodeSaveChangeSubject(node),
+        "deleted",
+      ),
+    )
+  }
+
+  for (const node of changedNodes) {
+    const previousNode = previousNodes.get(node.id)
+
+    if (previousNode) {
       changes.push(
         createWorkflowSaveChange(
-          `Add node "${formatWorkflowNodeLabel(node)}"`,
-          [
-            `Type: ${formatWorkflowNodeType(node)}`,
-            `ID: ${node.id}`,
-            ...getWorkflowNodeOptionDetails("Options", node.options),
-            `Position: ${formatWorkflowPosition(node.position)}`,
-          ],
+          `Update node "${formatWorkflowNodeLabel(node)}"`,
+          getWorkflowNodeChangeDetails(previousNode, node),
           getWorkflowNodeSaveChangeSubject(node),
         ),
       )
     }
   }
 
-  if (removedNodes.length > 0) {
-    for (const node of removedNodes) {
+  for (const edge of addedEdges) {
+    changes.push(
+      createWorkflowSaveChange("Add connection", [formatWorkflowConnection(edge, nextManifest)]),
+    )
+  }
+
+  for (const edge of removedEdges) {
+    changes.push(
+      createWorkflowSaveChange("Remove connection", [
+        formatWorkflowConnection(edge, previousManifest),
+      ]),
+    )
+  }
+
+  for (const edge of changedEdges) {
+    const previousEdge = previousEdges.get(edge.id)
+
+    if (previousEdge) {
       changes.push(
         createWorkflowSaveChange(
-          `Remove node "${formatWorkflowNodeLabel(node)}"`,
-          [
-            `Type: ${formatWorkflowNodeType(node)}`,
-            `ID: ${node.id}`,
-            `Position: ${formatWorkflowPosition(node.position)}`,
-          ],
-          getWorkflowNodeSaveChangeSubject(node),
-          "deleted",
+          "Update connection",
+          getWorkflowEdgeChangeDetails(previousEdge, edge, previousManifest, nextManifest),
         ),
       )
-    }
-  }
-
-  if (changedNodes.length > 0) {
-    for (const node of changedNodes) {
-      const previousNode = previousNodes.get(node.id)
-
-      if (previousNode) {
-        changes.push(
-          createWorkflowSaveChange(
-            `Update node "${formatWorkflowNodeLabel(node)}"`,
-            getWorkflowNodeChangeDetails(previousNode, node),
-            getWorkflowNodeSaveChangeSubject(node),
-          ),
-        )
-      }
-    }
-  }
-
-  if (addedEdges.length > 0) {
-    for (const edge of addedEdges) {
-      changes.push(
-        createWorkflowSaveChange("Add connection", [formatWorkflowConnection(edge, nextManifest)]),
-      )
-    }
-  }
-
-  if (removedEdges.length > 0) {
-    for (const edge of removedEdges) {
-      changes.push(
-        createWorkflowSaveChange("Remove connection", [
-          formatWorkflowConnection(edge, previousManifest),
-        ]),
-      )
-    }
-  }
-
-  if (changedEdges.length > 0) {
-    for (const edge of changedEdges) {
-      const previousEdge = previousEdges.get(edge.id)
-
-      if (previousEdge) {
-        changes.push(
-          createWorkflowSaveChange(
-            "Update connection",
-            getWorkflowEdgeChangeDetails(previousEdge, edge, previousManifest, nextManifest),
-          ),
-        )
-      }
     }
   }
 
