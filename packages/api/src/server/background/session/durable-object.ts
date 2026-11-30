@@ -500,6 +500,7 @@ export class SessionDO extends DurableObject<Env> {
 
 // The install*Bindings calls below add the split-out methods to the prototype. This open
 // interface types them until the session Durable Object methods are typed in place.
+// oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- The index signature types methods that install*Bindings adds on the prototype. Declaring each method on the class is a separate change.
 export interface SessionDO {
   [key: string]: any
 }

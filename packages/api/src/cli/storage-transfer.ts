@@ -569,14 +569,12 @@ export async function validateStorageArchive(
             for (const cell of row) {
               const decoded = decodePortableValue(cell)
 
-              if (
-                !(
-                  decoded === null ||
-                  typeof decoded === "string" ||
-                  (typeof decoded === "number" && Number.isFinite(decoded)) ||
-                  decoded instanceof ArrayBuffer
-                )
-              )
+              if (!(
+                decoded === null ||
+                typeof decoded === "string" ||
+                (typeof decoded === "number" && Number.isFinite(decoded)) ||
+                decoded instanceof ArrayBuffer
+              ))
                 throw new StorageTransferError("Invalid SQL cell.")
             }
           }
