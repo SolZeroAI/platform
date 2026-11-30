@@ -34,10 +34,10 @@
     "typecheck": "tsrs --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@alchemy.run/cloudflare": "2.0.0-beta.87",
-    "@alchemy.run/planetscale": "2.0.0-beta.87",
+    "@alchemy.run/cloudflare": "2.0.0-beta.85",
+    "@alchemy.run/planetscale": "2.0.0-beta.85",
     "@solzero/shared": "workspace:*",
-    "alchemy": "2.0.0-beta.87",
+    "alchemy": "2.0.0-beta.85",
     "alchemy-planetscale-logical-db": "2.2.0",
     "dotenv": "^17.4.2",
     "effect": "4.1.7",
