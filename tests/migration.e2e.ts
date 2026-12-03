@@ -22,10 +22,11 @@ describe("offline migration contracts", { platforms: ["tools"] }, () => {
           new Promise<{ status: number | null; stdout: string; stderr: string }>(
             (accept, reject) => {
               const child = spawn(
-                process.execPath,
+                "nub",
                 [
-                  "--import",
-                  import.meta.resolve("tsx"),
+                  "--silent",
+                  "exec",
+                  "tsx",
                   resolve("scripts/copy-d1-to-planetscale.ts"),
                   "--source-sqlite",
                   dump,

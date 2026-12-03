@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs"
 import { resolve } from "node:path"
 import { DatabaseSync } from "node:sqlite"
-import { fork } from "node:child_process"
+import { spawn } from "node:child_process"
 import { once } from "node:events"
 import postgres from "postgres"
 import { drizzle } from "drizzle-orm/postgres-js"
@@ -22,10 +22,13 @@ export async function withMigrationDatabases<T>(
 ): Promise<T> {
   const source = new DatabaseSync(":memory:")
 
-  const child = fork(resolve("tests/support/postgres-fixture.ts"), [], {
-    execArgv: ["--import", import.meta.resolve("tsx")],
-    stdio: ["ignore", "ignore", "ignore", "ipc"],
-  })
+  const child = spawn(
+    "nub",
+    ["--silent", "exec", "tsx", resolve("tests/support/postgres-fixture.ts")],
+    {
+      stdio: ["ignore", "ignore", "ignore", "ipc"],
+    },
+  )
 
   const closed = once(child, "exit")
 

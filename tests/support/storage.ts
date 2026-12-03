@@ -1,4 +1,4 @@
-import { fork } from "node:child_process"
+import { spawn } from "node:child_process"
 import { once } from "node:events"
 import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
@@ -18,10 +18,11 @@ export async function withStorageFixture<T>(
 ): Promise<T> {
   const directory = await mkdtemp(join(tmpdir(), "solzero-storage-"))
 
-  const child = fork(resolve("tests/support/storage-fixture.ts"), [kind], {
-    execArgv: ["--import", import.meta.resolve("tsx")],
-    stdio: ["ignore", "ignore", "ignore", "ipc"],
-  })
+  const child = spawn(
+    "nub",
+    ["--silent", "exec", "tsx", resolve("tests/support/storage-fixture.ts"), kind],
+    { stdio: ["ignore", "ignore", "ignore", "ipc"] },
+  )
 
   const closed = once(child, "exit")
 

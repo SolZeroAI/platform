@@ -1,13 +1,12 @@
 import { spawnSync, type SpawnSyncReturns } from "node:child_process"
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
-import { join, resolve } from "node:path"
+import { dirname, join, resolve } from "node:path"
 import { tmpdir } from "node:os"
 import { parse } from "jsonc-parser"
 import { resolveS0Config, s0ActiveSecretReferences, type S0ResolvedConfig } from "@solzero/shared"
 
 const repoRoot = process.cwd()
 const scriptPath = resolve(repoRoot, "scripts/s0-config.ts")
-const loader = import.meta.resolve("tsx")
 
 export function exampleDeploymentConfig(): S0ResolvedConfig {
   return resolveS0Config(
@@ -48,10 +47,17 @@ export function withConfigFixture(
     run({
       varsPath: join(configDirectory, ".pre.vars"),
       run: (args, env = {}) =>
-        spawnSync(process.execPath, ["--import", loader, scriptPath, ...args], {
+        spawnSync("nub", ["--silent", scriptPath, ...args], {
           cwd: directory,
           encoding: "utf8",
-          env: { ...process.env, ...emptySecrets, ...env, S0_CONFIG_PROFILE: "fixture" },
+          env: {
+            ...process.env,
+            ...emptySecrets,
+            ...env,
+            // The fixture cwd is outside the repo. Put the runner's Node first so Nub uses that binary.
+            PATH: `${dirname(process.execPath)}:${process.env.PATH ?? ""}`,
+            S0_CONFIG_PROFILE: "fixture",
+          },
         }),
       writePre: (text) => writeFileSync(join(configDirectory, "fixture-pre.config.jsonc"), text),
     })

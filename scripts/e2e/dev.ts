@@ -33,6 +33,76 @@ function removeContainers() {
     docker(["image", "rm", "-f", image])
 }
 
+interface ProcessRow {
+  pid: number
+  ppid: number
+  pgid: number
+}
+
+function processRows(): ProcessRow[] {
+  const result = spawnSync("ps", ["-ax", "-o", "pid=,ppid=,pgid="], { encoding: "utf8" })
+
+  if (result.status !== 0) return []
+
+  return result.stdout.split("\n").flatMap((line) => {
+    const [pid, ppid, pgid] = line.trim().split(/\s+/).map(Number)
+
+    if (!pid || Number.isNaN(ppid) || !pgid) return []
+
+    return [{ pid, ppid, pgid }]
+  })
+}
+
+// Nub and Alchemy place the dev server, its sidecar, and workerd in separate
+// process groups. One signal has to reach every group in that tree.
+function devTree(root: number) {
+  const rows = processRows()
+  const byPid = new Map(rows.map((row) => [row.pid, row]))
+  const children = new Map<number, number[]>()
+
+  for (const row of rows) {
+    const list = children.get(row.ppid)
+
+    if (list) list.push(row.pid)
+    else children.set(row.ppid, [row.pid])
+  }
+
+  const ownGroup = byPid.get(process.pid)?.pgid
+  const groups = new Set<number>()
+  const seen = new Set<number>()
+  const pending = [root]
+
+  while (pending.length > 0) {
+    const pid = pending.pop()
+
+    if (pid === undefined || seen.has(pid)) continue
+
+    seen.add(pid)
+    const group = byPid.get(pid)?.pgid
+
+    if (group && group > 1 && group !== ownGroup) groups.add(group)
+
+    const kids = children.get(pid)
+
+    if (kids) pending.push(...kids)
+  }
+
+  let alive = false
+
+  for (const pid of seen) {
+    try {
+      process.kill(pid, 0)
+      alive = true
+      break
+    } catch (error) {
+      // SAFETY: process.kill rejects with a Node ErrnoException, and ESRCH means that pid is gone.
+      if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error
+    }
+  }
+
+  return { groups: groups.size > 0 ? [...groups] : [root], alive }
+}
+
 await mkdir(stack, { recursive: true, mode: 0o700 })
 
 writeFileSync(
@@ -67,7 +137,7 @@ try {
   }
 
   // The e2e profile answers model calls inside the Worker, so local alchemy dev needs no deploy token.
-  // Alchemy selects Bun when npm_execpath contains "bun", which the Nub binary path can match.
+  // Alchemy starts Bun when npm_execpath's basename starts with "bun". Drop it so Nub cannot hand Alchemy to Bun.
   const { CLOUDFLARE_API_TOKEN: deployToken, npm_execpath: _execPath, ...env } = appEnvironment
 
   // Live AI Search is explicitly enabled by an isolated profile. Its native remote binding
@@ -78,12 +148,12 @@ try {
     env.CLOUDFLARE_API_TOKEN = deployToken
   }
 
-  // Alchemy dev leads its own process group, so one signal stops its workerd and watch children.
+  // Run Alchemy through `nub exec tsx`. `--stage dev` stays explicit, and Alchemy reads this run's isolated vars file.
   const child = spawn(
-    process.execPath,
+    "nub",
     [
-      "--import",
-      resolve(repo, "node_modules/tsx/dist/loader.mjs"),
+      "exec",
+      "tsx",
       resolve(repo, "packages/infra/node_modules/alchemy/bin/cli.js"),
       "dev",
       resolve(repo, "packages/infra/alchemy.run.ts"),
@@ -95,17 +165,26 @@ try {
     { cwd: stack, env, stdio: "inherit", detached: true },
   )
 
-  const signalGroup = (signal: NodeJS.Signals | 0) => {
-    try {
-      process.kill(-child.pid!, signal)
+  const signalTree = (signal: NodeJS.Signals | 0) => {
+    if (!child.pid) return false
 
-      return true
-    } catch (error) {
-      // SAFETY: process.kill rejects with a Node ErrnoException, and ESRCH means the group already exited.
-      if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error
+    const tree = devTree(child.pid)
 
-      return false
+    if (signal === 0) return tree.alive
+
+    let signaled = false
+
+    for (const group of tree.groups) {
+      try {
+        process.kill(-group, signal)
+        signaled = true
+      } catch (error) {
+        // SAFETY: process.kill rejects with a Node ErrnoException, and ESRCH means the group already exited.
+        if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error
+      }
     }
+
+    return signaled
   }
 
   let stopping = false
@@ -113,7 +192,7 @@ try {
   for (const signal of ["SIGINT", "SIGTERM"] as const)
     process.on(signal, () => {
       stopping = true
-      signalGroup(signal)
+      signalTree(signal)
     })
 
   const exitCode = await new Promise<number | null>((accept, reject) => {
@@ -124,10 +203,10 @@ try {
   process.exitCode = stopping ? 0 : (exitCode ?? 1)
 
   // Stop workerd and watch children that outlived the CLI.
-  if (child.pid && signalGroup("SIGTERM")) {
-    for (let attempt = 0; attempt < 50 && signalGroup(0); attempt++)
+  if (child.pid && signalTree("SIGTERM")) {
+    for (let attempt = 0; attempt < 50 && signalTree(0); attempt++)
       await new Promise((done) => setTimeout(done, 100))
-    signalGroup("SIGKILL")
+    signalTree("SIGKILL")
   }
 } finally {
   if (containers) removeContainers()
