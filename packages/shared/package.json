@@ -21,7 +21,7 @@
     "yaml": "2.9.0"
   },
   "devDependencies": {
-    "tsrs": "0.25.0-ts7.1.0-beta",
+    "tsrs": "7.1.0-beta.tsrs7",
     "typescript": "^7.0.2"
   }
 }
