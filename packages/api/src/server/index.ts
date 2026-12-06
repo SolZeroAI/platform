@@ -57,10 +57,7 @@ export { makeCloudflareContext } from "./effect/services/cloudflare"
 
 export { aiGatewayForEnv } from "./effect/services/ai-gateway"
 
-export {
-  createApiRequestObserver,
-  withApiSurfaceSpan,
-} from "./effect/services/observability"
+export { createApiRequestObserver, withApiSurfaceSpan } from "./effect/services/observability"
 
 export { createBetterAuth } from "./lib/better-auth"
 
