@@ -12,7 +12,7 @@ import * as Option from "effect/Option"
 import * as Semaphore from "effect/Semaphore"
 import { generateId } from "../../auth/crypto"
 import type { GitHubCloneCredentials } from "../../auth/github-clone-auth"
-import { toError } from "../../../lib/effect-errors"
+import { describeError, toError } from "../../../lib/effect-errors"
 import { parseJsonArray } from "../../../lib/json"
 import { createGlobalSecretsStoreFromD1 } from "../../db/repo-secrets"
 import { makeControlPlaneFromEnv } from "../../../effect/db/control-plane-db"
@@ -302,7 +302,7 @@ export class SandboxLifecycleManager {
     }).pipe(
       Effect.catch((errorValue) =>
         Effect.sync(() => {
-          const message = this.describeError(errorValue)
+          const message = describeError(errorValue)
           this.dependencies.repository.updateSandboxSpawnError(message, Date.now())
           this.dependencies.repository.updateSandboxStatus("failed")
           this.dependencies.broadcast({ type: "sandbox_error", error: message })
@@ -548,13 +548,6 @@ export class SandboxLifecycleManager {
       this.dependencies.repository
         .listParticipants()
         .find((participant) => participant.role === "owner")?.user_id ?? "anonymous"
-    )
-  }
-
-  private describeError(errorValue: unknown): string {
-    return Match.value(errorValue).pipe(
-      Match.when(Match.instanceOf(Error), (error) => error.message),
-      Match.orElse((value) => String(value)),
     )
   }
 

@@ -12,6 +12,7 @@ import {
   type PullRequest,
   type SessionToolSpec,
 } from "@solzero/shared"
+import { toError } from "../../lib/effect-errors"
 import { BotRoutineService } from "../bots/service"
 import { BotNotFoundError } from "../db/errors"
 import type { ControlPlaneDb } from "../../effect/db/control-plane-db"
@@ -156,10 +157,7 @@ function inputSchema<S extends Schema.Decoder<unknown, never>>(schema: S) {
         onSuccess: (value) => ({ success: true, value }),
         onFailure: (error) => ({
           success: false,
-          error: Match.value(error).pipe(
-            Match.when(Match.instanceOf(Error), (resolved) => resolved),
-            Match.orElse((resolved) => new Error(String(resolved))),
-          ),
+          error: toError(error),
         }),
       }),
     )

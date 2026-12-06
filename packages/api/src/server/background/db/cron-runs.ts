@@ -9,6 +9,7 @@ import {
   type AppSchema,
   type ControlPlaneDb,
 } from "../../effect/db/control-plane-db"
+import { describeError } from "../../lib/effect-errors"
 import { parseJsonRecord, stringifyJson } from "../../lib/json"
 import { d1Error } from "./errors"
 
@@ -73,12 +74,9 @@ function toCronRun(row: AppSchema["cronRuns"]["$inferSelect"]): CronRunRecord {
 }
 
 export function sanitizeCronErrorMessage(value: unknown): string {
-  const message = Match.value(value).pipe(
-    Match.when(Match.instanceOf(Error), (error) => error.message),
-    Match.orElse((resolved) => String(resolved)),
-  )
-
-  return message.replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, "Bearer [redacted]").slice(0, 2000)
+  return describeError(value)
+    .replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, "Bearer [redacted]")
+    .slice(0, 2000)
 }
 
 export class CronRunsStore {

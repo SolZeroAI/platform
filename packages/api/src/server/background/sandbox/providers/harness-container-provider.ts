@@ -13,7 +13,7 @@ import * as Ref from "effect/Ref"
 import * as Result from "effect/Result"
 import * as Schedule from "effect/Schedule"
 import * as Schema from "effect/Schema"
-import { toError } from "../../../lib/effect-errors"
+import { describeError, toError } from "../../../lib/effect-errors"
 import { stringifyJson } from "../../../lib/json"
 import { compileOpenCodeConfigForModel } from "../../provider-catalog"
 import { makeControlPlaneFromEnv } from "../../../effect/db/control-plane-db"
@@ -677,10 +677,7 @@ export class HarnessContainerProvider implements SandboxProvider {
     sandboxId: string,
     onEvent: (event: SandboxEvent) => Promise<void>,
   ) {
-    const error = Match.value(errorValue).pipe(
-      Match.when(Match.instanceOf(Error), (failure) => failure.message),
-      Match.orElse((other) => String(other)),
-    )
+    const error = describeError(errorValue)
 
     return Effect.gen(function* () {
       yield* Effect.tryPromise({

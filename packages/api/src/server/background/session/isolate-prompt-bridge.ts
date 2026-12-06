@@ -17,6 +17,7 @@ import type { IsolateSessionRuntime } from "../isolate/runtime"
 import { parseAgentToolEventMessage, sanitizeParentToolCallArgs } from "../isolate/agent/delegation"
 import { projectSubagentSessionEvent } from "../isolate/agent/subagent-event-projection"
 import type { PromptExecutionMode, SandboxEvent } from "../types"
+import { describeError } from "../../lib/effect-errors"
 import { decodeJsonRecord, stringifyJsonPretty } from "../../lib/json"
 
 class IsolatePromptStreamCallback extends RpcTarget implements StreamCallback {
@@ -63,13 +64,6 @@ function isNonEmptyString(value: unknown): value is string {
 
 function buildError(message: string): Error {
   return new Error(message)
-}
-
-function toErrorMessage(value: unknown): string {
-  return Match.value(value).pipe(
-    Match.when(Match.instanceOf(Error), (error) => error.message),
-    Match.orElse((other) => String(other)),
-  )
 }
 
 function isMcpDiscoveryErrorChunk(value: Record<string, unknown>): value is {
@@ -139,7 +133,7 @@ async function emitIsolateToolResult(input: {
 
   const errorText = Match.value(input.error).pipe(
     Match.when(Match.undefined, () => undefined),
-    Match.orElse((value) => toErrorMessage(value)),
+    Match.orElse((value) => describeError(value)),
   )
 
   await input.processEvent({
