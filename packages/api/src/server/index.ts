@@ -46,7 +46,6 @@ export { handleWorkflowPublicRequest } from "./background/workflows/public-route
 
 export {
   MCPCF_PROXY_MCP_ROUTE,
-  INTERNAL_AI_SEARCH_MCP_ROUTE,
   INTERNAL_WORKFLOW_BUILDER_MCP_ROUTE,
 } from "./background/session/mcp-config"
 
@@ -60,21 +59,14 @@ export { aiGatewayForEnv } from "./effect/services/ai-gateway"
 
 export {
   createApiRequestObserver,
-  createNoopTracing,
   withApiSurfaceSpan,
-  withObservedSpan,
 } from "./effect/services/observability"
 
 export { createBetterAuth } from "./lib/better-auth"
 
 export { handleMcpcfMcpRequest } from "./mcp/mcpcf"
 
-export {
-  isS0McpPath,
-  isMcpcfProxyMcpPath,
-  isMcpPath,
-  shouldDispatchMcpRequest,
-} from "./mcp/internal-routes"
+export { isMcpPath, shouldDispatchMcpRequest } from "./mcp/internal-routes"
 
 export { handleAiSearchMcpRequest } from "./mcp/ai-search"
 
