@@ -1,5 +1,6 @@
 import { createMcpHandler } from "agents/mcp"
 import * as Effect from "effect/Effect"
+import { toError } from "../lib/effect-errors"
 import { runEffectPromise } from "../lib/effect-promise"
 import * as Match from "effect/Match"
 import { verifyMcpcfProxyCapabilityRequest } from "../background/auth/mcpcf-capability"
@@ -27,12 +28,6 @@ function isOAuthReconnectError(error: Error): boolean {
     error.message.includes("Reconnect Okta")
   )
 }
-
-const toError = (cause: unknown): Error =>
-  Match.value(cause).pipe(
-    Match.when(Match.instanceOf(Error), (error) => error),
-    Match.orElse((other) => new Error(String(other))),
-  )
 
 const runMcpcfMcpHandler = Effect.fn("mcp.mcpcf.run")(function* (
   context: McpcfMcpContext,

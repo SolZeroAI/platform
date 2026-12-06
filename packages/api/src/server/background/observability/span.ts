@@ -5,6 +5,7 @@ import * as Effect from "effect/Effect"
 import * as Exit from "effect/Exit"
 import * as Match from "effect/Match"
 import * as Option from "effect/Option"
+import { toError } from "../../lib/effect-errors"
 import { stringifyJson } from "../../lib/json"
 
 export type CloudflareTracing = NonNullable<ExecutionContext["tracing"]>
@@ -58,7 +59,7 @@ export function toSpanAttributes(fields: SpanAttributeInput): Record<string, Spa
 }
 
 export function errorAttributes(error: unknown): Record<string, string | number | boolean> {
-  const normalized = normalizeError(error)
+  const normalized = toError(error)
   let attributes: Record<string, string | number | boolean> = {}
   attributes.error = true
   attributes["error.message"] = normalized.message
@@ -71,13 +72,6 @@ export function causeFailureAttributes(
   cause: Cause.Cause<unknown>,
 ): Record<string, string | number | boolean> {
   return errorAttributes(Cause.squash(cause))
-}
-
-export function normalizeError(error: unknown): Error {
-  return Match.value(error).pipe(
-    Match.when(Match.instanceOf(Error), (value) => value),
-    Match.orElse((value) => new Error(String(value))),
-  )
 }
 
 export function completedSpanAttributes<E>(

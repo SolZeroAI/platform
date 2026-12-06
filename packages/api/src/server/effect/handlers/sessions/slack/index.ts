@@ -1,5 +1,5 @@
 import * as Effect from "effect/Effect"
-import * as Match from "effect/Match"
+import { errorMessageOr } from "../../../../lib/effect-errors"
 import type { ApiEnv } from "infra/types/env"
 import type { SlackCreateSessionPayload } from "@solzero/api"
 import { getInfraServerUrl, resolveAgentRuntime, sessionKindForAgentRuntime } from "@solzero/shared"
@@ -31,10 +31,7 @@ export interface CreatedSlackSessionResult {
 }
 
 function invalidToolsMessage(cause: unknown): string {
-  return Match.value(cause).pipe(
-    Match.when(Match.instanceOf(Error), (errorValue) => errorValue.message),
-    Match.orElse(() => "Invalid session tools"),
-  )
+  return errorMessageOr(cause, "Invalid session tools")
 }
 
 export const createSlackSessionForPayload = Effect.fn("sessions.slack.createForPayload")(

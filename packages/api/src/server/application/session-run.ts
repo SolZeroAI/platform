@@ -13,6 +13,7 @@ import {
   type SessionToolSpec,
   type WorkflowCallbackContext,
 } from "@solzero/shared"
+import { errorMessageOr } from "../lib/effect-errors"
 import { EffectRequestLogger } from "../effect/services/observability"
 import type { RunSessionPromptResponse } from "../effect/handlers/shared/control-plane"
 import {
@@ -64,10 +65,7 @@ interface RunSessionContext {
 }
 
 function invalidToolsMessage(cause: unknown): string {
-  return Match.value(cause).pipe(
-    Match.when(Match.instanceOf(Error), (errorValue) => errorValue.message),
-    Match.orElse(() => "Invalid session tools"),
-  )
+  return errorMessageOr(cause, "Invalid session tools")
 }
 
 function resolveRunSource(

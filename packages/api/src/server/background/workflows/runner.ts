@@ -9,6 +9,7 @@ import {
 } from "../db/workflows"
 import { makeControlPlaneFromEnv } from "../../effect/db/control-plane-db"
 import { resolveOktaUserId } from "../../lib/better-auth"
+import { toError } from "../../lib/effect-errors"
 import { createApiRequestObserver, type RequestLogger } from "../../effect/services/observability"
 import type { Env } from "../types"
 import { getWorkflowCodeKey, readWorkflowCode } from "./artifacts"
@@ -583,13 +584,6 @@ function workflowIdentityData(userId: string, oktaUserId: string | null): Record
   )
 }
 
-function errorFromUnknown(error: unknown): Error {
-  return Match.value(error).pipe(
-    Match.when(Match.instanceOf(Error), (resolvedError) => resolvedError),
-    Match.orElse(() => new Error(String(error))),
-  )
-}
-
 export async function startWorkflowRun(input: StartWorkflowRunInput) {
   const store = createWorkflowStoreFromD1(makeControlPlaneFromEnv(input.env))
   const now = Date.now()
@@ -681,7 +675,7 @@ export async function startWorkflowRun(input: StartWorkflowRunInput) {
   }
 
   async function failInstanceCreation(error: unknown): Promise<never> {
-    const normalizedError = errorFromUnknown(error)
+    const normalizedError = toError(error)
     const message = normalizedError.message
     const completedAt = Date.now()
     input.log?.error(normalizedError, {

@@ -1,6 +1,7 @@
 import type { ApiEnv } from "infra/types/env"
 import { getStageMetadataSync, type StageMetadataInput } from "@solzero/shared"
 import { withRequestControlPlane } from "../db/control-plane-db"
+import { toError } from "../../lib/effect-errors"
 import { runEffectPromise } from "../../lib/effect-promise"
 import * as Cause from "effect/Cause"
 import * as Context from "effect/Context"
@@ -20,7 +21,6 @@ import {
 } from "../../background/observability/tracing"
 import {
   causeFailureAttributes,
-  normalizeError,
   runCloudflarePromiseSpan,
   runEffectInCloudflareSpan,
   setCloudflareSpanAttributes,
@@ -852,7 +852,7 @@ function httpServerFailureAttributes(
 }
 
 function getErrorLogValue(error: unknown): Error {
-  return normalizeError(error)
+  return toError(error)
 }
 
 export function compact(fields: Record<string, unknown>) {
