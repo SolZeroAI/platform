@@ -7,6 +7,7 @@ import * as Option from "effect/Option"
 import * as Schema from "effect/Schema"
 import type { ApiEnv } from "infra/types/env"
 import { isAdminEmailForEnv } from "../background/db/admin-config"
+import { urlCanParse } from "./url"
 
 const SESSION_TRANSFER_TTL_MS = 2 * 60 * 1000
 const SESSION_TRANSFER_IDENTIFIER_PREFIX = "s0-session-transfer"
@@ -18,10 +19,6 @@ interface ActiveBetterAuthSession {
   user?: {
     email?: string | null
   }
-}
-
-type UrlConstructorWithCanParse = typeof URL & {
-  canParse?: (input: string, base?: string) => boolean
 }
 
 interface CreateSessionTransferUrlOptions {
@@ -54,8 +51,7 @@ function sessionTransferIdentifier(tokenHash: string): string {
 }
 
 function parseUrlOption(input: string, base?: string): Option.Option<URL> {
-  // SAFETY: URL.canParse exists on current runtimes. Older URL constructors omit it, so the method stays optional.
-  return Match.value((URL as UrlConstructorWithCanParse).canParse?.(input, base) === true).pipe(
+  return Match.value(urlCanParse(input, base)).pipe(
     Match.when(true, () => Option.some(new URL(input, base))),
     Match.orElse(() => Option.none<URL>()),
   )

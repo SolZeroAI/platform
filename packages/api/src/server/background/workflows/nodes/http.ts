@@ -1,5 +1,6 @@
 import { parseJson, stringifyJsonPretty } from "../../../lib/json"
 import { describeError, toError } from "../../../lib/effect-errors"
+import { urlCanParse } from "../../../lib/url"
 import {
   createNodeContext,
   getPositiveInteger,
@@ -137,7 +138,7 @@ function sanitizeParsedUrl(url: string): string {
 }
 
 function sanitizeUrlForLog(url: string): string {
-  return Match.value(URL.canParse(url)).pipe(
+  return Match.value(urlCanParse(url)).pipe(
     Match.when(false, () => url),
     Match.orElse(() => sanitizeParsedUrl(url)),
   )

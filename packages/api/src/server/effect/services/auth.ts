@@ -142,9 +142,13 @@ export const ControlPlaneAuthLive = Layer.succeed(ControlPlaneAuth, {
 
 export const AuthMiddlewareLive = ControlPlaneAuthLive
 
-export function requestFromSource(request: HttpServerRequest.HttpServerRequest) {
+export function requestFromSource(request: HttpServerRequest.HttpServerRequest): Request {
   return Match.value(request.source).pipe(
-    Match.when(Match.instanceOf(Request), (source) => source),
+    Match.when(
+      Match.instanceOf(Request),
+      // SAFETY: This branch is the incoming Worker Request. effect-tsgo types it as Request<unknown, unknown>, which is that same value.
+      (source) => source as Request,
+    ),
     Match.orElse(
       () =>
         new Request(request.url, {
