@@ -96,6 +96,8 @@ export default defineConfig({
         "effect/context-tag-extends": "error",
         // Option.match that returns [] or [value] is Arr.getSomes or Array.fromOption.
         "effect/prefer-array-fromoption-over-option-match-empty": "error",
+        // yield* inside for is Effect.forEach with an explicit concurrency option.
+        "effect/yield-in-for-loop": "error",
       },
     },
     {

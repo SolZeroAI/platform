@@ -17,6 +17,7 @@ import * as Effect from "effect/Effect"
 import * as Match from "effect/Match"
 import * as Option from "effect/Option"
 import { describeError, toError } from "../../lib/effect-errors"
+import { urlCanParse } from "../../lib/url"
 import { parseJsonOrText, stringifyJson } from "../../lib/json"
 import { redactMcpcfErrorMessage } from "../../mcp/mcpcf-server"
 import {
@@ -426,7 +427,7 @@ function expectedOptionsSignature(registration: RemoteCustomMcpServerRegistratio
 }
 
 function normalizeUrl(value: string): string {
-  return Match.value(URL.canParse(value)).pipe(
+  return Match.value(urlCanParse(value)).pipe(
     Match.when(true, () => new URL(value).href),
     Match.orElse(() => value),
   )

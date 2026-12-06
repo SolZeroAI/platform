@@ -66,9 +66,8 @@ const decodeSubdomainPayload = Schema.decodeUnknownSync(
 const encodeSubdomainBody = Schema.encodeSync(Schema.fromJsonString(CloudflareSubdomainBody))
 
 function toError(error: unknown): Error {
-  return Match.value(error instanceof Error).pipe(
-    // SAFETY: the Match.when guard established `error instanceof Error`.
-    Match.when(true, () => error as Error),
+  return Match.value(error).pipe(
+    Match.when(Match.instanceOf(Error), (resolved) => resolved),
     Match.orElse(() => new Error(String(error))),
   )
 }

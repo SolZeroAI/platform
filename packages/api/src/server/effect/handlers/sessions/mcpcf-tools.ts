@@ -9,6 +9,7 @@ import type {
   McpcfUserSettingsListQuery,
 } from "@solzero/api"
 import { runControlPlaneSqlFirst } from "../../db/control-plane-db"
+import { urlCanParse } from "../../../lib/url"
 import { McpcfRegistryStore } from "../../../background/db/mcpcf"
 import type { GlobalSecretsStore } from "../../../background/db/repo-secrets"
 import {
@@ -141,7 +142,7 @@ function getContextForgeApiKeysUrl(baseUrl: string | null | undefined) {
   return Option.match(trimmed, {
     onNone: () => null,
     onSome: (trimmedBaseUrl) =>
-      Match.value(URL.canParse(trimmedBaseUrl)).pipe(
+      Match.value(urlCanParse(trimmedBaseUrl)).pipe(
         Match.when(true, () => buildAdminUrl(trimmedBaseUrl)),
         Match.orElse(() => `${trimmedBaseUrl.replace(/\/+$/, "")}/admin?view=tokens`),
       ),

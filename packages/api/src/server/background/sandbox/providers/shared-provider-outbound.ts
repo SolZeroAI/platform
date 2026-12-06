@@ -12,6 +12,7 @@ import {
 } from "../../ai-providers/cloudflare-ai-gateway"
 import { getLitellmConfigWithPresence } from "../../ai-providers/litellm"
 import { decryptSecret } from "../../auth/crypto"
+import { urlCanParse } from "../../../lib/url"
 import type { Env } from "../../types"
 
 export const SHARED_PROVIDER_OUTBOUND_HANDLER = "sharedProvider"
@@ -19,7 +20,7 @@ export const S0_CONFIG_LITELLM_API_KEY_SECRET = "S0_CONFIG_SECRETS_AI_PROVIDERS_
 
 function hostnameFromUrl(value: string): Option.Option<string> {
   return Option.some(value).pipe(
-    Option.filter((candidate) => URL.canParse(candidate)),
+    Option.filter((candidate) => urlCanParse(candidate)),
     Option.map((candidate) => new URL(candidate).hostname),
   )
 }
