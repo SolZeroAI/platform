@@ -1,4 +1,5 @@
 import type { LoadWorkflowRunnerContext, WorkflowRunner } from "@cloudflare/dynamic-workflows"
+import type { WorkerLoader as CloudflareWorkerLoader } from "@cloudflare/workers-types"
 import type { WorkflowManifestNode } from "@solzero/shared"
 import { generateId } from "../auth/crypto"
 import {
@@ -342,7 +343,10 @@ async function loadObservedDynamicWorkflowRunner(input: {
 
   const code = await runEffectPromise(readWorkflowCode(input.env, codeKey))
 
-  const stub = input.env.WORKFLOW_LOADER.load({
+  // oxlint-disable-next-line effect/avoid-any, anti-slop/no-chained-type-assertions, anti-slop/require-safety-comment-for-type-assertion -- Alchemy InferEnv types this worker_loader binding as its Effect loader. The API Worker is a WorkerEntrypoint, so the binding is the Cloudflare WorkerLoader and load() returns a stub.
+  const loader = input.env.WORKFLOW_LOADER as unknown as CloudflareWorkerLoader
+
+  const stub = loader.load({
     compatibilityDate: DYNAMIC_WORKFLOW_COMPATIBILITY_DATE,
     mainModule: "index.js",
     modules: {

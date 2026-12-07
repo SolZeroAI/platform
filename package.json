@@ -74,11 +74,11 @@
     "test:e2e:mcp": "e2e mcp"
   },
   "dependencies": {
-    "@effect/platform-node": "4.1.7",
-    "alchemy": "2.0.0-beta.85",
+    "@effect/platform-node": "4.2.0",
+    "alchemy": "2.0.0-beta.88",
     "dotenv": "^17.4.2",
     "drizzle-orm": "1.0.0-rc.5-ab785fc",
-    "effect": "4.1.7"
+    "effect": "4.2.0"
   },
   "devDependencies": {
     "@ai-sdk/anthropic": "4.0.99",
@@ -87,7 +87,7 @@
     "@cloudflare/workers-types": "^4.20260702.1",
     "@e2e-dev/decision": "0.3.4",
     "@e2e-dev/github": "0.4.7",
-    "@e2e-dev/web": "0.17.1",
+    "@e2e-dev/web": "0.17.2",
     "@effect/tsgo": "0.74.1",
     "@electric-sql/pglite": "0.4.6",
     "@electric-sql/pglite-socket": "0.1.6",
@@ -97,7 +97,7 @@
     "@types/semver": "7.8.0",
     "ai": "7.0.186",
     "drizzle-kit": "1.0.0-rc.5-ab785fc",
-    "e2e": "0.26.0",
+    "e2e": "0.26.1",
     "esbuild": "0.28.2",
     "jsonc-parser": "^3.3.1",
     "lefthook": "^2.2.2",
@@ -117,22 +117,22 @@
   "overrides": {
     "@ai-sdk/provider": "4.0.39",
     "@cloudflare/codemode": "0.5.5",
-    "@effect/platform-node": "4.1.7",
-    "@effect/platform-node-shared": "4.1.7",
-    "@effect/sql-d1": "4.1.7",
-    "@effect/sql-pg": "4.1.7",
-    "@effect/sql-sqlite-do": "4.1.7",
-    "@effect/vitest": "4.1.7",
+    "@effect/platform-node": "4.2.0",
+    "@effect/platform-node-shared": "4.2.0",
+    "@effect/sql-d1": "4.2.0",
+    "@effect/sql-pg": "4.2.0",
+    "@effect/sql-sqlite-do": "4.2.0",
+    "@effect/vitest": "4.2.0",
     "@modelcontextprotocol/sdk": "1.32.0",
     "@oxlint/plugins": "1.96.0",
     "ai": "7.0.186",
     "chat": "4.40.0",
-    "effect": "4.1.7"
+    "effect": "4.2.0"
   },
   "devEngines": {
     "packageManager": {
       "name": "nub",
-      "version": "0.11.2",
+      "version": "0.11.3",
       "onFail": "warn"
     },
     "runtime": {
@@ -143,7 +143,7 @@
   "engines": {
     "node": ">=24.15.0 <25"
   },
-  "packageManager": "nub@0.11.2",
+  "packageManager": "nub@0.11.3",
   "allowScripts": {
     "@mongodb-js/zstd": true,
     "core-js-pure": true,
