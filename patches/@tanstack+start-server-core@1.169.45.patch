@@ -1,0 +1,22 @@
+diff --git a/dist/esm/createStartHandler.js b/dist/esm/createStartHandler.js
+--- a/dist/esm/createStartHandler.js
++++ b/dist/esm/createStartHandler.js
+@@ -36,11 +36,14 @@
+ 	};
+ }
+ function getEntries() {
+-	if (!cachedEntries) cachedEntries = loadEntries().then((entries) => {
+-		cachedEntries = entries;
+-		return entries;
++	// Keep the resolved entries only. Workers settle a promise in the request
++	// that created it, so caching this load's promise makes one cancelled
++	// request fail every later one in the isolate.
++	if (cachedEntries) return cachedEntries;
++	return loadEntries().then((entries) => {
++		if (!cachedEntries) cachedEntries = entries;
++		return cachedEntries;
+ 	});
+-	return cachedEntries;
+ }
+ function hasCsrfMiddleware(middlewares) {
+ 	return middlewares.some((middleware) => csrfSymbol in middleware);
