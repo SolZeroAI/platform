@@ -156,6 +156,7 @@
   },
   "patchedDependencies": {
     "@cloudflare/containers@0.3.7": "patches/@cloudflare__containers@0.3.7.patch",
-    "@ai-sdk/harness-codex@1.0.43": "patches/@ai-sdk+harness-codex@1.0.43.patch"
+    "@ai-sdk/harness-codex@1.0.43": "patches/@ai-sdk+harness-codex@1.0.43.patch",
+    "@tanstack/start-server-core@1.169.45": "patches/@tanstack+start-server-core@1.169.45.patch"
   }
 }
