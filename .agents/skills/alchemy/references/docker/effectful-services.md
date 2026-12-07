@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/docker/effectful-services
      upstream: website/src/content/docs/docker/effectful-services.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Effectful services
 
@@ -86,7 +86,7 @@ export default Alchemy.Stack(
 
 ```diff lang="typescript"
 import * as Docker from "@alchemy.run/docker";
-+import { ServerHost } from "alchemy/Runtime/Process";
++import { ServerHost } from "alchemy/Runtime/ServerHost";
 import * as Effect from "effect/Effect";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 +import * as Schedule from "effect/Schedule";

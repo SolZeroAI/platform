@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/security/secrets-kms
      upstream: website/src/content/docs/gcp/security/secrets-kms.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Secret Manager & KMS
 
@@ -19,6 +19,21 @@ Values that aren't secret go on the service as environment variables:
 ```
 
 The service reads `process.env.LOG_LEVEL`.
+
+A `Redacted` value in `env` stays out of the revision, where anyone who
+can view the service would read it. The deploy keeps it in a Secret
+Manager secret of the service's own, pinned to the version holding it,
+and the container reads it through `secretKeyRef`:
+
+```typescript
+{ main: import.meta.url, env: { API_KEY: Redacted.make(apiKey) } }
+```
+
+Changing the value adds a version and rolls out a new revision. Once no
+serving revision reads the old version, the deploy destroys it, and
+destroying the service deletes the secret. Worker pools, jobs, sidecar
+containers, websites and Cloud Functions keep their `Redacted` values
+the same way.
 
 ## Values from a secrets manager
 

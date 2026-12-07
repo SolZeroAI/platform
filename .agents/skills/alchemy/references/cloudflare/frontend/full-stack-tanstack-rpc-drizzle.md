@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/frontend/full-stack-tanstack-rpc-drizzle
      upstream: website/src/content/docs/cloudflare/frontend/full-stack-tanstack-rpc-drizzle.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Full-stack TanStack Start + RPC + Drizzle
 

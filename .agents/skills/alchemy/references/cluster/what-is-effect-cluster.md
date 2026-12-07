@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cluster/what-is-effect-cluster
      upstream: website/src/content/docs/cluster/what-is-effect-cluster.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # What is Effect Cluster?
 
@@ -180,7 +180,7 @@ A persisted message survives its runner restarting: whichever runner owns the sh
 
 ## The gateway
 
-Callers outside the cluster, like a Worker or a Lambda function, don't reach the database or the runners. They reach the **gateway**: each pool serves its classes over HTTP, behind a token every caller is given. On AWS, GCP and Hetzner a load balancer puts it on the internet; on Fly it's the pool's `fly.dev` address. On [Cloudflare](/cluster/cloudflare) the pool is one Worker and each instance is a Durable Object, so there are no shards and no database.
+Callers outside the cluster, like a Worker or a Lambda function, don't reach the database or the runners. They reach the **gateway**: each pool serves its classes over HTTP, behind a token every caller is given. On AWS, GCP and Hetzner a load balancer puts it on the internet (on AWS, it can stay inside the VPC, or sit behind CloudFront); on Fly it's the pool's `fly.dev` address. On [Cloudflare](/cluster/cloudflare) the pool is one Worker and each instance is a Durable Object, so there are no shards and no database.
 
 Inside the cluster, one entity calling another skips the gateway: the call goes straight from runner to runner.
 

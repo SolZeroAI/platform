@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/compute/cloud-functions
      upstream: website/src/content/docs/gcp/compute/cloud-functions.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Cloud Functions
 
@@ -86,7 +86,7 @@ Leave out `main` to deploy an archive you built yourself:
 ```typescript
 const hello = yield* GCP.CloudFunctions.Function("Hello", {
   buildConfig: {
-    runtime: "nodejs22",
+    runtime: "nodejs26",
     entryPoint: "helloHttp",
     source: { storageSource: { bucket: "my-source", object: "hello.zip" } },
   },

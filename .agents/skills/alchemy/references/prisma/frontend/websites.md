@@ -1,10 +1,10 @@
 <!-- source: https://alchemy.run/prisma/frontend/websites
      upstream: website/src/content/docs/prisma/frontend/websites.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Websites
 
-> Deploy Vite, Astro, Next.js, Nuxt, React Router, SolidStart, SvelteKit, TanStack Start, Waku, Octane, Foldkit, Vocs, or any static build to Prisma Compute.
+> Deploy Vite, Astro, Next.js, Nuxt, React Router, SolidStart, SvelteKit, TanStack Start, Waku, Octane, Foldkit, Effect UI, Vocs, or any static build to Prisma Compute.
 
 `Prisma.Website` builds your frontend with its own framework and deploys
 it to [Prisma Compute](/prisma/compute/apps). The shared
@@ -37,6 +37,7 @@ domain in that mode.
 | Waku | `Waku` | [Waku](/prisma/frontend/waku) |
 | OctaneJS | `Octane` | [Octane](/prisma/frontend/octane) |
 | Foldkit | `Foldkit` | [Foldkit](/prisma/frontend/foldkit) |
+| Effect UI | `EffectUI` | [Effect UI](/prisma/frontend/effect-ui) |
 | Vocs | `Vocs` | [Vocs](/prisma/frontend/vocs) |
 | Hugo, Zola, or any static generator | `StaticSite` | [Static sites](/prisma/frontend/static-site) |
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/testing/observability
      upstream: website/src/content/docs/testing/observability.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Observability
 
@@ -209,6 +209,10 @@ yield* AWS.CloudWatch.Dashboard("ApiHealth", {
 higher-level alert (`AlarmRule: 'ALARM("HighErrors") OR
 ALARM("HighLatency")'`), and because stacks are per-stage, `prod`,
 `staging`, and `pr-42` each get their own dashboards and alarms.
+
+On AWS, your code's own spans, metrics and logs can go to CloudWatch
+too, with `AWS.CloudWatch.Telemetry`. See
+[Observability on AWS](/aws/observability/overview).
 
 ## Where next
 

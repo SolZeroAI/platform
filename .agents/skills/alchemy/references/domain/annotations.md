@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/annotations
      upstream: website/src/content/docs/domain/annotations.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Annotations
 
@@ -16,8 +16,7 @@ Give each declaration a `description`, written for the person or agent who will 
 export class WithdrawMoney extends Domain.Command(
   "WithdrawMoney",
   {
-    target: AccountId,
-    input: { amount: Schema.Int },
+    input: { accountId: AccountId, amount: Schema.Int },
     events: [MoneyWithdrawn],
     rejects: [NotOpen, InsufficientFunds],
   },
@@ -84,14 +83,13 @@ declare module "@alchemy.run/domain" {
 export class WithdrawMoney extends Domain.Command(
   "WithdrawMoney",
   {
-    target: AccountId,
-    input: { amount: Schema.Int },
+    input: { accountId: AccountId, amount: Schema.Int },
     events: [MoneyWithdrawn],
     rejects: [NotOpen, InsufficientFunds],
   },
   {
     description: "Take money out of an account. The amount is in cents.",
-    examples: [{ target: "a-1", input: { amount: 2_000 } }],
+    examples: [{ input: { accountId: "a-1", amount: 2_000 } }],
   },
 ) {}
 ```

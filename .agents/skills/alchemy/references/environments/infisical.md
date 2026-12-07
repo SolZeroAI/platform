@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/environments/infisical
      upstream: website/src/content/docs/environments/infisical.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Infisical
 

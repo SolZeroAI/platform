@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cluster/calling
      upstream: website/src/content/docs/cluster/calling.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Calling an entity
 
@@ -63,6 +63,12 @@ Inside the cluster, one entity calling another (or a workflow calling an entity)
 Each pool's gateway checks a token on every request, except `/health`, which load balancers use. The Stack creates one random token per pool and keeps it in its state, and every runtime that yields one of the pool's classes is given it, so a caller never handles it.
 
 The token stays the same across deploys. Anyone holding it can call every class on that pool, so treat it like any other secret. On Docker, and on Kubernetes unless you set `serviceType`, the gateway is only reachable on the cluster's own network.
+
+The token travels in every request's `Authorization` header, so serve a gateway that crosses the internet over HTTPS. On AWS, give the pool a [domain or CloudFront](/cluster/aws#choose-the-gateway).
+
+## Long calls
+
+A call holds its HTTP request open until the entity answers, and a stream until its last value. While a call is open and silent, the gateway writes a keep-alive line every 15 seconds, so proxies that cut quiet connections, like CloudFront, keep it open. The client skips those lines.
 
 ## Typed errors and streams
 

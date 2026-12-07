@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/worker-loader
      upstream: website/src/content/docs/cloudflare/compute/worker-loader.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Worker Loader
 

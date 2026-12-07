@@ -1,6 +1,6 @@
 # aws index
 
-62 pages. Build on AWS with Alchemy. Declare Lambda Functions, containers, tables, buckets and queues in TypeScript, and let bindings write each runtime's IAM policy from the calls its code makes.
+72 pages. Build on AWS with Alchemy. Declare Lambda Functions, containers, tables, buckets and queues in TypeScript, and let bindings write each runtime's IAM policy from the calls its code makes.
 
 | Page | File | Covers |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | Accounts and regions | `accounts-and-regions.md` | How AWS accounts isolate resources, how regions and Availability Zones place them, and how profiles and stages choose where each Alchemy deploy goes. |
 | IAM and bindings | `iam.md` | How IAM identities, roles, trust, resource-based policies and tag-based access (ABAC) work on AWS, and how Alchemy bindings write each runtime's least-privilege policies from the calls its code makes. |
 | Local development | `local-development.md` | alchemy dev runs your AWS stack on your machine — Lambda in Docker containers, local S3/DynamoDB/SQS, event sources firing, hot reload — with no AWS account or credentials required. |
-| Setup | `setup.md` | Connect Alchemy to AWS with SSO, console login, stored access keys, or CI environment credentials. |
+| Setup | `setup.md` | Connect Alchemy to AWS with an AWS CLI profile (console login, SSO, credential_process, assumed roles), stored access keys, or CI environment credentials. |
 | What is AWS? | `what-is-aws.md` | The concepts behind AWS — accounts, regions, IAM identities and policies, resources and ARNs, runtimes, event sources, VPCs and the edge — and how @alchemy.run/aws models each of them. |
 
 ## ai/
@@ -64,6 +64,7 @@
 | Page | File | Covers |
 | --- | --- | --- |
 | Astro | `frontend/astro.md` | Deploy an Astro app to AWS with AWS.Website.Astro — SSR on a Lambda Web Function, static output on S3 + CloudFront, and Astro's own dev server under alchemy dev. |
+| Effect UI | `frontend/effect-ui.md` | Deploy Effect UI SPA, SSR, SSG, and hybrid applications to AWS with native local development. |
 | Foldkit | `frontend/foldkit.md` | Deploy Foldkit SPA, SSR, SSG, and hybrid applications to AWS with native local development. |
 | Full-stack TanStack Start + RPC + Drizzle | `frontend/full-stack-tanstack-rpc-drizzle.md` | Build a reactive full-stack app on AWS — a TanStack Start UI on CloudFront and Lambda that drives an Effect RPC Lambda over Drizzle and Aurora DSQL, with browser state wired through Effect 4's native atom RPC. |
 | Next.js | `frontend/nextjs.md` | Deploy a Next.js app to AWS with AWS.Website.Nextjs — Next's own server on a Lambda Web Function with a shared S3 cache, S3 assets behind CloudFront, and next dev under alchemy dev. |
@@ -86,7 +87,7 @@
 | Page | File | Covers |
 | --- | --- | --- |
 | DynamoDB Streams | `messaging/dynamodb-streams.md` | How a DynamoDB Stream records every change to a table in order, what each change record carries, and how a Function consumes changes and checkpoints at the first failure. |
-| EventBridge & Scheduler | `messaging/eventbridge.md` | How EventBridge buses route events to targets by matching their content, how runtimes publish and consume events, and how EventBridge Scheduler runs Functions, Queues and tasks on a schedule. |
+| EventBridge & Scheduler | `messaging/eventbridge.md` | How EventBridge buses route events to targets by matching their content, how runtimes publish and consume events, and how EventBridge Scheduler runs Functions, Queues and tasks on a schedule, including schedules created at runtime. |
 | Kinesis | `messaging/kinesis.md` | How Kinesis Data Streams keep records in order per partition key across shards, how runtimes write records and consume them in batches, and how retention, replay and checkpoints work. |
 | S3 events | `messaging/s3-events.md` | How a Bucket notifies a Function when objects are created or deleted, what each notification carries, and how to process notifications as an Effect Stream. |
 | SNS | `messaging/sns.md` | How SNS Topics broadcast one message to every subscriber, how to publish from a runtime, subscribe Functions and Queues, and filter what each subscriber receives. |
@@ -98,12 +99,21 @@
 | --- | --- | --- |
 | VPC & networking | `networking/_overview.md` | How a VPC, its subnets, route tables, gateways and security groups decide what can reach what on AWS, which runtimes need one, and how to build one with the Network helper or by hand. |
 | Custom domains | `networking/custom-domains.md` | How a domain reaches a site or API on AWS through a hosted zone, a TLS certificate and DNS records, and how the domain prop sets them up on Websites, Lambda Functions and load balancers. |
+| EC2 at the edge | `networking/edge.md` | How EC2 at the edge runs instances at AWS edge locations on Dedicated Hosts, with a virtual edge network of your own beside your VPC, and how to route, announce and peer its traffic. |
 
 ## observability/
 
 | Page | File | Covers |
 | --- | --- | --- |
-| CloudWatch | `observability/cloudwatch.md` | How CloudWatch collects logs and metrics from every AWS service, and how alarms and dashboards declared next to your resources watch them. |
+| Canaries & real-user monitoring | `observability/canaries-and-rum.md` | Check that your site works with a scheduled Synthetics canary, and see how it performs for real visitors with a CloudWatch RUM app monitor. |
+| CloudWatch | `observability/cloudwatch.md` | How CloudWatch collects metrics from every AWS service, how alarms and dashboards declared next to your resources watch them, and how one account sees every other account's telemetry. |
+| Logs | `observability/logs.md` | How CloudWatch Logs keeps what your Functions and Tasks write, how long it keeps it, and how to count, alert on and act on log lines. |
+| CloudWatch Omni | `observability/omni.md` | CloudWatch Omni's domains and spaces, where people sign in and own SLOs over your telemetry, plus lookup tables for queries and experiments that score AI agents. |
+| OpenTelemetry | `observability/opentelemetry.md` | Send a runtime's own spans, metrics and logs to CloudWatch over OpenTelemetry, signed by the runtime's AWS identity, with no ingest token. |
+| Observability on AWS | `observability/overview.md` | Where logs, metrics and traces go on AWS, what watches them, and which page covers each. |
+| Prometheus & Grafana | `observability/prometheus-grafana.md` | Store Prometheus metrics in an Amazon Managed Service for Prometheus workspace, fill it from a scraper or your own code, and graph it in Amazon Managed Grafana. |
+| SLOs | `observability/slos.md` | Set a reliability target for a service and track its error budget, with Application Signals over CloudWatch metrics or CloudWatch Omni over OpenTelemetry metrics. |
+| Traces | `observability/traces.md` | Where AWS keeps the spans of a request's path through your services, how Transaction Search moves them into CloudWatch Logs, and how to turn it on from a Stack. |
 
 ## security/
 

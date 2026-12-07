@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/frontend/websites
      upstream: website/src/content/docs/gcp/frontend/websites.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Websites
 
@@ -48,6 +48,7 @@ machine.
 | Vue | `Vite` | [Vue](/gcp/frontend/vue) |
 | Any Vite app | `Vite` | [Vite](/gcp/frontend/vite) |
 | Foldkit | `Foldkit` | [Foldkit](/gcp/frontend/foldkit) |
+| Effect UI | `EffectUI` | [Effect UI](/gcp/frontend/effect-ui) |
 | Astro | `Astro` | [Astro](/gcp/frontend/astro) |
 | Next.js | `Nextjs` | [Next.js](/gcp/frontend/nextjs) |
 | vinext | `Vinext` | [vinext](/gcp/frontend/vinext) |

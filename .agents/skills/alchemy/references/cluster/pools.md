@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cluster/pools
      upstream: website/src/content/docs/cluster/pools.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Pools
 
@@ -121,11 +121,12 @@ Every pool serves its classes over HTTP to callers outside the cluster, behind a
 | Cloud | Gateway |
 |---|---|
 | Docker | the service's name, on the swarm's network |
-| AWS | an internet-facing Application Load Balancer |
+| AWS | an Application Load Balancer, internet-facing or internal, on HTTP or HTTPS; or CloudFront in front of an internal one |
 | GCP | a regional load balancer on a static address |
 | Kubernetes | a Service, in the cluster (or a load balancer, with `serviceType`) |
 | Fly | `https://{name}.fly.dev` |
 | Hetzner | a Load Balancer |
+| Railway | `https://{name}.up.railway.app` |
 | Cloudflare | the pool's Worker, through a service binding from other Workers |
 
 Load balancers check the gateway at `/health`, which needs no token.

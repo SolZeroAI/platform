@@ -1,11 +1,11 @@
 # cluster index
 
-23 pages. Run Effect Cluster entities, workflows, singletons and crons with Alchemy — a Postgres database and a pool of runners on Docker, AWS, GCP, Kubernetes, Fly or Hetzner, or Durable Objects on Cloudflare.
+24 pages. Run Effect Cluster entities, workflows, singletons and crons with Alchemy — a Postgres database and a pool of runners on Docker, AWS, GCP, Kubernetes, Fly, Hetzner or Railway, or Durable Objects on Cloudflare.
 
 | Page | File | Covers |
 | --- | --- | --- |
-| Effect Cluster | `_overview.md` | Run Effect Cluster entities, workflows, singletons and crons with Alchemy — a Postgres database and a pool of runners on Docker, AWS, GCP, Kubernetes, Fly or Hetzner, or Durable Objects on Cloudflare. |
-| AWS | `aws.md` | Run an Effect Cluster's database on RDS and its runners on ECS Fargate, called from Lambda or anywhere through a load balancer. |
+| Effect Cluster | `_overview.md` | Run Effect Cluster entities, workflows, singletons and crons with Alchemy — a Postgres database and a pool of runners on Docker, AWS, GCP, Kubernetes, Fly, Hetzner or Railway, or Durable Objects on Cloudflare. |
+| AWS | `aws.md` | Run an Effect Cluster's database on RDS and its runners on ECS Fargate, in a VPC of its own or yours, called through a load balancer or CloudFront. |
 | Calling an entity | `calling.md` | Call an Effect Cluster entity from any runtime by id — RPCs, streams, typed errors, fire-and-forget messages and headers. |
 | Cloudflare | `cloudflare.md` | Run an Effect Cluster's entities, workflows, singletons and crons on Cloudflare Durable Objects, with no database and no servers to manage. |
 | Crons | `crons.md` | Run a job on a schedule with an Effect Cluster cron — once per scheduled time across the cluster, with the schedule on its Layer. |
@@ -19,6 +19,7 @@
 | Kubernetes | `kubernetes.md` | Run an Effect Cluster's database and runners on any Kubernetes cluster — EKS, GKE, or kind on your machine. |
 | RPC middleware | `middleware.md` | Authenticate and enrich every message to an entity with Effect RPC middleware — a server side that runs on the pool and a client side that runs in the caller. |
 | Pools | `pools.md` | How a pool of Effect Cluster runners hosts your entities, workflows, singletons and crons — what's bundled together, shard groups, the gateway, and how to split work across pools. |
+| Railway | `railway.md` | Run an Effect Cluster's database and runners in one Railway project, on its private network, with the gateway at the pool's up.railway.app address. |
 | Setup | `setup.md` | Install the Effect Cluster provider and get Docker ready to run a cluster on your machine. |
 | Singletons | `singletons.md` | Run one fiber across the whole cluster with an Effect Cluster singleton — on exactly one runner, moved when that runner stops. |
 | What is Effect Cluster? | `what-is-effect-cluster.md` | The concepts behind Effect Cluster — entities addressed by id, messages handled one at a time, shards, runners and pools, the database, workflows, singletons and crons — and how @alchemy.run/effect-cluster deploys them. |

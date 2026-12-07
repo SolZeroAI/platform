@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/security/secrets-store
      upstream: website/src/content/docs/cloudflare/security/secrets-store.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Secrets Store & auth tokens
 
@@ -109,7 +109,7 @@ export default class Api extends Cloudflare.Worker<Api>()(
 
         if (request.url.startsWith("/protected")) {
           const authHeader = request.headers.authorization;
-          const expected = yield* authToken;
+          const expected = yield* authToken.get();
           if (
             !authHeader ||
             authHeader !== `Bearer ${Redacted.value(expected)}`
@@ -134,10 +134,8 @@ export default class Api extends Cloudflare.Worker<Api>()(
 ) {}
 ```
 
-The client returned by `ReadSecret` is itself an Effect that resolves
-to the secret's current value, so `yield* authToken` reads it —
-`.get()` does the same thing as a callable, and `.raw` exposes the
-underlying Cloudflare `SecretsStoreSecret` binding. Reads can fail
+`authToken.get()` reads the secret's current value, and `.raw`
+exposes the underlying Cloudflare `SecretsStoreSecret` binding. Reads can fail
 with a typed `SecretError`, handled here with `Effect.catchTag`.
 
 :::caution

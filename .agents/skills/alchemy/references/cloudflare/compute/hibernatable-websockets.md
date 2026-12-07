@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/hibernatable-websockets
      upstream: website/src/content/docs/cloudflare/compute/hibernatable-websockets.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Accept WebSockets
 
@@ -633,6 +633,23 @@ the inner Effect, after restoring sessions and defining `broadcast`:
 The inner Effect registers this handler again after each hibernation.
 Alchemy invokes it when a persisted job is due, so this example does
 not need a custom `alarm` handler.
+
+## Keep callbacks in the Room's storage
+
+`makeCallback` needs an implementation. Provide
+`Cloudflare.DurableObjectCallbacks` to the inner Effect so jobs live in
+the Room's SQLite and fire from its alarm:
+
+```diff lang="typescript"
+// src/room.ts
+  return {
+    fetch: /* ... */,
+    webSocketMessage: /* ... */,
+    webSocketClose: /* ... */,
+  };
+-});
++}).pipe(Effect.provide(Cloudflare.DurableObjectCallbacks));
+```
 
 ## Schedule a future broadcast (alarms)
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/rivet/kubernetes
      upstream: website/src/content/docs/rivet/kubernetes.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Kubernetes
 
@@ -64,6 +64,14 @@ export const Default = RivetKubernetes.DeploymentPool("Default", { replicas: 3 }
 ```
 
 The pool runs on the control plane's cluster unless you pass `cluster`.
+
+## Reach a private control plane
+
+On a [`Rivet.ControlPlane`](/rivet/control-planes#reach-it-at-a-private-address) with a private address, `network` is the cluster that address is in and the namespace nodes run in. `DeploymentPool` and `ServicesPool` run their nodes there:
+
+```typescript
+network: RivetKubernetes.Network({ cluster: Eks, namespace: "rivet" }),
+```
 
 ## Rivet Services
 

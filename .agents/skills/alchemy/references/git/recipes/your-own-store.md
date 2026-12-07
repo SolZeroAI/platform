@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/git/recipes/your-own-store
      upstream: website/src/content/docs/git/recipes/your-own-store.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Bring your own store
 

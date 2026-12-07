@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/frontend/websites
      upstream: website/src/content/docs/aws/frontend/websites.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Websites
 
@@ -79,6 +79,7 @@ Node.js 24.
 | React / Vite SPA | `Vite` | [React SPA](/aws/frontend/vite-spa) |
 | Vue | `Vite` | [Vue](/aws/frontend/vue) |
 | Foldkit | `Foldkit` | [Foldkit](/aws/frontend/foldkit) |
+| Effect UI | `EffectUI` | [Effect UI](/aws/frontend/effect-ui) |
 | TanStack Start (React & Solid) | `TanStackStart` | [TanStack Start](/aws/frontend/tanstack-start) |
 | React Router | `ReactRouter` | [React Router](/aws/frontend/react-router) |
 | Astro | `Astro` | [Astro](/aws/frontend/astro) |
@@ -125,6 +126,7 @@ minutes to create, and each custom domain can only attach to one.
   [React SPA](/aws/frontend/vite-spa),
   [Vue](/aws/frontend/vue),
   [Foldkit](/aws/frontend/foldkit),
+  [Effect UI](/aws/frontend/effect-ui),
   [TanStack Start](/aws/frontend/tanstack-start),
   [React Router](/aws/frontend/react-router),
   [Astro](/aws/frontend/astro),

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/infrastructure-as-effects/telemetry
      upstream: website/src/content/docs/infrastructure-as-effects/telemetry.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Telemetry
 
@@ -81,6 +81,24 @@ for metrics) headers for you — see
 [Tutorial Part 6](/cloudflare/tutorial/part-6) for the end-to-end
 walkthrough.
 
+[`AWS.CloudWatch.Telemetry`](/aws/observability/opentelemetry) sends to
+CloudWatch's OTLP endpoints. It has no header to bind: CloudWatch wants
+each request signed with the runtime's AWS identity, so it passes a
+`signer` instead. Only the signer's name is bound at deploy time; the
+runtime registers the signing function when it starts, and every
+export request to that destination is signed after its url and headers
+are set:
+
+```typescript
+Alchemy.Telemetry.layerOtlp({
+  traces: { url: tracesUrl },
+  signer: { name: "aws-sigv4", sign: signRequest },
+})
+```
+
+A destination whose signer the runtime never registered is not sent at
+all, rather than sent unsigned.
+
 For a manually-configured backend — a url and an API key — resolve
 the secret with `Config` in the layer's constructor and pass it as a header.
 The `Config` read binds the value at deploy time, and because it is
@@ -153,6 +171,17 @@ timers and fetches are pinned to the request that created them: a
 process-global batching exporter would be killed the moment its
 creating request ended.
 
+A Durable Object also gets trace and log exporters of its own, built
+once when the object starts. Fibers its instance phase forks (a tick
+loop, a subscription) record into them. They have no export interval,
+so an idle object can still hibernate. Each event flushes them as it
+ends, so a record made between events waits for the next one. Metrics
+stay per event.
+
+Don't call `provideProcessTelemetry` inside a Durable Object. Its
+exporters keep a timer pending, and Cloudflare keeps the object in
+memory, and bills it, while one is pending.
+
 Server runtimes — Cloudflare Containers, ECS Tasks, EC2 hosts,
 Lambda microVMs — are long-lived processes, so they build the
 exporters once at startup instead: telemetry batches on the standard
@@ -212,6 +241,8 @@ settings for you.
   telemetry to Axiom end to end
 - [Observability](/testing/observability) — provision the receiving
   end (datasets, tokens, monitors, alarms) as resources
+- [OpenTelemetry on AWS](/aws/observability/opentelemetry) —
+  `AWS.CloudWatch.Telemetry`, signed export to CloudWatch
 - [Native Workers tracing](/cloudflare/observability/workers-tracing) —
   `Cloudflare.Telemetry()`, Effect spans in the Cloudflare waterfall
 - [Ship Worker telemetry to Axiom](/cloudflare/observability/axiom-observability) —

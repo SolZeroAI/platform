@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/railway/compute/functions
      upstream: website/src/content/docs/railway/compute/functions.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Functions, templates & VMs
 

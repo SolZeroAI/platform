@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/environments/secret-providers
      upstream: website/src/content/docs/environments/secret-providers.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Secret providers
 
@@ -136,4 +136,5 @@ the stack offline just to find out which clouds it uses.
 
 - [Doppler](/environments/doppler) — browser login locally, service tokens in CI.
 - [Infisical](/environments/infisical) — machine identities locally, platform OIDC in CI.
+- [1Password](/environments/1password) — desktop authorization locally, service account tokens in CI.
 - [Secrets & Config](/environments/secrets) — how a `Config` value ends up bound to a Worker or Lambda.

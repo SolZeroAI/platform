@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/infrastructure-as-effects/custom-runtime
      upstream: website/src/content/docs/infrastructure-as-effects/custom-runtime.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Custom Runtime
 
@@ -341,7 +341,7 @@ props, a constructor Effect, a `{ fetch }` handler:
 
 ```typescript
 import * as AWS from "@alchemy.run/aws";
-import { ServerHost } from "alchemy/Runtime/Process";
+import { ServerHost } from "alchemy/Runtime/ServerHost";
 import * as Effect from "effect/Effect";
 
 export default class ApiTask extends AWS.ECS.Task<ApiTask>()(

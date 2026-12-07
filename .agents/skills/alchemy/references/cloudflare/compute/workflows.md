@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/workflows
      upstream: website/src/content/docs/cloudflare/compute/workflows.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Workflows
 
@@ -381,9 +381,18 @@ export const Worker = Cloudflare.Worker("Worker", {
 });
 ```
 
-Add `scriptName` to bind a workflow hosted by another Worker script
-— bindings only, so deploy the host first. The full async-handler
-example lives in the API reference.
+To bind a workflow another Worker script hosts, pass its `scriptName`
+and its `workflowName`, which the host's binding exposes:
+
+```typescript
+MY_WORKFLOW: Cloudflare.Workflow<{ value: string }>("MyWorkflow", {
+  className: "MyWorkflow",
+  scriptName: host.workerName,
+  workflowName: host.env.MY_WORKFLOW.workflowName,
+}),
+```
+
+The full async-handler example lives in the API reference.
 
 ## Send lifecycle events to a Queue
 

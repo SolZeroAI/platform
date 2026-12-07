@@ -32,14 +32,17 @@
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { Effect, Schema } from "effect";
+import { Console, Context, Effect, Layer, Schema } from "effect";
 import { parse as parseYaml } from "yaml";
+import { CliExit, runMain } from "./lib/cli.ts";
 import { convertMdx, splitFrontmatter } from "./lib/mdx.ts";
 
-const SKILL = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
-const REFS = join(SKILL, "references");
-const CACHE = join(SKILL, ".cache");
-const CHECKOUT = join(CACHE, "upstream");
+/**
+ * The skill directory the corpus is built into: this script's skill unless a test points it elsewhere.
+ */
+export const SkillRoot = Context.Reference<string>("alchemy/SkillRoot", {
+  defaultValue: () => new URL("..", import.meta.url).pathname.replace(/\/$/, ""),
+});
 
 const REPO = "https://github.com/alchemy-run/alchemy.git";
 const DOCS_PREFIX = "website/src/content/docs";
@@ -65,17 +68,6 @@ const AREA_BLURB: Record<string, string> = {
     "One Effect program models runtime code and infrastructure: Runtimes carry code, Bindings wire resources into them, Phases split deploy from runtime, and Layers package it behind typed services.",
   "project-structure": "How to lay out single-stack and multi-stack repos.",
 };
-
-const argv = process.argv.slice(2);
-const has = (f: string) => argv.includes(f);
-const opt = (f: string) => {
-  const i = argv.indexOf(f);
-  return i === -1 ? undefined : argv[i + 1];
-};
-
-const CHECK = has("--check");
-const REF = opt("--ref") ?? "main";
-const SRC = opt("--src");
 
 /**
  * An expected failure in an upstream source or generated artifact operation.
@@ -117,9 +109,6 @@ const removeFile = Effect.fn("alchemy.removeFile")(function* (file: string) {
   yield* io(`remove ${file}`, () => rm(file));
 });
 
-const warnings: string[] = [];
-const warn = (msg: string) => warnings.push(msg);
-
 /* --------------------------------------------------------------------- git */
 
 /**
@@ -141,35 +130,52 @@ const GIT_ENV_KEYS = new Set([
   "GIT_CEILING_DIRECTORIES",
 ]);
 
-const cleanGitEnv = (): Record<string, string> =>
+const cleanGitEnv = (inherited: Record<string, string | undefined>): Record<string, string> =>
   Object.fromEntries(
-    Object.entries(process.env).filter(
+    Object.entries(inherited).filter(
       (e): e is [string, string] => e[1] !== undefined && !GIT_ENV_KEYS.has(e[0]),
     ),
   );
 
-const git = Effect.fn("alchemy.git")(function* (args: string[], cwd?: string) {
-  const result = yield* Effect.try({
-    try: () =>
-      Bun.spawnSync(["git", ...args], {
-        cwd,
-        env: cleanGitEnv(),
-        timeout: 120_000,
-        stdio: [null, "pipe", "pipe"],
-      }),
-    catch: (cause) => new BuildError({ operation: `git ${args.join(" ")}`, cause }),
-  });
-  if (result.exitCode !== 0) {
-    return yield* new BuildError({
-      operation: `git ${args.join(" ")}`,
-      cause: result.stderr.toString().trim(),
+type GitRunner = (args: string[], cwd?: string) => Effect.Effect<string, BuildError>;
+
+/**
+ * Runs git with the repository-location variables stripped, failing with a BuildError on a non-zero exit.
+ */
+export class Git extends Context.Service<Git, GitRunner>()("alchemy/Git") {}
+
+/**
+ * The real git runner.
+ * @param inherited The environment git starts from (the entry point passes process.env).
+ * @returns A layer providing Git.
+ */
+export const gitLayer = (inherited: Record<string, string | undefined>) =>
+  Layer.succeed(Git, spawnGit(inherited));
+
+const spawnGit = (inherited: Record<string, string | undefined>): GitRunner =>
+  Effect.fn("alchemy.git")(function* (args: string[], cwd?: string) {
+    const result = yield* Effect.try({
+      try: () =>
+        Bun.spawnSync(["git", ...args], {
+          cwd,
+          env: cleanGitEnv(inherited),
+          timeout: 120_000,
+          stdio: [null, "pipe", "pipe"],
+        }),
+      catch: (cause) => new BuildError({ operation: `git ${args.join(" ")}`, cause }),
     });
-  }
-  return result.stdout.toString().trim();
-});
+    if (result.exitCode !== 0) {
+      return yield* new BuildError({
+        operation: `git ${args.join(" ")}`,
+        cause: result.stderr.toString().trim(),
+      });
+    }
+    return result.stdout.toString().trim();
+  });
 
 /** Sparse, blobless checkout of just the paths we read. Cheap to refresh. */
-const syncCheckout = Effect.fn("alchemy.syncCheckout")(function* () {
+const syncCheckout = Effect.fn("alchemy.syncCheckout")(function* (CHECKOUT: string, REF: string) {
+  const git = yield* Git;
   if (!existsSync(join(CHECKOUT, ".git"))) {
     yield* git(["clone", "--filter=blob:none", "--no-checkout", "--depth", "1", REPO, CHECKOUT]);
     yield* git(
@@ -204,8 +210,23 @@ function wrap(items: string[], width = 88): string[] {
   return out;
 }
 
-const program = Effect.gen(function* () {
-  const root = SRC ?? (yield* syncCheckout());
+const build = Effect.fn("alchemy.build")(function* ({
+  CHECK,
+  REF,
+  SRC,
+}: {
+  CHECK: boolean;
+  REF: string;
+  SRC: string | undefined;
+}) {
+  const SKILL = yield* SkillRoot;
+  const REFS = join(SKILL, "references");
+  const CHECKOUT = join(SKILL, ".cache", "upstream");
+  const git = yield* Git;
+  const warnings: string[] = [];
+  const warn = (msg: string) => warnings.push(msg);
+
+  const root = SRC ?? (yield* syncCheckout(CHECKOUT, REF));
   const docsDir = join(root, DOCS_PREFIX);
   if (!existsSync(docsDir)) {
     return yield* new BuildError({ operation: "build", cause: `no docs at ${docsDir}` });
@@ -237,7 +258,7 @@ const program = Effect.gen(function* () {
   }
   const alchemyVersion = presetVars.get("alchemyVersion") ?? "unknown";
 
-  /** The effect-ts skill must document this exact version; see
+  /** The effect skill must document this exact version; see
    *  `effect-version.test.ts`, which fails when the two drift. */
   const wf = join(root, WORKSPACE_FILE);
   if (!existsSync(wf)) {
@@ -474,11 +495,11 @@ const program = Effect.gen(function* () {
       }
     }
     if (stale.length) {
-      console.error(`stale (${stale.length}):\n  ${stale.slice(0, 40).join("\n  ")}`);
-      process.exit(1);
+      yield* Console.error(`stale (${stale.length}):\n  ${stale.slice(0, 40).join("\n  ")}`);
+      return yield* new CliExit({ code: 1 });
     }
-    console.log(`up to date: ${entries.length} reference files`);
-    process.exit(0);
+    yield* Console.log(`up to date: ${entries.length} reference files`);
+    return;
   }
 
   // Remove generated files that upstream no longer has. Only `.md` under
@@ -499,16 +520,17 @@ const program = Effect.gen(function* () {
   /* ------------------------------------------------------------------- report */
 
   const outKB = entries.reduce((t, e) => t + e.bytes, 0) / 1024;
-  console.log(
+  yield* Console.log(
     `\n${entries.length} reference files (${outKB.toFixed(0)} KB) from ` +
       `alchemy ${alchemyVersion} @ ${sourceRev.sha} (${sourceRev.date})\n`,
   );
   for (const a of areas) {
-    console.log(`  ${a.padEnd(28)}${String(byArea(a).length).padStart(4)}`);
+    yield* Console.log(`  ${a.padEnd(28)}${String(byArea(a).length).padStart(4)}`);
   }
 
-  if (skillText === null) console.log("\n  SKILL.md not found; generated regions not written.");
-  else console.log("\n  SKILL.md generated regions updated.");
+  if (skillText === null)
+    yield* Console.log("\n  SKILL.md not found; generated regions not written.");
+  else yield* Console.log("\n  SKILL.md generated regions updated.");
 
   // Hand-authored prose in SKILL.md may name a topic file directly. A renamed
   // upstream slug silently breaks that; report it rather than guessing a fix.
@@ -521,31 +543,43 @@ const program = Effect.gen(function* () {
       .map((m) => m[1]!)
       .filter((p) => !existsSync(join(SKILL, p)));
     if (broken.length) {
-      console.log(`\n  SKILL.md prose references ${broken.length} missing file(s):`);
-      console.log(`    ${[...new Set(broken)].join(", ")}`);
+      yield* Console.log(`\n  SKILL.md prose references ${broken.length} missing file(s):`);
+      yield* Console.log(`    ${[...new Set(broken)].join(", ")}`);
     }
   }
 
   if (warnings.length) {
     const shown = [...new Set(warnings)];
-    console.log(`\n  ${warnings.length} warning(s):`);
-    for (const w of shown.slice(0, 25)) console.log(`    ${w}`);
-    if (shown.length > 25) console.log(`    ... and ${shown.length - 25} more`);
+    yield* Console.log(`\n  ${warnings.length} warning(s):`);
+    for (const w of shown.slice(0, 25)) yield* Console.log(`    ${w}`);
+    if (shown.length > 25) yield* Console.log(`    ... and ${shown.length - 25} more`);
   }
-  console.log();
+  yield* Console.log();
 });
 
+/**
+ * Runs the build command: rebuilds the corpus, or with --check reports stale files and exits 1.
+ *
+ * @param args - Arguments after the script path.
+ */
+export const run = (args: ReadonlyArray<string>): Effect.Effect<void, CliExit, Git> => {
+  const opt = (f: string) => {
+    const i = args.indexOf(f);
+    return i === -1 ? undefined : args[i + 1];
+  };
+  return build({
+    CHECK: args.includes("--check"),
+    REF: opt("--ref") ?? "main",
+    SRC: opt("--src"),
+  }).pipe(
+    Effect.catchTag("BuildError", (error) =>
+      Console.error(
+        `\n  ERROR  ${error.operation === "build" ? String(error.cause) : `${error.operation}: ${String(error.cause)}`}\n`,
+      ).pipe(Effect.andThen(new CliExit({ code: 1 }))),
+    ),
+  );
+};
+
 if (import.meta.main) {
-  Effect.runPromise(program).catch((error) => {
-    if (error instanceof BuildError) {
-      const message =
-        error.operation === "build"
-          ? String(error.cause)
-          : `${error.operation}: ${String(error.cause)}`;
-      console.error(`\n  ERROR  ${message}\n`);
-    } else {
-      console.error(error);
-    }
-    process.exitCode = 1;
-  });
+  await runMain(run(process.argv.slice(2)).pipe(Effect.provide(gitLayer(process.env))));
 }

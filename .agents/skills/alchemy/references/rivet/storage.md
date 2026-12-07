@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/rivet/storage
      upstream: website/src/content/docs/rivet/storage.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Storage
 
@@ -122,6 +122,8 @@ alarm: () =>
 `getAlarm` returns when the alarm is due, or `null`. `deleteAlarm` cancels it. An alarm moved or cancelled after it came due, but before `alarm` started, doesn't run. A room that needs several timers keeps them in a table and sets the alarm to the earliest.
 
 If `alarm` fails, Rivet runs it again: up to six more times, two seconds after the first failure and twice as long after each one since, unless the handler set a new alarm before failing. That's how Cloudflare retries alarms too.
+
+An alarm runs at least once. While `alarm` runs, `getAlarm` returns `null`, and if the node running it dies before it finishes, Rivet runs it again from the start on the next node, about 30 seconds later, counted as one of those six retries. Write `alarm` so a second run of the same alarm is harmless.
 
 ## Change state safely while calls overlap
 

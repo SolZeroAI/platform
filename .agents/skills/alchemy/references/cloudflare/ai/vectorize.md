@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/ai/vectorize
      upstream: website/src/content/docs/cloudflare/ai/vectorize.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Vector search with Vectorize
 

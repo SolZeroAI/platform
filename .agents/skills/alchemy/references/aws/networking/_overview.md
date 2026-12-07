@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/networking
      upstream: website/src/content/docs/aws/networking/index.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # VPC & networking
 
@@ -159,4 +159,8 @@ yield* AWS.EC2.Route("PrivateInternet", {
 });
 ```
 
-Network ACLs, peering, interface endpoints and IPv6 gateways are in the [EC2 reference](/providers/aws/ec2/vpc).
+Network ACLs, peering, interface endpoints and IPv6 gateways are in the [EC2 reference](/providers/aws/ec2#vpc).
+
+## Run at the edge
+
+A VPC lives in a region. To run instances at AWS's edge locations, close to users, [EC2 at the edge](/aws/networking/edge) gives you a virtual edge network beside your VPC, with a gateway, routes and BGP of your own.

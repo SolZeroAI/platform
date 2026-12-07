@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/digitalocean/what-is-digitalocean
      upstream: website/src/content/docs/digitalocean/what-is-digitalocean.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # What is DigitalOcean?
 

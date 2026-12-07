@@ -2,12 +2,12 @@
   "source": {
     "repo": "https://github.com/alchemy-run/alchemy.git",
     "ref": "main",
-    "sha": "d1f364a",
-    "date": "2026-11-15",
-    "alchemyVersion": "2.0.0-beta.87",
-    "effectVersion": "4.1.4"
+    "sha": "489dac8",
+    "date": "2026-12-05",
+    "alchemyVersion": "2.0.0-beta.88",
+    "effectVersion": "4.2.0"
   },
-  "generated": 851,
+  "generated": 948,
   "pages": [
     {
       "title": "Certificate authorities",
@@ -118,6 +118,438 @@
       "bytes": 4949
     },
     {
+      "title": "Archil",
+      "description": "Run a harness's sandboxes on Archil with AIArchil.Sandboxes, each started from an Archil image, named by its key and paused with its memory and files kept.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/archil",
+      "path": "references/ai/archil.md",
+      "upstream": "website/src/content/docs/ai/archil.mdx",
+      "url": "https://alchemy.run/ai/archil",
+      "lines": 43,
+      "bytes": 1742
+    },
+    {
+      "title": "Boat",
+      "description": "Run a harness's sandboxes on Boat with AIBoat.Sandboxes, each started from a Boat snapshot, found by a key label and stopped with its disk kept.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/boat",
+      "path": "references/ai/boat.md",
+      "upstream": "website/src/content/docs/ai/boat.mdx",
+      "url": "https://alchemy.run/ai/boat",
+      "lines": 64,
+      "bytes": 2262
+    },
+    {
+      "title": "Cloudflare Containers",
+      "description": "Run a harness's sandboxes on Cloudflare Containers with AICloudflare.Sandboxes, each a container of its own Durable Object, saved in a snapshot when idle and optionally kept in Durable Object storage.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/cloudflare-containers",
+      "path": "references/ai/cloudflare-containers.md",
+      "upstream": "website/src/content/docs/ai/cloudflare-containers.mdx",
+      "url": "https://alchemy.run/ai/cloudflare-containers",
+      "lines": 243,
+      "bytes": 11567
+    },
+    {
+      "title": "Cloudflare",
+      "description": "Host a process on Cloudflare Durable Objects. Each session is one Durable Object of the Worker that provides the Layer, with its own storage and alarm.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/cloudflare",
+      "path": "references/ai/cloudflare.md",
+      "upstream": "website/src/content/docs/ai/cloudflare.mdx",
+      "url": "https://alchemy.run/ai/cloudflare",
+      "lines": 141,
+      "bytes": 5503
+    },
+    {
+      "title": "Code mode",
+      "description": "List tools inside AI.CodeMode and the model reaches them from a program it writes, against typed declarations of each tool, on any harness.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/code-mode",
+      "path": "references/ai/code-mode.md",
+      "upstream": "website/src/content/docs/ai/code-mode.mdx",
+      "url": "https://alchemy.run/ai/code-mode",
+      "lines": 279,
+      "bytes": 10072
+    },
+    {
+      "title": "Coding tools",
+      "description": "AI.Bash, AI.Read, AI.Edit, AI.Write, AI.Grep and AI.Glob are names every harness implements its own way. Use a harness's own tools, or replace any of them with yours.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/coding-tools",
+      "path": "references/ai/coding-tools.md",
+      "upstream": "website/src/content/docs/ai/coding-tools.mdx",
+      "url": "https://alchemy.run/ai/coding-tools",
+      "lines": 142,
+      "bytes": 5753
+    },
+    {
+      "title": "Build your own",
+      "description": "Write an AI.Sandboxes Layer for a sandbox platform of your own, or one that finds, creates and suspends sandboxes differently from the Layers @alchemy.run/ai ships.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/custom-sandboxes",
+      "path": "references/ai/custom-sandboxes.md",
+      "upstream": "website/src/content/docs/ai/custom-sandboxes.mdx",
+      "url": "https://alchemy.run/ai/custom-sandboxes",
+      "lines": 120,
+      "bytes": 4825
+    },
+    {
+      "title": "Daytona",
+      "description": "Run a harness's sandboxes on Daytona with AIDaytona.Sandboxes, each started from a Daytona snapshot, named by its key and stopped with its disk kept.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/daytona",
+      "path": "references/ai/daytona.md",
+      "upstream": "website/src/content/docs/ai/daytona.mdx",
+      "url": "https://alchemy.run/ai/daytona",
+      "lines": 68,
+      "bytes": 2501
+    },
+    {
+      "title": "Delegation",
+      "description": "A user delegates work to a session, which then calls tools, models and commands as them, checked by your own Effect RPC middleware. Set it up step by step, then apply it to scoping data, revoking access, metering and Domain commands.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/delegation",
+      "path": "references/ai/delegation.md",
+      "upstream": "website/src/content/docs/ai/delegation.mdx",
+      "url": "https://alchemy.run/ai/delegation",
+      "lines": 284,
+      "bytes": 11106
+    },
+    {
+      "title": "Processes and Domain models",
+      "description": "Mention a Domain model's commands and views in a process's prose, say who each session acts as, and let a policy hand it work. A process belongs to no model, can work with several, and reports by sending their commands.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/domain",
+      "path": "references/ai/domain.md",
+      "upstream": "website/src/content/docs/ai/domain.mdx",
+      "url": "https://alchemy.run/ai/domain",
+      "lines": 210,
+      "bytes": 10577
+    },
+    {
+      "title": "E2B",
+      "description": "Run a harness's sandboxes on E2B with AIE2B.Sandboxes, each started from an E2B template, found by its key metadata and paused with its memory and files kept.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/e2b",
+      "path": "references/ai/e2b.md",
+      "upstream": "website/src/content/docs/ai/e2b.mdx",
+      "url": "https://alchemy.run/ai/e2b",
+      "lines": 59,
+      "bytes": 2016
+    },
+    {
+      "title": "Effect Cluster",
+      "description": "Host a process on Effect Cluster entities. Each session is an entity id, with its state in the cluster's Postgres, on runners in the pool you give it.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/effect-cluster",
+      "path": "references/ai/effect-cluster.md",
+      "upstream": "website/src/content/docs/ai/effect-cluster.mdx",
+      "url": "https://alchemy.run/ai/effect-cluster",
+      "lines": 115,
+      "bytes": 5300
+    },
+    {
+      "title": "Connect a front end",
+      "description": "A front end sends commands and reads the board through your Domain model's Api, and reads an agent's status, transcript and answer as it is written from its session, polled or pushed over a socket.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/front-end",
+      "path": "references/ai/front-end.md",
+      "upstream": "website/src/content/docs/ai/front-end.mdx",
+      "url": "https://alchemy.run/ai/front-end",
+      "lines": 1333,
+      "bytes": 51669
+    },
+    {
+      "title": "Choose a harness",
+      "description": "A process names no coding agent. Provide Pi.HarnessLive or OpenCode.HarnessLive where its Layers are provided, and set the model sessions run on with AI.DefaultModel.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/harnesses",
+      "path": "references/ai/harnesses.md",
+      "upstream": "website/src/content/docs/ai/harnesses.mdx",
+      "url": "https://alchemy.run/ai/harnesses",
+      "lines": 67,
+      "bytes": 3088
+    },
+    {
+      "title": "Where sessions run",
+      "description": "Give a process's Layer to a host and each of its sessions runs in an object of its own. Policies, sagas and Workers hold a session by its key, send it work, and read where it stands and its transcript.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/hosting",
+      "path": "references/ai/hosting.md",
+      "upstream": "website/src/content/docs/ai/hosting.mdx",
+      "url": "https://alchemy.run/ai/hosting",
+      "lines": 174,
+      "bytes": 7809
+    },
+    {
+      "title": "In memory",
+      "description": "Host a process in one program's memory with AI.MemorySessions, and play it with AI.scripted in place of a model, for tests and single-process apps.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/in-memory",
+      "path": "references/ai/in-memory.md",
+      "upstream": "website/src/content/docs/ai/in-memory.mdx",
+      "url": "https://alchemy.run/ai/in-memory",
+      "lines": 47,
+      "bytes": 1880
+    },
+    {
+      "title": "AI",
+      "description": "Model agentic processes in code with @alchemy.run/ai. A process is prose that mentions the tools, models, other processes and business domain it works on, and runs on any agent harness.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai",
+      "path": "references/ai/_overview.md",
+      "upstream": "website/src/content/docs/ai/index.mdx",
+      "url": "https://alchemy.run/ai",
+      "lines": 101,
+      "bytes": 3680
+    },
+    {
+      "title": "MCP servers",
+      "description": "Name an MCP server once with AI.McpServer, reach it with an Effect AI McpClient Layer, and give its tools to any harness.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/mcp-servers",
+      "path": "references/ai/mcp-servers.md",
+      "upstream": "website/src/content/docs/ai/mcp-servers.mdx",
+      "url": "https://alchemy.run/ai/mcp-servers",
+      "lines": 59,
+      "bytes": 2393
+    },
+    {
+      "title": "Modal",
+      "description": "Run a harness's sandboxes on Modal with AIModal.Sandboxes, each started from a Modal image and named by its key. Modal has no pause, so an idle sandbox ends.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/modal",
+      "path": "references/ai/modal.md",
+      "upstream": "website/src/content/docs/ai/modal.mdx",
+      "url": "https://alchemy.run/ai/modal",
+      "lines": 69,
+      "bytes": 2350
+    },
+    {
+      "title": "Models",
+      "description": "Name a model once with AI.Model and back it with any Effect AI LanguageModel Layer, so a harness changes LLM by changing one Layer.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/models",
+      "path": "references/ai/models.md",
+      "upstream": "website/src/content/docs/ai/models.mdx",
+      "url": "https://alchemy.run/ai/models",
+      "lines": 217,
+      "bytes": 7892
+    },
+    {
+      "title": "OpenCode",
+      "description": "Run sessions on OpenCode inside a Cloudflare Durable Object. Your models answer its requests and your tools run beside it, and a sandbox is only where tools find files and a shell.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/opencode",
+      "path": "references/ai/opencode.md",
+      "upstream": "website/src/content/docs/ai/opencode.mdx",
+      "url": "https://alchemy.run/ai/opencode",
+      "lines": 238,
+      "bytes": 12675
+    },
+    {
+      "title": "Pi",
+      "description": "Run sessions on Pi Durable, the engine of the Pi coding agent. Conversations in a Durable Object's SQLite, tools and models as Layers, coding tools in a sandbox, extensions, and runs that resume after a crash.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/pi",
+      "path": "references/ai/pi.md",
+      "upstream": "website/src/content/docs/ai/pi.mdx",
+      "url": "https://alchemy.run/ai/pi",
+      "lines": 321,
+      "bytes": 17465
+    },
+    {
+      "title": "Processes that use processes",
+      "description": "A process that mentions another may follow it, reading its prose into its own conversation, or start it as a session of its own. Models are mentioned the same way.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/process-graphs",
+      "path": "references/ai/process-graphs.md",
+      "upstream": "website/src/content/docs/ai/process-graphs.mdx",
+      "url": "https://alchemy.run/ai/process-graphs",
+      "lines": 128,
+      "bytes": 5297
+    },
+    {
+      "title": "Processes",
+      "description": "Declare a process with AI.Process: prose that says how to do a piece of work with the tools, models and other processes it mentions. Reach sessions of it by key and talk to them.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/processes",
+      "path": "references/ai/processes.md",
+      "upstream": "website/src/content/docs/ai/processes.mdx",
+      "url": "https://alchemy.run/ai/processes",
+      "lines": 262,
+      "bytes": 11017
+    },
+    {
+      "title": "Project layout",
+      "description": "How to lay out an Alchemy AI project. One file per tool and per process, named after what it declares and its kind, with the contract and its Layer together.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/project-layout",
+      "path": "references/ai/project-layout.md",
+      "upstream": "website/src/content/docs/ai/project-layout.mdx",
+      "url": "https://alchemy.run/ai/project-layout",
+      "lines": 134,
+      "bytes": 5121
+    },
+    {
+      "title": "Rivet",
+      "description": "Host a process on Rivet Durable Objects. Each session is an actor with its own SQLite, on nodes in the pool you give it.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/rivet",
+      "path": "references/ai/rivet.md",
+      "upstream": "website/src/content/docs/ai/rivet.mdx",
+      "url": "https://alchemy.run/ai/rivet",
+      "lines": 101,
+      "bytes": 4558
+    },
+    {
+      "title": "Sandbox gateways",
+      "description": "A sandbox runs code you don't trust. A gateway runs the sandbox's bindings outside it, so the program calls GitHub, S3 or any other binding without holding a credential.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/sandbox-gateway",
+      "path": "references/ai/sandbox-gateway.md",
+      "upstream": "website/src/content/docs/ai/sandbox-gateway.mdx",
+      "url": "https://alchemy.run/ai/sandbox-gateway",
+      "lines": 418,
+      "bytes": 15395
+    },
+    {
+      "title": "Sandboxes",
+      "description": "AI.Sandboxes maps each conversation to a sandbox on Boat, E2B, Daytona, Modal, Archil or Cloudflare Containers, and AI.Sandbox gives a tool that conversation's files and shell.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/sandboxes",
+      "path": "references/ai/sandboxes.md",
+      "upstream": "website/src/content/docs/ai/sandboxes.mdx",
+      "url": "https://alchemy.run/ai/sandboxes",
+      "lines": 152,
+      "bytes": 7272
+    },
+    {
+      "title": "Tools",
+      "description": "Declare a tool with AI.Tool — its parameters, what it returns and how it fails — and implement it as a Layer or on the class, on any harness.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/tools",
+      "path": "references/ai/tools.md",
+      "upstream": "website/src/content/docs/ai/tools.mdx",
+      "url": "https://alchemy.run/ai/tools",
+      "lines": 247,
+      "bytes": 9195
+    },
+    {
+      "title": "Part 1: A process",
+      "description": "Start an issue board run by AI processes. Declare a model, describe the work as a process, host each of its sessions in a Durable Object, and ask a session from a Worker.",
+      "area": "ai",
+      "group": "tutorial",
+      "slug": "ai/tutorial/part-1",
+      "path": "references/ai/tutorial/part-1.md",
+      "upstream": "website/src/content/docs/ai/tutorial/part-1.mdx",
+      "url": "https://alchemy.run/ai/tutorial/part-1",
+      "lines": 189,
+      "bytes": 7082
+    },
+    {
+      "title": "Part 2: A board to report to",
+      "description": "Declare a board of issues with an aggregate, two commands and a view, and mention the command and the view a Triage session may use, so it reports by sending a command.",
+      "area": "ai",
+      "group": "tutorial",
+      "slug": "ai/tutorial/part-2",
+      "path": "references/ai/tutorial/part-2.md",
+      "upstream": "website/src/content/docs/ai/tutorial/part-2.mdx",
+      "url": "https://alchemy.run/ai/tutorial/part-2",
+      "lines": 302,
+      "bytes": 10795
+    },
+    {
+      "title": "Part 3: Events start the work",
+      "description": "Let the board decide when a session starts. A Domain policy hands each reported issue to its Triage session and passes replies on, and GitHub's events become commands.",
+      "area": "ai",
+      "group": "tutorial",
+      "slug": "ai/tutorial/part-3",
+      "path": "references/ai/tutorial/part-3.md",
+      "upstream": "website/src/content/docs/ai/tutorial/part-3.mdx",
+      "url": "https://alchemy.run/ai/tutorial/part-3",
+      "lines": 375,
+      "bytes": 13701
+    },
+    {
+      "title": "Part 4: The repository, and another harness",
+      "description": "Give each session a sandbox with the repository, coding tools to read it, tools of your own to search and answer, and a process to follow. Then run the same sessions on OpenCode.",
+      "area": "ai",
+      "group": "tutorial",
+      "slug": "ai/tutorial/part-4",
+      "path": "references/ai/tutorial/part-4.md",
+      "upstream": "website/src/content/docs/ai/tutorial/part-4.mdx",
+      "url": "https://alchemy.run/ai/tutorial/part-4",
+      "lines": 323,
+      "bytes": 12221
+    },
+    {
+      "title": "Part 5: Prove what a session can't break",
+      "description": "State the board's rules on its aggregate and verify them with Domain's prover, so no command a session sends can break them, whatever the model decides to do.",
+      "area": "ai",
+      "group": "tutorial",
+      "slug": "ai/tutorial/part-5",
+      "path": "references/ai/tutorial/part-5.md",
+      "upstream": "website/src/content/docs/ai/tutorial/part-5.mdx",
+      "url": "https://alchemy.run/ai/tutorial/part-5",
+      "lines": 276,
+      "bytes": 10337
+    },
+    {
+      "title": "Part 6: Act for a maintainer",
+      "description": "Delegate to sessions. Guard labeling with Effect RPC middleware, run the triage sessions as the board's bot, let a signed-in maintainer ask a session that acts as them, and refuse anyone who is no longer a maintainer, on every call.",
+      "area": "ai",
+      "group": "tutorial",
+      "slug": "ai/tutorial/part-6",
+      "path": "references/ai/tutorial/part-6.md",
+      "upstream": "website/src/content/docs/ai/tutorial/part-6.mdx",
+      "url": "https://alchemy.run/ai/tutorial/part-6",
+      "lines": 277,
+      "bytes": 10135
+    },
+    {
+      "title": "What is Alchemy AI?",
+      "description": "The concepts of Alchemy AI, from the top down. Processes describe agentic work in prose, mention the tools, models and business domain they work on, and deploy with their infrastructure as one type-checked program.",
+      "area": "ai",
+      "group": "",
+      "slug": "ai/what-is-alchemy-ai",
+      "path": "references/ai/what-is-alchemy-ai.md",
+      "upstream": "website/src/content/docs/ai/what-is-alchemy-ai.mdx",
+      "url": "https://alchemy.run/ai/what-is-alchemy-ai",
+      "lines": 362,
+      "bytes": 16518
+    },
+    {
       "title": "Effect HTTP",
       "description": "Schema-validated REST endpoints with an rpc-like typed interface — for trust boundaries where consumers want a plain HTTP client.",
       "area": "apis",
@@ -198,8 +630,8 @@
       "path": "references/archil/compute/programs.md",
       "upstream": "website/src/content/docs/archil/compute/programs.mdx",
       "url": "https://alchemy.run/archil/compute/programs",
-      "lines": 179,
-      "bytes": 5369
+      "lines": 181,
+      "bytes": 5693
     },
     {
       "title": "Sandboxes",
@@ -342,8 +774,8 @@
       "path": "references/archil/tutorial/part-2.md",
       "upstream": "website/src/content/docs/archil/tutorial/part-2.mdx",
       "url": "https://alchemy.run/archil/tutorial/part-2",
-      "lines": 84,
-      "bytes": 2712
+      "lines": 88,
+      "bytes": 3125
     },
     {
       "title": "Part 3: A Fork per User",
@@ -498,8 +930,8 @@
       "path": "references/aws/compute/ec2.md",
       "upstream": "website/src/content/docs/aws/compute/ec2.mdx",
       "url": "https://alchemy.run/aws/compute/ec2",
-      "lines": 131,
-      "bytes": 6439
+      "lines": 187,
+      "bytes": 8974
     },
     {
       "title": "ECS Sandboxes",
@@ -654,8 +1086,8 @@
       "path": "references/aws/data/rds.md",
       "upstream": "website/src/content/docs/aws/data/rds.mdx",
       "url": "https://alchemy.run/aws/data/rds",
-      "lines": 148,
-      "bytes": 8000
+      "lines": 173,
+      "bytes": 9545
     },
     {
       "title": "S3",
@@ -704,6 +1136,18 @@
       "url": "https://alchemy.run/aws/frontend/astro",
       "lines": 231,
       "bytes": 6643
+    },
+    {
+      "title": "Effect UI",
+      "description": "Deploy Effect UI SPA, SSR, SSG, and hybrid applications to AWS with native local development.",
+      "area": "aws",
+      "group": "frontend",
+      "slug": "aws/frontend/effect-ui",
+      "path": "references/aws/frontend/effect-ui.md",
+      "upstream": "website/src/content/docs/aws/frontend/effect-ui.mdx",
+      "url": "https://alchemy.run/aws/frontend/effect-ui",
+      "lines": 319,
+      "bytes": 9239
     },
     {
       "title": "Foldkit",
@@ -894,8 +1338,8 @@
       "path": "references/aws/frontend/websites.md",
       "upstream": "website/src/content/docs/aws/frontend/websites.mdx",
       "url": "https://alchemy.run/aws/frontend/websites",
-      "lines": 141,
-      "bytes": 6244
+      "lines": 143,
+      "bytes": 6350
     },
     {
       "title": "IAM and bindings",
@@ -930,8 +1374,8 @@
       "path": "references/aws/local-development.md",
       "upstream": "website/src/content/docs/aws/local-development.mdx",
       "url": "https://alchemy.run/aws/local-development",
-      "lines": 265,
-      "bytes": 10776
+      "lines": 279,
+      "bytes": 11396
     },
     {
       "title": "DynamoDB Streams",
@@ -947,15 +1391,15 @@
     },
     {
       "title": "EventBridge & Scheduler",
-      "description": "How EventBridge buses route events to targets by matching their content, how runtimes publish and consume events, and how EventBridge Scheduler runs Functions, Queues and tasks on a schedule.",
+      "description": "How EventBridge buses route events to targets by matching their content, how runtimes publish and consume events, and how EventBridge Scheduler runs Functions, Queues and tasks on a schedule, including schedules created at runtime.",
       "area": "aws",
       "group": "messaging",
       "slug": "aws/messaging/eventbridge",
       "path": "references/aws/messaging/eventbridge.md",
       "upstream": "website/src/content/docs/aws/messaging/eventbridge.mdx",
       "url": "https://alchemy.run/aws/messaging/eventbridge",
-      "lines": 148,
-      "bytes": 6721
+      "lines": 222,
+      "bytes": 10612
     },
     {
       "title": "Kinesis",
@@ -1018,6 +1462,18 @@
       "bytes": 6262
     },
     {
+      "title": "EC2 at the edge",
+      "description": "How EC2 at the edge runs instances at AWS edge locations on Dedicated Hosts, with a virtual edge network of your own beside your VPC, and how to route, announce and peer its traffic.",
+      "area": "aws",
+      "group": "networking",
+      "slug": "aws/networking/edge",
+      "path": "references/aws/networking/edge.md",
+      "upstream": "website/src/content/docs/aws/networking/edge.mdx",
+      "url": "https://alchemy.run/aws/networking/edge",
+      "lines": 167,
+      "bytes": 7943
+    },
+    {
       "title": "VPC & networking",
       "description": "How a VPC, its subnets, route tables, gateways and security groups decide what can reach what on AWS, which runtimes need one, and how to build one with the Network helper or by hand.",
       "area": "aws",
@@ -1026,20 +1482,116 @@
       "path": "references/aws/networking/_overview.md",
       "upstream": "website/src/content/docs/aws/networking/index.mdx",
       "url": "https://alchemy.run/aws/networking",
-      "lines": 163,
-      "bytes": 7238
+      "lines": 167,
+      "bytes": 7476
+    },
+    {
+      "title": "Canaries & real-user monitoring",
+      "description": "Check that your site works with a scheduled Synthetics canary, and see how it performs for real visitors with a CloudWatch RUM app monitor.",
+      "area": "aws",
+      "group": "observability",
+      "slug": "aws/observability/canaries-and-rum",
+      "path": "references/aws/observability/canaries-and-rum.md",
+      "upstream": "website/src/content/docs/aws/observability/canaries-and-rum.mdx",
+      "url": "https://alchemy.run/aws/observability/canaries-and-rum",
+      "lines": 90,
+      "bytes": 3942
     },
     {
       "title": "CloudWatch",
-      "description": "How CloudWatch collects logs and metrics from every AWS service, and how alarms and dashboards declared next to your resources watch them.",
+      "description": "How CloudWatch collects metrics from every AWS service, how alarms and dashboards declared next to your resources watch them, and how one account sees every other account's telemetry.",
       "area": "aws",
       "group": "observability",
       "slug": "aws/observability/cloudwatch",
       "path": "references/aws/observability/cloudwatch.md",
       "upstream": "website/src/content/docs/aws/observability/cloudwatch.mdx",
       "url": "https://alchemy.run/aws/observability/cloudwatch",
-      "lines": 136,
-      "bytes": 5401
+      "lines": 169,
+      "bytes": 6962
+    },
+    {
+      "title": "Logs",
+      "description": "How CloudWatch Logs keeps what your Functions and Tasks write, how long it keeps it, and how to count, alert on and act on log lines.",
+      "area": "aws",
+      "group": "observability",
+      "slug": "aws/observability/logs",
+      "path": "references/aws/observability/logs.md",
+      "upstream": "website/src/content/docs/aws/observability/logs.mdx",
+      "url": "https://alchemy.run/aws/observability/logs",
+      "lines": 161,
+      "bytes": 5913
+    },
+    {
+      "title": "CloudWatch Omni",
+      "description": "CloudWatch Omni's domains and spaces, where people sign in and own SLOs over your telemetry, plus lookup tables for queries and experiments that score AI agents.",
+      "area": "aws",
+      "group": "observability",
+      "slug": "aws/observability/omni",
+      "path": "references/aws/observability/omni.md",
+      "upstream": "website/src/content/docs/aws/observability/omni.mdx",
+      "url": "https://alchemy.run/aws/observability/omni",
+      "lines": 179,
+      "bytes": 7759
+    },
+    {
+      "title": "OpenTelemetry",
+      "description": "Send a runtime's own spans, metrics and logs to CloudWatch over OpenTelemetry, signed by the runtime's AWS identity, with no ingest token.",
+      "area": "aws",
+      "group": "observability",
+      "slug": "aws/observability/opentelemetry",
+      "path": "references/aws/observability/opentelemetry.md",
+      "upstream": "website/src/content/docs/aws/observability/opentelemetry.mdx",
+      "url": "https://alchemy.run/aws/observability/opentelemetry",
+      "lines": 124,
+      "bytes": 5547
+    },
+    {
+      "title": "Observability on AWS",
+      "description": "Where logs, metrics and traces go on AWS, what watches them, and which page covers each.",
+      "area": "aws",
+      "group": "observability",
+      "slug": "aws/observability/overview",
+      "path": "references/aws/observability/overview.md",
+      "upstream": "website/src/content/docs/aws/observability/overview.mdx",
+      "url": "https://alchemy.run/aws/observability/overview",
+      "lines": 72,
+      "bytes": 4596
+    },
+    {
+      "title": "Prometheus & Grafana",
+      "description": "Store Prometheus metrics in an Amazon Managed Service for Prometheus workspace, fill it from a scraper or your own code, and graph it in Amazon Managed Grafana.",
+      "area": "aws",
+      "group": "observability",
+      "slug": "aws/observability/prometheus-grafana",
+      "path": "references/aws/observability/prometheus-grafana.md",
+      "upstream": "website/src/content/docs/aws/observability/prometheus-grafana.mdx",
+      "url": "https://alchemy.run/aws/observability/prometheus-grafana",
+      "lines": 113,
+      "bytes": 4780
+    },
+    {
+      "title": "SLOs",
+      "description": "Set a reliability target for a service and track its error budget, with Application Signals over CloudWatch metrics or CloudWatch Omni over OpenTelemetry metrics.",
+      "area": "aws",
+      "group": "observability",
+      "slug": "aws/observability/slos",
+      "path": "references/aws/observability/slos.md",
+      "upstream": "website/src/content/docs/aws/observability/slos.mdx",
+      "url": "https://alchemy.run/aws/observability/slos",
+      "lines": 97,
+      "bytes": 4698
+    },
+    {
+      "title": "Traces",
+      "description": "Where AWS keeps the spans of a request's path through your services, how Transaction Search moves them into CloudWatch Logs, and how to turn it on from a Stack.",
+      "area": "aws",
+      "group": "observability",
+      "slug": "aws/observability/traces",
+      "path": "references/aws/observability/traces.md",
+      "upstream": "website/src/content/docs/aws/observability/traces.mdx",
+      "url": "https://alchemy.run/aws/observability/traces",
+      "lines": 59,
+      "bytes": 3460
     },
     {
       "title": "Federated identity",
@@ -1062,20 +1614,20 @@
       "path": "references/aws/security/secrets-env.md",
       "upstream": "website/src/content/docs/aws/security/secrets-env.mdx",
       "url": "https://alchemy.run/aws/security/secrets-env",
-      "lines": 101,
-      "bytes": 4671
+      "lines": 103,
+      "bytes": 5219
     },
     {
       "title": "Setup",
-      "description": "Connect Alchemy to AWS with SSO, console login, stored access keys, or CI environment credentials.",
+      "description": "Connect Alchemy to AWS with an AWS CLI profile (console login, SSO, credential_process, assumed roles), stored access keys, or CI environment credentials.",
       "area": "aws",
       "group": "",
       "slug": "aws/setup",
       "path": "references/aws/setup.md",
       "upstream": "website/src/content/docs/aws/setup.mdx",
       "url": "https://alchemy.run/aws/setup",
-      "lines": 108,
-      "bytes": 4170
+      "lines": 129,
+      "bytes": 5682
     },
     {
       "title": "Part 1: Your First Stack",
@@ -1146,8 +1698,8 @@
       "path": "references/aws/what-is-aws.md",
       "upstream": "website/src/content/docs/aws/what-is-aws.mdx",
       "url": "https://alchemy.run/aws/what-is-aws",
-      "lines": 245,
-      "bytes": 12566
+      "lines": 251,
+      "bytes": 12856
     },
     {
       "title": "Datasets & ingest",
@@ -1603,7 +2155,7 @@
       "upstream": "website/src/content/docs/boat/account-and-keys.mdx",
       "url": "https://alchemy.run/boat/account-and-keys",
       "lines": 121,
-      "bytes": 6541
+      "bytes": 6837
     },
     {
       "title": "Boat",
@@ -1662,8 +2214,8 @@
       "path": "references/boat/sandboxes/programs.md",
       "upstream": "website/src/content/docs/boat/sandboxes/programs.mdx",
       "url": "https://alchemy.run/boat/sandboxes/programs",
-      "lines": 104,
-      "bytes": 3640
+      "lines": 106,
+      "bytes": 3966
     },
     {
       "title": "Sandboxes",
@@ -1735,7 +2287,7 @@
       "upstream": "website/src/content/docs/boat/setup.mdx",
       "url": "https://alchemy.run/boat/setup",
       "lines": 58,
-      "bytes": 1801
+      "bytes": 2104
     },
     {
       "title": "Part 1: Build a Snapshot",
@@ -1914,8 +2466,8 @@
       "path": "references/cli/drift.md",
       "upstream": "website/src/content/docs/cli/drift.mdx",
       "url": "https://alchemy.run/cli/drift",
-      "lines": 69,
-      "bytes": 2766
+      "lines": 74,
+      "bytes": 3197
     },
     {
       "title": "CLI",
@@ -1926,8 +2478,8 @@
       "path": "references/cli/_overview.md",
       "upstream": "website/src/content/docs/cli/index.mdx",
       "url": "https://alchemy.run/cli",
-      "lines": 129,
-      "bytes": 8718
+      "lines": 135,
+      "bytes": 9092
     },
     {
       "title": "Inspecting State",
@@ -2178,8 +2730,8 @@
       "path": "references/cloudflare/compute/containers.md",
       "upstream": "website/src/content/docs/cloudflare/compute/containers.mdx",
       "url": "https://alchemy.run/cloudflare/compute/containers",
-      "lines": 820,
-      "bytes": 29808
+      "lines": 882,
+      "bytes": 32106
     },
     {
       "title": "Bind to another Worker's Durable Object",
@@ -2202,8 +2754,8 @@
       "path": "references/cloudflare/compute/durable-objects.md",
       "upstream": "website/src/content/docs/cloudflare/compute/durable-objects.mdx",
       "url": "https://alchemy.run/cloudflare/compute/durable-objects",
-      "lines": 751,
-      "bytes": 28131
+      "lines": 813,
+      "bytes": 30840
     },
     {
       "title": "Effect workflows",
@@ -2214,8 +2766,8 @@
       "path": "references/cloudflare/compute/effect-workflows.md",
       "upstream": "website/src/content/docs/cloudflare/compute/effect-workflows.mdx",
       "url": "https://alchemy.run/cloudflare/compute/effect-workflows",
-      "lines": 278,
-      "bytes": 9488
+      "lines": 289,
+      "bytes": 9880
     },
     {
       "title": "Gradual deployments",
@@ -2226,8 +2778,8 @@
       "path": "references/cloudflare/compute/gradual-deployments.md",
       "upstream": "website/src/content/docs/cloudflare/compute/gradual-deployments.mdx",
       "url": "https://alchemy.run/cloudflare/compute/gradual-deployments",
-      "lines": 392,
-      "bytes": 13919
+      "lines": 394,
+      "bytes": 14003
     },
     {
       "title": "Accept WebSockets",
@@ -2238,8 +2790,8 @@
       "path": "references/cloudflare/compute/hibernatable-websockets.md",
       "upstream": "website/src/content/docs/cloudflare/compute/hibernatable-websockets.mdx",
       "url": "https://alchemy.run/cloudflare/compute/hibernatable-websockets",
-      "lines": 718,
-      "bytes": 23413
+      "lines": 735,
+      "bytes": 23832
     },
     {
       "title": "Worker Previews",
@@ -2263,7 +2815,7 @@
       "upstream": "website/src/content/docs/cloudflare/compute/python-workers.mdx",
       "url": "https://alchemy.run/cloudflare/compute/python-workers",
       "lines": 252,
-      "bytes": 7876
+      "bytes": 7927
     },
     {
       "title": "Rate limiting",
@@ -2286,8 +2838,20 @@
       "path": "references/cloudflare/compute/run-a-container.md",
       "upstream": "website/src/content/docs/cloudflare/compute/run-a-container.mdx",
       "url": "https://alchemy.run/cloudflare/compute/run-a-container",
-      "lines": 480,
-      "bytes": 15330
+      "lines": 479,
+      "bytes": 15288
+    },
+    {
+      "title": "Accept TCP connections",
+      "description": "Serve raw TCP from a Worker's connect handler, expose it on a public port with Spectrum, and open TCP connections to it from other Workers.",
+      "area": "cloudflare",
+      "group": "compute",
+      "slug": "cloudflare/compute/tcp",
+      "path": "references/cloudflare/compute/tcp.md",
+      "upstream": "website/src/content/docs/cloudflare/compute/tcp.mdx",
+      "url": "https://alchemy.run/cloudflare/compute/tcp",
+      "lines": 177,
+      "bytes": 5969
     },
     {
       "title": "Worker Loader",
@@ -2310,8 +2874,8 @@
       "path": "references/cloudflare/compute/workers-for-platforms.md",
       "upstream": "website/src/content/docs/cloudflare/compute/workers-for-platforms.mdx",
       "url": "https://alchemy.run/cloudflare/compute/workers-for-platforms",
-      "lines": 168,
-      "bytes": 6270
+      "lines": 340,
+      "bytes": 12338
     },
     {
       "title": "Workers",
@@ -2322,8 +2886,8 @@
       "path": "references/cloudflare/compute/workers.md",
       "upstream": "website/src/content/docs/cloudflare/compute/workers.mdx",
       "url": "https://alchemy.run/cloudflare/compute/workers",
-      "lines": 770,
-      "bytes": 25715
+      "lines": 801,
+      "bytes": 26756
     },
     {
       "title": "Workflows",
@@ -2334,8 +2898,8 @@
       "path": "references/cloudflare/compute/workflows.md",
       "upstream": "website/src/content/docs/cloudflare/compute/workflows.mdx",
       "url": "https://alchemy.run/cloudflare/compute/workflows",
-      "lines": 458,
-      "bytes": 17132
+      "lines": 467,
+      "bytes": 17348
     },
     {
       "title": "Store Git Repos with Artifacts",
@@ -2514,8 +3078,8 @@
       "path": "references/cloudflare/email/email-worker.md",
       "upstream": "website/src/content/docs/cloudflare/email/email-worker.mdx",
       "url": "https://alchemy.run/cloudflare/email/email-worker",
-      "lines": 176,
-      "bytes": 5872
+      "lines": 195,
+      "bytes": 6581
     },
     {
       "title": "Email",
@@ -2538,8 +3102,8 @@
       "path": "references/cloudflare/email/send-and-receive.md",
       "upstream": "website/src/content/docs/cloudflare/email/send-and-receive.mdx",
       "url": "https://alchemy.run/cloudflare/email/send-and-receive",
-      "lines": 263,
-      "bytes": 8890
+      "lines": 308,
+      "bytes": 10154
     },
     {
       "title": "Astro",
@@ -2552,6 +3116,18 @@
       "url": "https://alchemy.run/cloudflare/frontend/astro",
       "lines": 321,
       "bytes": 9064
+    },
+    {
+      "title": "Effect UI",
+      "description": "Deploy Effect UI SPA, SSR, SSG, and hybrid applications to Cloudflare Workers.",
+      "area": "cloudflare",
+      "group": "frontend",
+      "slug": "cloudflare/frontend/effect-ui",
+      "path": "references/cloudflare/frontend/effect-ui.md",
+      "upstream": "website/src/content/docs/cloudflare/frontend/effect-ui.mdx",
+      "url": "https://alchemy.run/cloudflare/frontend/effect-ui",
+      "lines": 302,
+      "bytes": 9157
     },
     {
       "title": "Foldkit",
@@ -2567,15 +3143,15 @@
     },
     {
       "title": "Frontend frameworks",
-      "description": "Deploy Vite, Foldkit, Astro, Next.js, vinext, Nuxt, SvelteKit, Waku, or any static build to Cloudflare Workers with first-class Website resources.",
+      "description": "Deploy Vite, Foldkit, Effect UI, Astro, Next.js, vinext, Nuxt, SvelteKit, Waku, or any static build to Cloudflare Workers with first-class Website resources.",
       "area": "cloudflare",
       "group": "frontend",
       "slug": "cloudflare/frontend/frontends",
       "path": "references/cloudflare/frontend/frontends.md",
       "upstream": "website/src/content/docs/cloudflare/frontend/frontends.mdx",
       "url": "https://alchemy.run/cloudflare/frontend/frontends",
-      "lines": 119,
-      "bytes": 5870
+      "lines": 127,
+      "bytes": 6345
     },
     {
       "title": "Full-stack TanStack Start + RPC + Drizzle",
@@ -2766,8 +3342,8 @@
       "path": "references/cloudflare/local-development.md",
       "upstream": "website/src/content/docs/cloudflare/local-development.mdx",
       "url": "https://alchemy.run/cloudflare/local-development",
-      "lines": 236,
-      "bytes": 8991
+      "lines": 238,
+      "bytes": 9104
     },
     {
       "title": "Scheduled jobs with Cron Triggers",
@@ -2923,7 +3499,7 @@
       "upstream": "website/src/content/docs/cloudflare/security/secrets-env.mdx",
       "url": "https://alchemy.run/cloudflare/security/secrets-env",
       "lines": 194,
-      "bytes": 6341
+      "bytes": 6347
     },
     {
       "title": "Secrets Store & auth tokens",
@@ -2934,8 +3510,8 @@
       "path": "references/cloudflare/security/secrets-store.md",
       "upstream": "website/src/content/docs/cloudflare/security/secrets-store.mdx",
       "url": "https://alchemy.run/cloudflare/security/secrets-store",
-      "lines": 262,
-      "bytes": 8878
+      "lines": 260,
+      "bytes": 8756
     },
     {
       "title": "Turnstile CAPTCHA",
@@ -3047,15 +3623,15 @@
     },
     {
       "title": "AWS",
-      "description": "Run an Effect Cluster's database on RDS and its runners on ECS Fargate, called from Lambda or anywhere through a load balancer.",
+      "description": "Run an Effect Cluster's database on RDS and its runners on ECS Fargate, in a VPC of its own or yours, called through a load balancer or CloudFront.",
       "area": "cluster",
       "group": "",
       "slug": "cluster/aws",
       "path": "references/cluster/aws.md",
       "upstream": "website/src/content/docs/cluster/aws.mdx",
       "url": "https://alchemy.run/cluster/aws",
-      "lines": 96,
-      "bytes": 3649
+      "lines": 277,
+      "bytes": 10632
     },
     {
       "title": "Calling an entity",
@@ -3066,8 +3642,8 @@
       "path": "references/cluster/calling.md",
       "upstream": "website/src/content/docs/cluster/calling.mdx",
       "url": "https://alchemy.run/cluster/calling",
-      "lines": 134,
-      "bytes": 5893
+      "lines": 140,
+      "bytes": 6393
     },
     {
       "title": "Cloudflare",
@@ -3102,8 +3678,8 @@
       "path": "references/cluster/databases.md",
       "upstream": "website/src/content/docs/cluster/databases.mdx",
       "url": "https://alchemy.run/cluster/databases",
-      "lines": 78,
-      "bytes": 3421
+      "lines": 100,
+      "bytes": 4371
     },
     {
       "title": "Docker",
@@ -3162,8 +3738,8 @@
       "path": "references/cluster/gcp.md",
       "upstream": "website/src/content/docs/cluster/gcp.mdx",
       "url": "https://alchemy.run/cluster/gcp",
-      "lines": 93,
-      "bytes": 3835
+      "lines": 97,
+      "bytes": 4233
     },
     {
       "title": "Hetzner",
@@ -3179,7 +3755,7 @@
     },
     {
       "title": "Effect Cluster",
-      "description": "Run Effect Cluster entities, workflows, singletons and crons with Alchemy — a Postgres database and a pool of runners on Docker, AWS, GCP, Kubernetes, Fly or Hetzner, or Durable Objects on Cloudflare.",
+      "description": "Run Effect Cluster entities, workflows, singletons and crons with Alchemy — a Postgres database and a pool of runners on Docker, AWS, GCP, Kubernetes, Fly, Hetzner or Railway, or Durable Objects on Cloudflare.",
       "area": "cluster",
       "group": "",
       "slug": "cluster",
@@ -3187,7 +3763,7 @@
       "upstream": "website/src/content/docs/cluster/index.mdx",
       "url": "https://alchemy.run/cluster",
       "lines": 96,
-      "bytes": 3841
+      "bytes": 3859
     },
     {
       "title": "Kubernetes",
@@ -3222,8 +3798,20 @@
       "path": "references/cluster/pools.md",
       "upstream": "website/src/content/docs/cluster/pools.mdx",
       "url": "https://alchemy.run/cluster/pools",
-      "lines": 136,
-      "bytes": 5747
+      "lines": 137,
+      "bytes": 5867
+    },
+    {
+      "title": "Railway",
+      "description": "Run an Effect Cluster's database and runners in one Railway project, on its private network, with the gateway at the pool's up.railway.app address.",
+      "area": "cluster",
+      "group": "",
+      "slug": "cluster/railway",
+      "path": "references/cluster/railway.md",
+      "upstream": "website/src/content/docs/cluster/railway.mdx",
+      "url": "https://alchemy.run/cluster/railway",
+      "lines": 84,
+      "bytes": 3925
     },
     {
       "title": "Setup",
@@ -3307,7 +3895,7 @@
       "upstream": "website/src/content/docs/cluster/what-is-effect-cluster.mdx",
       "url": "https://alchemy.run/cluster/what-is-effect-cluster",
       "lines": 216,
-      "bytes": 11544
+      "bytes": 11607
     },
     {
       "title": "Workflows",
@@ -3368,6 +3956,306 @@
       "url": "https://alchemy.run/command/what-is-command",
       "lines": 66,
       "bytes": 3455
+    },
+    {
+      "title": "Canonical URLs",
+      "description": "Set the URL a Convex deployment reports as its own.",
+      "area": "convex",
+      "group": "deployments",
+      "slug": "convex/deployments/canonical-urls",
+      "path": "references/convex/deployments/canonical-urls.md",
+      "upstream": "website/src/content/docs/convex/deployments/canonical-urls.mdx",
+      "url": "https://alchemy.run/convex/deployments/canonical-urls",
+      "lines": 22,
+      "bytes": 780
+    },
+    {
+      "title": "Custom domains",
+      "description": "Serve a Convex deployment from your own domain.",
+      "area": "convex",
+      "group": "deployments",
+      "slug": "convex/deployments/custom-domains",
+      "path": "references/convex/deployments/custom-domains.md",
+      "upstream": "website/src/content/docs/convex/deployments/custom-domains.mdx",
+      "url": "https://alchemy.run/convex/deployments/custom-domains",
+      "lines": 46,
+      "bytes": 1904
+    },
+    {
+      "title": "Deploy keys",
+      "description": "Create deploy keys for CI, and preview keys that create previews.",
+      "area": "convex",
+      "group": "deployments",
+      "slug": "convex/deployments/deploy-keys",
+      "path": "references/convex/deployments/deploy-keys.md",
+      "upstream": "website/src/content/docs/convex/deployments/deploy-keys.mdx",
+      "url": "https://alchemy.run/convex/deployments/deploy-keys",
+      "lines": 49,
+      "bytes": 2011
+    },
+    {
+      "title": "Deployments",
+      "description": "Create prod, dev and preview deployments, move them between projects, and pause them.",
+      "area": "convex",
+      "group": "deployments",
+      "slug": "convex/deployments/deployments",
+      "path": "references/convex/deployments/deployments.md",
+      "upstream": "website/src/content/docs/convex/deployments/deployments.mdx",
+      "url": "https://alchemy.run/convex/deployments/deployments",
+      "lines": 86,
+      "bytes": 3290
+    },
+    {
+      "title": "Projects",
+      "description": "Create a Convex project, name it, tag it, and decide what happens on destroy.",
+      "area": "convex",
+      "group": "deployments",
+      "slug": "convex/deployments/projects",
+      "path": "references/convex/deployments/projects.md",
+      "upstream": "website/src/content/docs/convex/deployments/projects.mdx",
+      "url": "https://alchemy.run/convex/deployments/projects",
+      "lines": 40,
+      "bytes": 1429
+    },
+    {
+      "title": "Usage limits",
+      "description": "Get warned, or pause a deployment, when it uses too much.",
+      "area": "convex",
+      "group": "deployments",
+      "slug": "convex/deployments/usage-limits",
+      "path": "references/convex/deployments/usage-limits.md",
+      "upstream": "website/src/content/docs/convex/deployments/usage-limits.mdx",
+      "url": "https://alchemy.run/convex/deployments/usage-limits",
+      "lines": 66,
+      "bytes": 1753
+    },
+    {
+      "title": "Calling functions",
+      "description": "Call Convex queries, mutations and actions from a Worker or Lambda, typed by their declarations, and read usage, audit logs and data.",
+      "area": "convex",
+      "group": "functions",
+      "slug": "convex/functions/calling-functions",
+      "path": "references/convex/functions/calling-functions.md",
+      "upstream": "website/src/content/docs/convex/functions/calling-functions.mdx",
+      "url": "https://alchemy.run/convex/functions/calling-functions",
+      "lines": 125,
+      "bytes": 4849
+    },
+    {
+      "title": "Connect",
+      "description": "Give a Worker or Lambda your deployment's URLs for the convex client.",
+      "area": "convex",
+      "group": "functions",
+      "slug": "convex/functions/connect",
+      "path": "references/convex/functions/connect.md",
+      "upstream": "website/src/content/docs/convex/functions/connect.mdx",
+      "url": "https://alchemy.run/convex/functions/connect",
+      "lines": 27,
+      "bytes": 961
+    },
+    {
+      "title": "Environment variables",
+      "description": "Set a deployment's variables from your Stack, take over ones set by hand, set project defaults, and read secrets from a secrets manager.",
+      "area": "convex",
+      "group": "functions",
+      "slug": "convex/functions/environment-variables",
+      "path": "references/convex/functions/environment-variables.md",
+      "upstream": "website/src/content/docs/convex/functions/environment-variables.mdx",
+      "url": "https://alchemy.run/convex/functions/environment-variables",
+      "lines": 103,
+      "bytes": 4217
+    },
+    {
+      "title": "Push functions",
+      "description": "Push your Convex functions and schema on every deploy, with a key that only lives for the push.",
+      "area": "convex",
+      "group": "functions",
+      "slug": "convex/functions/functions",
+      "path": "references/convex/functions/functions.md",
+      "upstream": "website/src/content/docs/convex/functions/functions.mdx",
+      "url": "https://alchemy.run/convex/functions/functions",
+      "lines": 65,
+      "bytes": 3071
+    },
+    {
+      "title": "Queries, mutations and actions",
+      "description": "Declare Convex queries, mutations and actions with Effect Schema, implement them as Layers, schedule work after a mutation commits, and bind other clouds from an action.",
+      "area": "convex",
+      "group": "functions",
+      "slug": "convex/functions/queries-mutations-actions",
+      "path": "references/convex/functions/queries-mutations-actions.md",
+      "upstream": "website/src/content/docs/convex/functions/queries-mutations-actions.mdx",
+      "url": "https://alchemy.run/convex/functions/queries-mutations-actions",
+      "lines": 183,
+      "bytes": 7697
+    },
+    {
+      "title": "Tables",
+      "description": "Declare Convex tables with Effect Schema, index them with Convex's own builder, and read and write documents from your functions.",
+      "area": "convex",
+      "group": "functions",
+      "slug": "convex/functions/tables",
+      "path": "references/convex/functions/tables.md",
+      "upstream": "website/src/content/docs/convex/functions/tables.mdx",
+      "url": "https://alchemy.run/convex/functions/tables",
+      "lines": 116,
+      "bytes": 4569
+    },
+    {
+      "title": "Convex",
+      "description": "Build on Convex with Alchemy. Declare projects and deployments in TypeScript, write queries, mutations and actions with Effect, and call them typed from your Workers and Lambdas.",
+      "area": "convex",
+      "group": "",
+      "slug": "convex",
+      "path": "references/convex/_overview.md",
+      "upstream": "website/src/content/docs/convex/index.mdx",
+      "url": "https://alchemy.run/convex",
+      "lines": 75,
+      "bytes": 2716
+    },
+    {
+      "title": "Log streams",
+      "description": "Send a Convex deployment's logs to a webhook or another service.",
+      "area": "convex",
+      "group": "observability",
+      "slug": "convex/observability/log-streams",
+      "path": "references/convex/observability/log-streams.md",
+      "upstream": "website/src/content/docs/convex/observability/log-streams.mdx",
+      "url": "https://alchemy.run/convex/observability/log-streams",
+      "lines": 42,
+      "bytes": 1531
+    },
+    {
+      "title": "Backend",
+      "description": "Run one self-hosted Convex backend on AWS, with its own network, buckets and TLS.",
+      "area": "convex",
+      "group": "self-hosted",
+      "slug": "convex/self-hosted/backend",
+      "path": "references/convex/self-hosted/backend.md",
+      "upstream": "website/src/content/docs/convex/self-hosted/backend.mdx",
+      "url": "https://alchemy.run/convex/self-hosted/backend",
+      "lines": 139,
+      "bytes": 5569
+    },
+    {
+      "title": "Platform",
+      "description": "Share one network, load balancer, database server and buckets between stages.",
+      "area": "convex",
+      "group": "self-hosted",
+      "slug": "convex/self-hosted/platform",
+      "path": "references/convex/self-hosted/platform.md",
+      "upstream": "website/src/content/docs/convex/self-hosted/platform.mdx",
+      "url": "https://alchemy.run/convex/self-hosted/platform",
+      "lines": 166,
+      "bytes": 7008
+    },
+    {
+      "title": "Two AWS accounts",
+      "description": "Keep production in its own account and give every other stage a preview in a shared development account.",
+      "area": "convex",
+      "group": "self-hosted",
+      "slug": "convex/self-hosted/two-accounts",
+      "path": "references/convex/self-hosted/two-accounts.md",
+      "upstream": "website/src/content/docs/convex/self-hosted/two-accounts.mdx",
+      "url": "https://alchemy.run/convex/self-hosted/two-accounts",
+      "lines": 132,
+      "bytes": 6642
+    },
+    {
+      "title": "Setup",
+      "description": "Install @alchemy.run/convex, create a Convex team access token, and connect it with a profile or CI environment variables.",
+      "area": "convex",
+      "group": "",
+      "slug": "convex/setup",
+      "path": "references/convex/setup.md",
+      "upstream": "website/src/content/docs/convex/setup.mdx",
+      "url": "https://alchemy.run/convex/setup",
+      "lines": 75,
+      "bytes": 2230
+    },
+    {
+      "title": "Teams and tokens",
+      "description": "How a Convex team holds your projects and deployments, how Alchemy signs in to it with a team access token, and the narrower keys your Stack creates for pushes, CI and runtimes.",
+      "area": "convex",
+      "group": "",
+      "slug": "convex/teams-and-tokens",
+      "path": "references/convex/teams-and-tokens.md",
+      "upstream": "website/src/content/docs/convex/teams-and-tokens.mdx",
+      "url": "https://alchemy.run/convex/teams-and-tokens",
+      "lines": 74,
+      "bytes": 3705
+    },
+    {
+      "title": "Part 1: Your First Stack",
+      "description": "Declare a Convex table, a query and a mutation with Effect, create a project and a deployment, and push your functions.",
+      "area": "convex",
+      "group": "tutorial",
+      "slug": "convex/tutorial/part-1",
+      "path": "references/convex/tutorial/part-1.md",
+      "upstream": "website/src/content/docs/convex/tutorial/part-1.mdx",
+      "url": "https://alchemy.run/convex/tutorial/part-1",
+      "lines": 180,
+      "bytes": 5461
+    },
+    {
+      "title": "Part 2: Add a Worker",
+      "description": "Call your Convex functions from a Cloudflare Worker with the RunQuery and RunMutation bindings.",
+      "area": "convex",
+      "group": "tutorial",
+      "slug": "convex/tutorial/part-2",
+      "path": "references/convex/tutorial/part-2.md",
+      "upstream": "website/src/content/docs/convex/tutorial/part-2.mdx",
+      "url": "https://alchemy.run/convex/tutorial/part-2",
+      "lines": 103,
+      "bytes": 3242
+    },
+    {
+      "title": "Part 3: Testing",
+      "description": "Deploy your Stack in a test, send it a request, and tear it down.",
+      "area": "convex",
+      "group": "tutorial",
+      "slug": "convex/tutorial/part-3",
+      "path": "references/convex/tutorial/part-3.md",
+      "upstream": "website/src/content/docs/convex/tutorial/part-3.mdx",
+      "url": "https://alchemy.run/convex/tutorial/part-3",
+      "lines": 76,
+      "bytes": 2294
+    },
+    {
+      "title": "Part 4: Stages",
+      "description": "Give every developer and pull request their own Convex deployment.",
+      "area": "convex",
+      "group": "tutorial",
+      "slug": "convex/tutorial/part-4",
+      "path": "references/convex/tutorial/part-4.md",
+      "upstream": "website/src/content/docs/convex/tutorial/part-4.mdx",
+      "url": "https://alchemy.run/convex/tutorial/part-4",
+      "lines": 46,
+      "bytes": 1449
+    },
+    {
+      "title": "Part 5: CI/CD",
+      "description": "Deploy from GitHub Actions with a Convex access token.",
+      "area": "convex",
+      "group": "tutorial",
+      "slug": "convex/tutorial/part-5",
+      "path": "references/convex/tutorial/part-5.md",
+      "upstream": "website/src/content/docs/convex/tutorial/part-5.mdx",
+      "url": "https://alchemy.run/convex/tutorial/part-5",
+      "lines": 74,
+      "bytes": 2207
+    },
+    {
+      "title": "What is Convex?",
+      "description": "The concepts behind Convex — teams, projects, deployments, tables, queries, mutations and actions, and self-hosting — and how @alchemy.run/convex models each of them.",
+      "area": "convex",
+      "group": "",
+      "slug": "convex/what-is-convex",
+      "path": "references/convex/what-is-convex.md",
+      "upstream": "website/src/content/docs/convex/what-is-convex.mdx",
+      "url": "https://alchemy.run/convex/what-is-convex",
+      "lines": 127,
+      "bytes": 7937
     },
     {
       "title": "Daytona",
@@ -3790,6 +4678,18 @@
       "bytes": 2505
     },
     {
+      "title": "Effect UI",
+      "description": "Deploy an Effect UI app to DigitalOcean App Platform with DigitalOcean.Website.EffectUI, built on your machine and served by an App.",
+      "area": "digitalocean",
+      "group": "frontend",
+      "slug": "digitalocean/frontend/effect-ui",
+      "path": "references/digitalocean/frontend/effect-ui.md",
+      "upstream": "website/src/content/docs/digitalocean/frontend/effect-ui.mdx",
+      "url": "https://alchemy.run/digitalocean/frontend/effect-ui",
+      "lines": 153,
+      "bytes": 5283
+    },
+    {
       "title": "Foldkit",
       "description": "Deploy a Foldkit app to DigitalOcean App Platform with DigitalOcean.Website.Foldkit, built on your machine and served by an App, with Foldkit's own dev server under alchemy dev.",
       "area": "digitalocean",
@@ -3935,7 +4835,7 @@
     },
     {
       "title": "Websites",
-      "description": "Deploy Astro, Next.js, Nuxt, SvelteKit, SolidStart, React Router, TanStack Start, Waku, Vinext, Vite, Vocs, Foldkit, Octane and static sites to DigitalOcean App Platform from one Stack.",
+      "description": "Deploy Astro, Next.js, Nuxt, SvelteKit, SolidStart, React Router, TanStack Start, Waku, Vinext, Vite, Vocs, Foldkit, Effect UI, Octane and static sites to DigitalOcean App Platform from one Stack.",
       "area": "digitalocean",
       "group": "frontend",
       "slug": "digitalocean/frontend/websites",
@@ -3943,7 +4843,7 @@
       "upstream": "website/src/content/docs/digitalocean/frontend/websites.mdx",
       "url": "https://alchemy.run/digitalocean/frontend/websites",
       "lines": 93,
-      "bytes": 3452
+      "bytes": 3475
     },
     {
       "title": "DigitalOcean",
@@ -4195,7 +5095,7 @@
       "upstream": "website/src/content/docs/docker/effectful-services.mdx",
       "url": "https://alchemy.run/docker/effectful-services",
       "lines": 147,
-      "bytes": 5751
+      "bytes": 5754
     },
     {
       "title": "Engines & contexts",
@@ -4350,8 +5250,8 @@
       "path": "references/domain/aggregate.md",
       "upstream": "website/src/content/docs/domain/aggregate.mdx",
       "url": "https://alchemy.run/domain/aggregate",
-      "lines": 349,
-      "bytes": 17837
+      "lines": 370,
+      "bytes": 19695
     },
     {
       "title": "Annotations",
@@ -4362,8 +5262,8 @@
       "path": "references/domain/annotations.md",
       "upstream": "website/src/content/docs/domain/annotations.mdx",
       "url": "https://alchemy.run/domain/annotations",
-      "lines": 112,
-      "bytes": 4699
+      "lines": 110,
+      "bytes": 4700
     },
     {
       "title": "Api",
@@ -4374,8 +5274,8 @@
       "path": "references/domain/api.md",
       "upstream": "website/src/content/docs/domain/api.mdx",
       "url": "https://alchemy.run/domain/api",
-      "lines": 314,
-      "bytes": 16819
+      "lines": 318,
+      "bytes": 17314
     },
     {
       "title": "History at scale",
@@ -4387,7 +5287,7 @@
       "upstream": "website/src/content/docs/domain/backfill.mdx",
       "url": "https://alchemy.run/domain/backfill",
       "lines": 107,
-      "bytes": 9789
+      "bytes": 9920
     },
     {
       "title": "Sign in with better-auth",
@@ -4398,8 +5298,8 @@
       "path": "references/domain/better-auth.md",
       "upstream": "website/src/content/docs/domain/better-auth.mdx",
       "url": "https://alchemy.run/domain/better-auth",
-      "lines": 744,
-      "bytes": 25813
+      "lines": 774,
+      "bytes": 28216
     },
     {
       "title": "CLI",
@@ -4410,8 +5310,20 @@
       "path": "references/domain/cli.md",
       "upstream": "website/src/content/docs/domain/cli.mdx",
       "url": "https://alchemy.run/domain/cli",
-      "lines": 161,
-      "bytes": 5637
+      "lines": 160,
+      "bytes": 5658
+    },
+    {
+      "title": "Closing the books",
+      "description": "How to keep a long-lived record small by giving each period its own aggregate instance, and when to compact, archive or remove a period instead.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/closing-the-books",
+      "path": "references/domain/closing-the-books.md",
+      "upstream": "website/src/content/docs/domain/closing-the-books.mdx",
+      "url": "https://alchemy.run/domain/closing-the-books",
+      "lines": 299,
+      "bytes": 11336
     },
     {
       "title": "Cloudflare Durable Objects",
@@ -4422,20 +5334,56 @@
       "path": "references/domain/cloudflare.md",
       "upstream": "website/src/content/docs/domain/cloudflare.mdx",
       "url": "https://alchemy.run/domain/cloudflare",
-      "lines": 222,
-      "bytes": 10594
+      "lines": 269,
+      "bytes": 14174
     },
     {
       "title": "Command",
-      "description": "How a command names its target, carries its data, declares every outcome, and reaches its aggregate exactly once.",
+      "description": "How a command names the instance it is for, carries its data, declares every outcome, and is handled exactly once.",
       "area": "domain",
       "group": "",
       "slug": "domain/command",
       "path": "references/domain/command.md",
       "upstream": "website/src/content/docs/domain/command.mdx",
       "url": "https://alchemy.run/domain/command",
-      "lines": 276,
-      "bytes": 14510
+      "lines": 332,
+      "bytes": 18333
+    },
+    {
+      "title": "Compaction",
+      "description": "How a compaction replaces an aggregate instance's history with a roll-up of its state, where the replaced events go, and when an instance compacts.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/compaction",
+      "path": "references/domain/compaction.md",
+      "upstream": "website/src/content/docs/domain/compaction.mdx",
+      "url": "https://alchemy.run/domain/compaction",
+      "lines": 253,
+      "bytes": 10846
+    },
+    {
+      "title": "Correcting mistakes",
+      "description": "Put right events that should never have been recorded by recording the facts that reverse them, so every view, projection, policy and saga follows, and know when a rewrite or a storage restore is the wrong tool.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/correcting-mistakes",
+      "path": "references/domain/correcting-mistakes.md",
+      "upstream": "website/src/content/docs/domain/correcting-mistakes.mdx",
+      "url": "https://alchemy.run/domain/correcting-mistakes",
+      "lines": 197,
+      "bytes": 9261
+    },
+    {
+      "title": "Crypto-shredding",
+      "description": "Seal personal data under a key kept per person, and erase it everywhere at once by deleting the key, including the copies a rewrite can't reach.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/crypto-shredding",
+      "path": "references/domain/crypto-shredding.md",
+      "upstream": "website/src/content/docs/domain/crypto-shredding.mdx",
+      "url": "https://alchemy.run/domain/crypto-shredding",
+      "lines": 559,
+      "bytes": 24074
     },
     {
       "title": "Deadlines",
@@ -4447,7 +5395,19 @@
       "upstream": "website/src/content/docs/domain/deadlines.mdx",
       "url": "https://alchemy.run/domain/deadlines",
       "lines": 178,
-      "bytes": 7620
+      "bytes": 7701
+    },
+    {
+      "title": "Decision",
+      "description": "How a decision implements one command across several aggregate instances, and commits what it records on all of them or on none.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/decision",
+      "path": "references/domain/decision.md",
+      "upstream": "website/src/content/docs/domain/decision.mdx",
+      "url": "https://alchemy.run/domain/decision",
+      "lines": 555,
+      "bytes": 23515
     },
     {
       "title": "Effect Cluster",
@@ -4458,8 +5418,32 @@
       "path": "references/domain/effect-cluster.md",
       "upstream": "website/src/content/docs/domain/effect-cluster.mdx",
       "url": "https://alchemy.run/domain/effect-cluster",
-      "lines": 135,
-      "bytes": 5887
+      "lines": 151,
+      "bytes": 7481
+    },
+    {
+      "title": "Effect UI",
+      "description": "Derive Effect UI Command and Query services from an Api, read Views as stream query entries, and follow event feeds with Subscriptions.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/effect-ui",
+      "path": "references/domain/effect-ui.md",
+      "upstream": "website/src/content/docs/domain/effect-ui.mdx",
+      "url": "https://alchemy.run/domain/effect-ui",
+      "lines": 603,
+      "bytes": 29494
+    },
+    {
+      "title": "Erasing personal data",
+      "description": "Remove a person's data from every aggregate that recorded it and everything built from those events, as one process that survives failures.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/erasing-personal-data",
+      "path": "references/domain/erasing-personal-data.md",
+      "upstream": "website/src/content/docs/domain/erasing-personal-data.mdx",
+      "url": "https://alchemy.run/domain/erasing-personal-data",
+      "lines": 402,
+      "bytes": 18030
     },
     {
       "title": "Event",
@@ -4471,7 +5455,7 @@
       "upstream": "website/src/content/docs/domain/event.mdx",
       "url": "https://alchemy.run/domain/event",
       "lines": 186,
-      "bytes": 10247
+      "bytes": 10224
     },
     {
       "title": "External System",
@@ -4482,8 +5466,8 @@
       "path": "references/domain/external-system.md",
       "upstream": "website/src/content/docs/domain/external-system.mdx",
       "url": "https://alchemy.run/domain/external-system",
-      "lines": 231,
-      "bytes": 11657
+      "lines": 228,
+      "bytes": 11674
     },
     {
       "title": "Integrate with Foldkit",
@@ -4494,8 +5478,20 @@
       "path": "references/domain/foldkit.md",
       "upstream": "website/src/content/docs/domain/foldkit.mdx",
       "url": "https://alchemy.run/domain/foldkit",
-      "lines": 208,
-      "bytes": 9587
+      "lines": 218,
+      "bytes": 10137
+    },
+    {
+      "title": "Frontends",
+      "description": "Drive a Domain Api from a browser app. Effect UI is recommended; Foldkit and any other framework work through the same typed client.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/frontends",
+      "path": "references/domain/frontends.md",
+      "upstream": "website/src/content/docs/domain/frontends.mdx",
+      "url": "https://alchemy.run/domain/frontends",
+      "lines": 60,
+      "bytes": 3223
     },
     {
       "title": "Plain HTTP and OpenAPI",
@@ -4507,7 +5503,7 @@
       "upstream": "website/src/content/docs/domain/http-api.mdx",
       "url": "https://alchemy.run/domain/http-api",
       "lines": 190,
-      "bytes": 10892
+      "bytes": 10970
     },
     {
       "title": "In memory",
@@ -4519,19 +5515,19 @@
       "upstream": "website/src/content/docs/domain/in-memory.mdx",
       "url": "https://alchemy.run/domain/in-memory",
       "lines": 68,
-      "bytes": 2907
+      "bytes": 2986
     },
     {
       "title": "Domain",
-      "description": "A domain-driven design framework for Effect. Model your business as commands, aggregates, events, views, projections and policies, test it in memory, and run it on Durable Objects on Cloudflare, Rivet or Effect Cluster.",
+      "description": "A domain-driven design framework for Effect. Model your business as commands, aggregates, decisions, events, views, projections and policies, test it in memory, and run it on Durable Objects on Cloudflare, Rivet or Effect Cluster.",
       "area": "domain",
       "group": "",
       "slug": "domain",
       "path": "references/domain/_overview.md",
       "upstream": "website/src/content/docs/domain/index.mdx",
       "url": "https://alchemy.run/domain",
-      "lines": 104,
-      "bytes": 4636
+      "lines": 103,
+      "bytes": 4768
     },
     {
       "title": "Offline and local first",
@@ -4542,8 +5538,8 @@
       "path": "references/domain/local-first.md",
       "upstream": "website/src/content/docs/domain/local-first.mdx",
       "url": "https://alchemy.run/domain/local-first",
-      "lines": 662,
-      "bytes": 25772
+      "lines": 720,
+      "bytes": 28403
     },
     {
       "title": "MCP",
@@ -4554,8 +5550,8 @@
       "path": "references/domain/mcp.md",
       "upstream": "website/src/content/docs/domain/mcp.mdx",
       "url": "https://alchemy.run/domain/mcp",
-      "lines": 155,
-      "bytes": 7168
+      "lines": 157,
+      "bytes": 7537
     },
     {
       "title": "Domain Model",
@@ -4566,8 +5562,8 @@
       "path": "references/domain/model.md",
       "upstream": "website/src/content/docs/domain/model.mdx",
       "url": "https://alchemy.run/domain/model",
-      "lines": 406,
-      "bytes": 22435
+      "lines": 457,
+      "bytes": 26556
     },
     {
       "title": "Observability",
@@ -4578,8 +5574,8 @@
       "path": "references/domain/observability.md",
       "upstream": "website/src/content/docs/domain/observability.mdx",
       "url": "https://alchemy.run/domain/observability",
-      "lines": 118,
-      "bytes": 6917
+      "lines": 124,
+      "bytes": 7321
     },
     {
       "title": "Optimistic updates",
@@ -4590,8 +5586,8 @@
       "path": "references/domain/optimistic-updates.md",
       "upstream": "website/src/content/docs/domain/optimistic-updates.mdx",
       "url": "https://alchemy.run/domain/optimistic-updates",
-      "lines": 120,
-      "bytes": 5883
+      "lines": 231,
+      "bytes": 10494
     },
     {
       "title": "Policy",
@@ -4603,19 +5599,19 @@
       "upstream": "website/src/content/docs/domain/policy.mdx",
       "url": "https://alchemy.run/domain/policy",
       "lines": 296,
-      "bytes": 15604
+      "bytes": 15629
     },
     {
       "title": "Project layout",
-      "description": "How to lay out an @alchemy.run/domain project. One file per building block, named after its noun and its kind; folders per subdomain; a pure domain package, a server package that hosts it, and a foldkit web package, wired in one stack.",
+      "description": "How to lay out an @alchemy.run/domain project. One file per building block, named after its noun and its kind; folders per subdomain; a pure domain package, a server package that hosts it, and an Effect UI web package, wired in one stack.",
       "area": "domain",
       "group": "",
       "slug": "domain/project-layout",
       "path": "references/domain/project-layout.md",
       "upstream": "website/src/content/docs/domain/project-layout.mdx",
       "url": "https://alchemy.run/domain/project-layout",
-      "lines": 118,
-      "bytes": 4700
+      "lines": 119,
+      "bytes": 4721
     },
     {
       "title": "Projection",
@@ -4626,8 +5622,8 @@
       "path": "references/domain/projection.md",
       "upstream": "website/src/content/docs/domain/projection.mdx",
       "url": "https://alchemy.run/domain/projection",
-      "lines": 282,
-      "bytes": 13235
+      "lines": 314,
+      "bytes": 14878
     },
     {
       "title": "Query",
@@ -4639,7 +5635,19 @@
       "upstream": "website/src/content/docs/domain/query.mdx",
       "url": "https://alchemy.run/domain/query",
       "lines": 343,
-      "bytes": 17603
+      "bytes": 17863
+    },
+    {
+      "title": "Rewrite",
+      "description": "How a rewrite changes events an aggregate instance has already recorded, and how its state, views, projections and streams follow.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/rewrite",
+      "path": "references/domain/rewrite.md",
+      "upstream": "website/src/content/docs/domain/rewrite.mdx",
+      "url": "https://alchemy.run/domain/rewrite",
+      "lines": 266,
+      "bytes": 12429
     },
     {
       "title": "Rivet",
@@ -4650,8 +5658,8 @@
       "path": "references/domain/rivet.md",
       "upstream": "website/src/content/docs/domain/rivet.mdx",
       "url": "https://alchemy.run/domain/rivet",
-      "lines": 128,
-      "bytes": 5560
+      "lines": 154,
+      "bytes": 7422
     },
     {
       "title": "Saga",
@@ -4662,8 +5670,20 @@
       "path": "references/domain/saga.md",
       "upstream": "website/src/content/docs/domain/saga.mdx",
       "url": "https://alchemy.run/domain/saga",
-      "lines": 310,
-      "bytes": 15141
+      "lines": 314,
+      "bytes": 15295
+    },
+    {
+      "title": "Sealed Value",
+      "description": "How a sealed value keeps a field encrypted under one subject's key, what the model sees of it, how a handler opens it, and what opening returns once the key is shredded.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/sealed-value",
+      "path": "references/domain/sealed-value.md",
+      "upstream": "website/src/content/docs/domain/sealed-value.mdx",
+      "url": "https://alchemy.run/domain/sealed-value",
+      "lines": 230,
+      "bytes": 9305
     },
     {
       "title": "Sessions and middleware",
@@ -4674,8 +5694,8 @@
       "path": "references/domain/sessions.md",
       "upstream": "website/src/content/docs/domain/sessions.mdx",
       "url": "https://alchemy.run/domain/sessions",
-      "lines": 389,
-      "bytes": 15637
+      "lines": 405,
+      "bytes": 16754
     },
     {
       "title": "Story",
@@ -4686,8 +5706,8 @@
       "path": "references/domain/story.md",
       "upstream": "website/src/content/docs/domain/story.mdx",
       "url": "https://alchemy.run/domain/story",
-      "lines": 184,
-      "bytes": 10948
+      "lines": 214,
+      "bytes": 12729
     },
     {
       "title": "Stream",
@@ -4698,8 +5718,8 @@
       "path": "references/domain/stream.md",
       "upstream": "website/src/content/docs/domain/stream.mdx",
       "url": "https://alchemy.run/domain/stream",
-      "lines": 198,
-      "bytes": 8550
+      "lines": 225,
+      "bytes": 9566
     },
     {
       "title": "Testing an Api",
@@ -4722,20 +5742,20 @@
       "path": "references/domain/testing-models.md",
       "upstream": "website/src/content/docs/domain/testing-models.mdx",
       "url": "https://alchemy.run/domain/testing-models",
-      "lines": 232,
-      "bytes": 11993
+      "lines": 246,
+      "bytes": 13158
     },
     {
       "title": "Part 1: Model an account",
-      "description": "Declare events, commands and rejections, decide them in an aggregate, and check it with stories.",
+      "description": "Declare events, commands and rejections, decide them in an aggregate, check it with stories, and prove a rule about it.",
       "area": "domain",
       "group": "tutorial",
       "slug": "domain/tutorial/part-1",
       "path": "references/domain/tutorial/part-1.md",
       "upstream": "website/src/content/docs/domain/tutorial/part-1.mdx",
       "url": "https://alchemy.run/domain/tutorial/part-1",
-      "lines": 395,
-      "bytes": 13287
+      "lines": 521,
+      "bytes": 17853
     },
     {
       "title": "Part 2: Read it with a view",
@@ -4747,7 +5767,7 @@
       "upstream": "website/src/content/docs/domain/tutorial/part-2.mdx",
       "url": "https://alchemy.run/domain/tutorial/part-2",
       "lines": 220,
-      "bytes": 7388
+      "bytes": 7468
     },
     {
       "title": "Part 3: React with a policy",
@@ -4759,19 +5779,19 @@
       "upstream": "website/src/content/docs/domain/tutorial/part-3.mdx",
       "url": "https://alchemy.run/domain/tutorial/part-3",
       "lines": 220,
-      "bytes": 7620
+      "bytes": 7682
     },
     {
       "title": "Part 4: Expose an Api",
-      "description": "Authenticate requests, let customers act only on their own accounts, and expose the bank through a typed Api.",
+      "description": "Authenticate requests, let customers act only on their own accounts, expose the bank through a typed Api, and verify the whole bank.",
       "area": "domain",
       "group": "tutorial",
       "slug": "domain/tutorial/part-4",
       "path": "references/domain/tutorial/part-4.md",
       "upstream": "website/src/content/docs/domain/tutorial/part-4.mdx",
       "url": "https://alchemy.run/domain/tutorial/part-4",
-      "lines": 502,
-      "bytes": 18447
+      "lines": 604,
+      "bytes": 23326
     },
     {
       "title": "Part 5: Deploy to Cloudflare",
@@ -4782,20 +5802,20 @@
       "path": "references/domain/tutorial/part-5.md",
       "upstream": "website/src/content/docs/domain/tutorial/part-5.mdx",
       "url": "https://alchemy.run/domain/tutorial/part-5",
-      "lines": 152,
-      "bytes": 5533
+      "lines": 154,
+      "bytes": 5695
     },
     {
-      "title": "Part 6: Build the UI with foldkit",
-      "description": "A browser app that signs in with a cookie, opens an account, deposits, and watches its balance live.",
+      "title": "Part 6: Build the UI with Effect UI",
+      "description": "A browser app that signs in with a cookie, opens an account, deposits, and shows its balance live.",
       "area": "domain",
       "group": "tutorial",
       "slug": "domain/tutorial/part-6",
       "path": "references/domain/tutorial/part-6.md",
       "upstream": "website/src/content/docs/domain/tutorial/part-6.mdx",
       "url": "https://alchemy.run/domain/tutorial/part-6",
-      "lines": 479,
-      "bytes": 16515
+      "lines": 499,
+      "bytes": 18322
     },
     {
       "title": "Part 7: Observe it",
@@ -4806,8 +5826,8 @@
       "path": "references/domain/tutorial/part-7.md",
       "upstream": "website/src/content/docs/domain/tutorial/part-7.mdx",
       "url": "https://alchemy.run/domain/tutorial/part-7",
-      "lines": 360,
-      "bytes": 13887
+      "lines": 336,
+      "bytes": 13504
     },
     {
       "title": "Part 8: Change a deployed model",
@@ -4818,20 +5838,44 @@
       "path": "references/domain/tutorial/part-8.md",
       "upstream": "website/src/content/docs/domain/tutorial/part-8.mdx",
       "url": "https://alchemy.run/domain/tutorial/part-8",
-      "lines": 244,
-      "bytes": 10155
+      "lines": 261,
+      "bytes": 10911
     },
     {
       "title": "Unique values",
-      "description": "Keep a value unique across every customer by making the value itself an aggregate.",
+      "description": "Keep a value unique across every customer by giving the value an aggregate of its own, and deciding the claim together with what it's for.",
       "area": "domain",
       "group": "",
       "slug": "domain/unique-values",
       "path": "references/domain/unique-values.md",
       "upstream": "website/src/content/docs/domain/unique-values.mdx",
       "url": "https://alchemy.run/domain/unique-values",
-      "lines": 176,
-      "bytes": 7027
+      "lines": 190,
+      "bytes": 8136
+    },
+    {
+      "title": "What can be verified",
+      "description": "The TypeScript, the Effect helpers and the schemas that Verify supports, and what happens to code outside that set.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/verifiable-code",
+      "path": "references/domain/verifiable-code.md",
+      "upstream": "website/src/content/docs/domain/verifiable-code.mdx",
+      "url": "https://alchemy.run/domain/verifiable-code",
+      "lines": 4270,
+      "bytes": 179869
+    },
+    {
+      "title": "Verifying a model",
+      "description": "Write down what must always be true of your model, and have it proved, or searched for a sequence of commands that breaks it.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/verifying-models",
+      "path": "references/domain/verifying-models.md",
+      "upstream": "website/src/content/docs/domain/verifying-models.mdx",
+      "url": "https://alchemy.run/domain/verifying-models",
+      "lines": 875,
+      "bytes": 46644
     },
     {
       "title": "Views as security boundaries",
@@ -4842,8 +5886,8 @@
       "path": "references/domain/view-security.md",
       "upstream": "website/src/content/docs/domain/view-security.mdx",
       "url": "https://alchemy.run/domain/view-security",
-      "lines": 273,
-      "bytes": 10385
+      "lines": 323,
+      "bytes": 13887
     },
     {
       "title": "View",
@@ -4854,8 +5898,8 @@
       "path": "references/domain/view.md",
       "upstream": "website/src/content/docs/domain/view.mdx",
       "url": "https://alchemy.run/domain/view",
-      "lines": 300,
-      "bytes": 15416
+      "lines": 330,
+      "bytes": 17217
     },
     {
       "title": "What is Domain-Driven Design?",
@@ -4866,8 +5910,8 @@
       "path": "references/domain/what-is-ddd.md",
       "upstream": "website/src/content/docs/domain/what-is-ddd.mdx",
       "url": "https://alchemy.run/domain/what-is-ddd",
-      "lines": 412,
-      "bytes": 22121
+      "lines": 536,
+      "bytes": 28877
     },
     {
       "title": "Team & API keys",
@@ -4879,7 +5923,7 @@
       "upstream": "website/src/content/docs/e2b/api-keys.mdx",
       "url": "https://alchemy.run/e2b/api-keys",
       "lines": 88,
-      "bytes": 4075
+      "bytes": 4042
     },
     {
       "title": "E2B",
@@ -4926,8 +5970,8 @@
       "path": "references/e2b/programs.md",
       "upstream": "website/src/content/docs/e2b/programs.mdx",
       "url": "https://alchemy.run/e2b/programs",
-      "lines": 127,
-      "bytes": 4491
+      "lines": 129,
+      "bytes": 4821
     },
     {
       "title": "Sandboxes",
@@ -5074,6 +6118,18 @@
       "bytes": 7277
     },
     {
+      "title": "1Password",
+      "description": "Read 1Password Environments and op:// vault references into Effect Config using desktop authorization or a service account token.",
+      "area": "environments",
+      "group": "",
+      "slug": "environments/1password",
+      "path": "references/environments/1password.md",
+      "upstream": "website/src/content/docs/environments/1password.mdx",
+      "url": "https://alchemy.run/environments/1password",
+      "lines": 226,
+      "bytes": 8874
+    },
+    {
       "title": "Auth Providers",
       "description": "An Auth Provider produces the credentials for a cloud's API calls — resolved lazily as Effects, so tokens and role sessions can refresh instead of pinning one static key.",
       "area": "environments",
@@ -5154,8 +6210,8 @@
       "path": "references/environments/profiles.md",
       "upstream": "website/src/content/docs/environments/profiles.mdx",
       "url": "https://alchemy.run/environments/profiles",
-      "lines": 222,
-      "bytes": 8944
+      "lines": 223,
+      "bytes": 9039
     },
     {
       "title": "Secret providers",
@@ -5166,8 +6222,8 @@
       "path": "references/environments/secret-providers.md",
       "upstream": "website/src/content/docs/environments/secret-providers.mdx",
       "url": "https://alchemy.run/environments/secret-providers",
-      "lines": 140,
-      "bytes": 5001
+      "lines": 141,
+      "bytes": 5105
     },
     {
       "title": "Secrets & Config",
@@ -5178,8 +6234,8 @@
       "path": "references/environments/secrets.md",
       "upstream": "website/src/content/docs/environments/secrets.mdx",
       "url": "https://alchemy.run/environments/secrets",
-      "lines": 192,
-      "bytes": 6752
+      "lines": 193,
+      "bytes": 6791
     },
     {
       "title": "Stages",
@@ -5386,6 +6442,18 @@
       "bytes": 6582
     },
     {
+      "title": "Effect UI",
+      "description": "Deploy Effect UI SPA, SSR, SSG, and hybrid applications to Fly with native local development.",
+      "area": "fly",
+      "group": "frontend",
+      "slug": "fly/frontend/effect-ui",
+      "path": "references/fly/frontend/effect-ui.md",
+      "upstream": "website/src/content/docs/fly/frontend/effect-ui.mdx",
+      "url": "https://alchemy.run/fly/frontend/effect-ui",
+      "lines": 248,
+      "bytes": 7250
+    },
+    {
       "title": "Foldkit",
       "description": "Deploy Foldkit SPA, SSR, SSG, and hybrid applications to Fly with native local development.",
       "area": "fly",
@@ -5543,15 +6611,15 @@
     },
     {
       "title": "Websites",
-      "description": "Deploy Vite, Astro, Next.js, vinext, Nuxt, React Router, SolidStart, SvelteKit, TanStack Start, Waku, Octane, Foldkit, Vocs, or any static build to Fly with first-class Website resources.",
+      "description": "Deploy Vite, Astro, Next.js, vinext, Nuxt, React Router, SolidStart, SvelteKit, TanStack Start, Waku, Octane, Foldkit, Effect UI, Vocs, or any static build to Fly with first-class Website resources.",
       "area": "fly",
       "group": "frontend",
       "slug": "fly/frontend/websites",
       "path": "references/fly/frontend/websites.md",
       "upstream": "website/src/content/docs/fly/frontend/websites.mdx",
       "url": "https://alchemy.run/fly/frontend/websites",
-      "lines": 182,
-      "bytes": 7795
+      "lines": 185,
+      "bytes": 8010
     },
     {
       "title": "Fly",
@@ -5730,8 +6798,8 @@
       "path": "references/gcp/compute/cloud-run.md",
       "upstream": "website/src/content/docs/gcp/compute/cloud-run.mdx",
       "url": "https://alchemy.run/gcp/compute/cloud-run",
-      "lines": 328,
-      "bytes": 9442
+      "lines": 339,
+      "bytes": 10085
     },
     {
       "title": "GKE",
@@ -5852,6 +6920,18 @@
       "url": "https://alchemy.run/gcp/frontend/astro",
       "lines": 129,
       "bytes": 3309
+    },
+    {
+      "title": "Effect UI",
+      "description": "Deploy Effect UI SPA, SSR, SSG, and hybrid applications to Cloud Run with GCP.Website.EffectUI.",
+      "area": "gcp",
+      "group": "frontend",
+      "slug": "gcp/frontend/effect-ui",
+      "path": "references/gcp/frontend/effect-ui.md",
+      "upstream": "website/src/content/docs/gcp/frontend/effect-ui.mdx",
+      "url": "https://alchemy.run/gcp/frontend/effect-ui",
+      "lines": 178,
+      "bytes": 5287
     },
     {
       "title": "Foldkit",
@@ -6042,8 +7122,8 @@
       "path": "references/gcp/frontend/websites.md",
       "upstream": "website/src/content/docs/gcp/frontend/websites.mdx",
       "url": "https://alchemy.run/gcp/frontend/websites",
-      "lines": 135,
-      "bytes": 4270
+      "lines": 136,
+      "bytes": 4336
     },
     {
       "title": "GCP",
@@ -6186,8 +7266,8 @@
       "path": "references/gcp/security/secrets-kms.md",
       "upstream": "website/src/content/docs/gcp/security/secrets-kms.mdx",
       "url": "https://alchemy.run/gcp/security/secrets-kms",
-      "lines": 190,
-      "bytes": 5924
+      "lines": 205,
+      "bytes": 6569
     },
     {
       "title": "Setup",
@@ -6618,8 +7698,8 @@
       "path": "references/github/actions-config.md",
       "upstream": "website/src/content/docs/github/actions-config.mdx",
       "url": "https://alchemy.run/github/actions-config",
-      "lines": 260,
-      "bytes": 7896
+      "lines": 261,
+      "bytes": 7940
     },
     {
       "title": "Webhooks & events",
@@ -6654,8 +7734,8 @@
       "path": "references/github/repository.md",
       "upstream": "website/src/content/docs/github/repository.mdx",
       "url": "https://alchemy.run/github/repository",
-      "lines": 228,
-      "bytes": 6919
+      "lines": 261,
+      "bytes": 8040
     },
     {
       "title": "Setup",
@@ -6690,8 +7770,8 @@
       "path": "references/hetzner/compute/servers.md",
       "upstream": "website/src/content/docs/hetzner/compute/servers.mdx",
       "url": "https://alchemy.run/hetzner/compute/servers",
-      "lines": 194,
-      "bytes": 5907
+      "lines": 224,
+      "bytes": 6889
     },
     {
       "title": "Services",
@@ -6702,8 +7782,8 @@
       "path": "references/hetzner/compute/services.md",
       "upstream": "website/src/content/docs/hetzner/compute/services.mdx",
       "url": "https://alchemy.run/hetzner/compute/services",
-      "lines": 208,
-      "bytes": 6980
+      "lines": 209,
+      "bytes": 6998
     },
     {
       "title": "Drizzle Postgres on Hetzner",
@@ -6740,6 +7820,18 @@
       "url": "https://alchemy.run/hetzner/frontend/astro",
       "lines": 235,
       "bytes": 7081
+    },
+    {
+      "title": "Effect UI",
+      "description": "Deploy Effect UI SPA, SSR, SSG, and hybrid applications to Hetzner with native local development.",
+      "area": "hetzner",
+      "group": "frontend",
+      "slug": "hetzner/frontend/effect-ui",
+      "path": "references/hetzner/frontend/effect-ui.md",
+      "upstream": "website/src/content/docs/hetzner/frontend/effect-ui.mdx",
+      "url": "https://alchemy.run/hetzner/frontend/effect-ui",
+      "lines": 250,
+      "bytes": 7400
     },
     {
       "title": "Foldkit",
@@ -6899,15 +7991,15 @@
     },
     {
       "title": "Websites",
-      "description": "Deploy Vite, Astro, Next.js, vinext, Nuxt, React Router, SolidStart, SvelteKit, TanStack Start, Waku, Octane, Foldkit, Vocs, or any static build to Hetzner with first-class Website resources.",
+      "description": "Deploy Vite, Astro, Next.js, vinext, Nuxt, React Router, SolidStart, SvelteKit, TanStack Start, Waku, Octane, Foldkit, Effect UI, Vocs, or any static build to Hetzner with first-class Website resources.",
       "area": "hetzner",
       "group": "frontend",
       "slug": "hetzner/frontend/websites",
       "path": "references/hetzner/frontend/websites.md",
       "upstream": "website/src/content/docs/hetzner/frontend/websites.mdx",
       "url": "https://alchemy.run/hetzner/frontend/websites",
-      "lines": 182,
-      "bytes": 7685
+      "lines": 185,
+      "bytes": 7911
     },
     {
       "title": "Hetzner",
@@ -7027,7 +8119,7 @@
       "upstream": "website/src/content/docs/hetzner/what-is-hetzner.mdx",
       "url": "https://alchemy.run/hetzner/what-is-hetzner",
       "lines": 123,
-      "bytes": 6503
+      "bytes": 6556
     },
     {
       "title": "Actions",
@@ -7122,8 +8214,8 @@
       "path": "references/infrastructure-as-code/references.md",
       "upstream": "website/src/content/docs/infrastructure-as-code/references.mdx",
       "url": "https://alchemy.run/infrastructure-as-code/references",
-      "lines": 183,
-      "bytes": 5919
+      "lines": 218,
+      "bytes": 7353
     },
     {
       "title": "Renaming Resources",
@@ -7158,8 +8250,8 @@
       "path": "references/infrastructure-as-code/resource.md",
       "upstream": "website/src/content/docs/infrastructure-as-code/resource.mdx",
       "url": "https://alchemy.run/infrastructure-as-code/resource",
-      "lines": 388,
-      "bytes": 12752
+      "lines": 394,
+      "bytes": 13071
     },
     {
       "title": "Stacks",
@@ -7207,7 +8299,7 @@
       "upstream": "website/src/content/docs/infrastructure-as-effects/custom-runtime.mdx",
       "url": "https://alchemy.run/infrastructure-as-effects/custom-runtime",
       "lines": 376,
-      "bytes": 13672
+      "bytes": 13675
     },
     {
       "title": "Event Sources",
@@ -7290,8 +8382,8 @@
       "path": "references/infrastructure-as-effects/telemetry.md",
       "upstream": "website/src/content/docs/infrastructure-as-effects/telemetry.mdx",
       "url": "https://alchemy.run/infrastructure-as-effects/telemetry",
-      "lines": 220,
-      "bytes": 8476
+      "lines": 251,
+      "bytes": 9805
     },
     {
       "title": "Cluster adapters",
@@ -7942,6 +9034,18 @@
       "bytes": 3534
     },
     {
+      "title": "Effect UI",
+      "description": "Deploy Effect UI SPA, SSR, SSG, and hybrid applications to Neon Functions with native local development.",
+      "area": "neon",
+      "group": "frontend",
+      "slug": "neon/frontend/effect-ui",
+      "path": "references/neon/frontend/effect-ui.md",
+      "upstream": "website/src/content/docs/neon/frontend/effect-ui.mdx",
+      "url": "https://alchemy.run/neon/frontend/effect-ui",
+      "lines": 166,
+      "bytes": 5386
+    },
+    {
       "title": "Foldkit",
       "description": "Deploy Foldkit SPA, SSR, SSG, and hybrid applications to Neon Functions with native local development.",
       "area": "neon",
@@ -8542,6 +9646,18 @@
       "bytes": 4638
     },
     {
+      "title": "Effect UI",
+      "description": "Deploy Effect UI SPA, SSR, SSG, and hybrid applications to Prisma Compute with native local development.",
+      "area": "prisma",
+      "group": "frontend",
+      "slug": "prisma/frontend/effect-ui",
+      "path": "references/prisma/frontend/effect-ui.md",
+      "upstream": "website/src/content/docs/prisma/frontend/effect-ui.mdx",
+      "url": "https://alchemy.run/prisma/frontend/effect-ui",
+      "lines": 220,
+      "bytes": 6450
+    },
+    {
       "title": "Foldkit",
       "description": "Deploy Foldkit SPA, SSR, SSG, and hybrid applications to Prisma Compute with native local development.",
       "area": "prisma",
@@ -8699,15 +9815,15 @@
     },
     {
       "title": "Websites",
-      "description": "Deploy Vite, Astro, Next.js, Nuxt, React Router, SolidStart, SvelteKit, TanStack Start, Waku, Octane, Foldkit, Vocs, or any static build to Prisma Compute.",
+      "description": "Deploy Vite, Astro, Next.js, Nuxt, React Router, SolidStart, SvelteKit, TanStack Start, Waku, Octane, Foldkit, Effect UI, Vocs, or any static build to Prisma Compute.",
       "area": "prisma",
       "group": "frontend",
       "slug": "prisma/frontend/websites",
       "path": "references/prisma/frontend/websites.md",
       "upstream": "website/src/content/docs/prisma/frontend/websites.mdx",
       "url": "https://alchemy.run/prisma/frontend/websites",
-      "lines": 214,
-      "bytes": 8450
+      "lines": 215,
+      "bytes": 8530
     },
     {
       "title": "Connect from Cloudflare Workers",
@@ -8922,8 +10038,8 @@
       "path": "references/railway/compute/services.md",
       "upstream": "website/src/content/docs/railway/compute/services.mdx",
       "url": "https://alchemy.run/railway/compute/services",
-      "lines": 366,
-      "bytes": 10216
+      "lines": 368,
+      "bytes": 10406
     },
     {
       "title": "Buckets",
@@ -9044,6 +10160,18 @@
       "url": "https://alchemy.run/railway/frontend/astro",
       "lines": 217,
       "bytes": 6670
+    },
+    {
+      "title": "Effect UI",
+      "description": "Deploy Effect UI SPA, SSR, SSG, and hybrid applications to Railway with native local development.",
+      "area": "railway",
+      "group": "frontend",
+      "slug": "railway/frontend/effect-ui",
+      "path": "references/railway/frontend/effect-ui.md",
+      "upstream": "website/src/content/docs/railway/frontend/effect-ui.mdx",
+      "url": "https://alchemy.run/railway/frontend/effect-ui",
+      "lines": 250,
+      "bytes": 7310
     },
     {
       "title": "Foldkit",
@@ -9203,15 +10331,15 @@
     },
     {
       "title": "Websites",
-      "description": "Deploy Vite, Astro, Next.js, vinext, Nuxt, React Router, SolidStart, SvelteKit, TanStack Start, Waku, Octane, Foldkit, Vocs, or any static build to Railway with first-class Website resources.",
+      "description": "Deploy Vite, Astro, Next.js, vinext, Nuxt, React Router, SolidStart, SvelteKit, TanStack Start, Waku, Octane, Foldkit, Effect UI, Vocs, or any static build to Railway with first-class Website resources.",
       "area": "railway",
       "group": "frontend",
       "slug": "railway/frontend/websites",
       "path": "references/railway/frontend/websites.md",
       "upstream": "website/src/content/docs/railway/frontend/websites.mdx",
       "url": "https://alchemy.run/railway/frontend/websites",
-      "lines": 181,
-      "bytes": 7731
+      "lines": 184,
+      "bytes": 7957
     },
     {
       "title": "Railway",
@@ -9271,7 +10399,7 @@
       "upstream": "website/src/content/docs/railway/tutorial/part-2.mdx",
       "url": "https://alchemy.run/railway/tutorial/part-2",
       "lines": 287,
-      "bytes": 7684
+      "bytes": 7686
     },
     {
       "title": "Part 3: Persist Data with a Volume",
@@ -9330,8 +10458,8 @@
       "path": "references/rivet/actors.md",
       "upstream": "website/src/content/docs/rivet/actors.mdx",
       "url": "https://alchemy.run/rivet/actors",
-      "lines": 143,
-      "bytes": 5925
+      "lines": 164,
+      "bytes": 6879
     },
     {
       "title": "AWS",
@@ -9342,8 +10470,8 @@
       "path": "references/rivet/aws.md",
       "upstream": "website/src/content/docs/rivet/aws.mdx",
       "url": "https://alchemy.run/rivet/aws",
-      "lines": 98,
-      "bytes": 3270
+      "lines": 108,
+      "bytes": 3827
     },
     {
       "title": "Calling a Durable Object",
@@ -9378,8 +10506,8 @@
       "path": "references/rivet/control-planes.md",
       "upstream": "website/src/content/docs/rivet/control-planes.mdx",
       "url": "https://alchemy.run/rivet/control-planes",
-      "lines": 87,
-      "bytes": 4048
+      "lines": 104,
+      "bytes": 5156
     },
     {
       "title": "Docker",
@@ -9390,8 +10518,8 @@
       "path": "references/rivet/docker.md",
       "upstream": "website/src/content/docs/rivet/docker.mdx",
       "url": "https://alchemy.run/rivet/docker",
-      "lines": 87,
-      "bytes": 3033
+      "lines": 95,
+      "bytes": 3356
     },
     {
       "title": "Durable Object",
@@ -9402,8 +10530,8 @@
       "path": "references/rivet/durable-objects.md",
       "upstream": "website/src/content/docs/rivet/durable-objects.mdx",
       "url": "https://alchemy.run/rivet/durable-objects",
-      "lines": 223,
-      "bytes": 9250
+      "lines": 261,
+      "bytes": 11372
     },
     {
       "title": "Durable Streams",
@@ -9438,8 +10566,8 @@
       "path": "references/rivet/gcp.md",
       "upstream": "website/src/content/docs/rivet/gcp.mdx",
       "url": "https://alchemy.run/rivet/gcp",
-      "lines": 88,
-      "bytes": 3015
+      "lines": 152,
+      "bytes": 7224
     },
     {
       "title": "Hetzner",
@@ -9455,7 +10583,7 @@
     },
     {
       "title": "Rivet",
-      "description": "Build on Rivet with Alchemy. Declare Durable Objects and Durable Streams in TypeScript, run the control plane and its nodes on the cloud you choose or on Rivet Cloud, and call any instance by name from any runtime.",
+      "description": "Build on Rivet with Alchemy. Declare Durable Objects, Durable Streams and agentOS sandboxes in TypeScript, run the control plane and its nodes on the cloud you choose or on Rivet Cloud, and call any instance by name from any runtime.",
       "area": "rivet",
       "group": "",
       "slug": "rivet",
@@ -9463,7 +10591,7 @@
       "upstream": "website/src/content/docs/rivet/index.mdx",
       "url": "https://alchemy.run/rivet",
       "lines": 74,
-      "bytes": 2870
+      "bytes": 2889
     },
     {
       "title": "Kubernetes",
@@ -9474,8 +10602,8 @@
       "path": "references/rivet/kubernetes.md",
       "upstream": "website/src/content/docs/rivet/kubernetes.mdx",
       "url": "https://alchemy.run/rivet/kubernetes",
-      "lines": 77,
-      "bytes": 2777
+      "lines": 85,
+      "bytes": 3143
     },
     {
       "title": "Control planes and namespaces",
@@ -9498,20 +10626,20 @@
       "path": "references/rivet/pools.md",
       "upstream": "website/src/content/docs/rivet/pools.mdx",
       "url": "https://alchemy.run/rivet/pools",
-      "lines": 92,
-      "bytes": 3449
+      "lines": 111,
+      "bytes": 4889
     },
     {
       "title": "Railway",
-      "description": "Run pools of Rivet nodes on Railway, on a control plane on another cloud.",
+      "description": "Run a Rivet control plane and pools of nodes on Railway, all in one Railway project.",
       "area": "rivet",
       "group": "",
       "slug": "rivet/railway",
       "path": "references/rivet/railway.md",
       "upstream": "website/src/content/docs/rivet/railway.mdx",
       "url": "https://alchemy.run/rivet/railway",
-      "lines": 63,
-      "bytes": 2071
+      "lines": 87,
+      "bytes": 3575
     },
     {
       "title": "Rivet Cloud",
@@ -9562,6 +10690,18 @@
       "bytes": 3075
     },
     {
+      "title": "agentOS Sandboxes",
+      "description": "agentOS VMs on Rivet Services as sandboxes — declare a base with its software and environment, get a VM by key, and run commands, read and write files, stream processes, open a terminal and reach servers inside it from any runtime.",
+      "area": "rivet",
+      "group": "",
+      "slug": "rivet/sandboxes",
+      "path": "references/rivet/sandboxes.md",
+      "upstream": "website/src/content/docs/rivet/sandboxes.mdx",
+      "url": "https://alchemy.run/rivet/sandboxes",
+      "lines": 168,
+      "bytes": 7379
+    },
+    {
       "title": "Secrets",
       "description": "Give a Rivet Durable Object an API key or a password with Config, hand a control plane its object storage keys, and choose where each stage's values come from.",
       "area": "rivet",
@@ -9594,8 +10734,8 @@
       "path": "references/rivet/storage.md",
       "upstream": "website/src/content/docs/rivet/storage.mdx",
       "url": "https://alchemy.run/rivet/storage",
-      "lines": 162,
-      "bytes": 6766
+      "lines": 164,
+      "bytes": 7070
     },
     {
       "title": "Tokens and networks",
@@ -9606,8 +10746,8 @@
       "path": "references/rivet/tokens-and-networks.md",
       "upstream": "website/src/content/docs/rivet/tokens-and-networks.mdx",
       "url": "https://alchemy.run/rivet/tokens-and-networks",
-      "lines": 79,
-      "bytes": 4553
+      "lines": 156,
+      "bytes": 8942
     },
     {
       "title": "Part 1: Your First Durable Object",
@@ -9666,8 +10806,8 @@
       "path": "references/rivet/what-is-rivet.md",
       "upstream": "website/src/content/docs/rivet/what-is-rivet.mdx",
       "url": "https://alchemy.run/rivet/what-is-rivet",
-      "lines": 177,
-      "bytes": 10020
+      "lines": 184,
+      "bytes": 10298
     },
     {
       "title": "Databases",
@@ -9894,8 +11034,8 @@
       "path": "references/state-store/_overview.md",
       "upstream": "website/src/content/docs/state-store/index.mdx",
       "url": "https://alchemy.run/state-store",
-      "lines": 350,
-      "bytes": 13042
+      "lines": 437,
+      "bytes": 19211
     },
     {
       "title": "Accounts and API keys",
@@ -9922,6 +11062,18 @@
       "bytes": 16552
     },
     {
+      "title": "Price your product",
+      "description": "Per-seat tiers, packs, pay what you want, several currencies, paid trials and payment links, declared as Stripe resources next to the Worker that sells them.",
+      "area": "stripe",
+      "group": "guides",
+      "slug": "stripe/guides/pricing",
+      "path": "references/stripe/guides/pricing.md",
+      "upstream": "website/src/content/docs/stripe/guides/pricing.mdx",
+      "url": "https://alchemy.run/stripe/guides/pricing",
+      "lines": 203,
+      "bytes": 6262
+    },
+    {
       "title": "Sell a subscription",
       "description": "The full SaaS billing loop on one Cloudflare Worker — hosted Checkout, the Billing Portal, and webhooks that keep an entitlement record your app gates on.",
       "area": "stripe",
@@ -9931,19 +11083,31 @@
       "upstream": "website/src/content/docs/stripe/guides/subscriptions.mdx",
       "url": "https://alchemy.run/stripe/guides/subscriptions",
       "lines": 571,
-      "bytes": 19464
+      "bytes": 19518
+    },
+    {
+      "title": "Collect tax and pay out",
+      "description": "Stripe Tax settings, your business's tax ids, customers' tax status, and the payout schedule, declared in your Stack and restored when you destroy it.",
+      "area": "stripe",
+      "group": "guides",
+      "slug": "stripe/guides/tax-and-payouts",
+      "path": "references/stripe/guides/tax-and-payouts.md",
+      "upstream": "website/src/content/docs/stripe/guides/tax-and-payouts.mdx",
+      "url": "https://alchemy.run/stripe/guides/tax-and-payouts",
+      "lines": 116,
+      "bytes": 3875
     },
     {
       "title": "React to Stripe events",
-      "description": "consumeEvents provisions the webhook endpoint and runs one Effect per delivery. When to use it, which events to listen for, and how to manage the endpoint yourself.",
+      "description": "consumeEvents creates the webhook and runs one Effect per delivery. Which events to listen for, thin events, delivery to a Lambda through EventBridge, and managing the endpoint yourself.",
       "area": "stripe",
       "group": "guides",
       "slug": "stripe/guides/webhooks",
       "path": "references/stripe/guides/webhooks.md",
       "upstream": "website/src/content/docs/stripe/guides/webhooks.mdx",
       "url": "https://alchemy.run/stripe/guides/webhooks",
-      "lines": 151,
-      "bytes": 5806
+      "lines": 243,
+      "bytes": 9247
     },
     {
       "title": "Stripe",
@@ -9967,7 +11131,7 @@
       "upstream": "website/src/content/docs/stripe/setup.mdx",
       "url": "https://alchemy.run/stripe/setup",
       "lines": 110,
-      "bytes": 3595
+      "bytes": 3613
     },
     {
       "title": "What is Stripe?",
@@ -9978,8 +11142,8 @@
       "path": "references/stripe/what-is-stripe.md",
       "upstream": "website/src/content/docs/stripe/what-is-stripe.mdx",
       "url": "https://alchemy.run/stripe/what-is-stripe",
-      "lines": 105,
-      "bytes": 6296
+      "lines": 109,
+      "bytes": 6840
     },
     {
       "title": "Testing",
@@ -10002,8 +11166,8 @@
       "path": "references/testing/observability.md",
       "upstream": "website/src/content/docs/testing/observability.mdx",
       "url": "https://alchemy.run/testing/observability",
-      "lines": 220,
-      "bytes": 7021
+      "lines": 224,
+      "bytes": 7186
     },
     {
       "title": "Test harness",

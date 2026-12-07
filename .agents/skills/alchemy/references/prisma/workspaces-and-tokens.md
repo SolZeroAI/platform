@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/prisma/workspaces-and-tokens
      upstream: website/src/content/docs/prisma/workspaces-and-tokens.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Workspaces and tokens
 

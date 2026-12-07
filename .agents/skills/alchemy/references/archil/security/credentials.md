@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/archil/security/credentials
      upstream: website/src/content/docs/archil/security/credentials.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Credentials and bindings
 

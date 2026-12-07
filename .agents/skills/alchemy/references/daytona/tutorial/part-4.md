@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/daytona/tutorial/part-4
      upstream: website/src/content/docs/daytona/tutorial/part-4.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Part 4: Update the Snapshot
 

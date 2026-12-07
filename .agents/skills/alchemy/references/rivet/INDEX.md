@@ -1,10 +1,10 @@
 # rivet index
 
-29 pages. Build on Rivet with Alchemy. Declare Durable Objects and Durable Streams in TypeScript, run the control plane and its nodes on the cloud you choose or on Rivet Cloud, and call any instance by name from any runtime.
+30 pages. Build on Rivet with Alchemy. Declare Durable Objects, Durable Streams and agentOS sandboxes in TypeScript, run the control plane and its nodes on the cloud you choose or on Rivet Cloud, and call any instance by name from any runtime.
 
 | Page | File | Covers |
 | --- | --- | --- |
-| Rivet | `_overview.md` | Build on Rivet with Alchemy. Declare Durable Objects and Durable Streams in TypeScript, run the control plane and its nodes on the cloud you choose or on Rivet Cloud, and call any instance by name from any runtime. |
+| Rivet | `_overview.md` | Build on Rivet with Alchemy. Declare Durable Objects, Durable Streams and agentOS sandboxes in TypeScript, run the control plane and its nodes on the cloud you choose or on Rivet Cloud, and call any instance by name from any runtime. |
 | Four ways to build Actors | `actors.md` | Build Rivet Actors as Alchemy Durable Objects, with RivetKit, with RivetKit's Effect SDK, or in Rust — what each one is for, and how all four deploy to the same control planes and pools. |
 | AWS | `aws.md` | Run a Rivet control plane on EC2 or ECS, and pools of nodes on Fargate or EC2. |
 | Calling a Durable Object | `calling.md` | How any runtime calls a Rivet Durable Object by name — methods, streams, typed errors, HTTP requests, and calls from one Durable Object to another. |
@@ -19,11 +19,12 @@
 | Kubernetes | `kubernetes.md` | Run a Rivet control plane and pools of nodes on any Kubernetes cluster — EKS, GKE, kind or your own. |
 | Control planes and namespaces | `namespaces.md` | What holds a Rivet app — a control plane you run or Rivet Cloud, divided into namespaces — how Alchemy gives each stage its own namespace, and when to give an environment a control plane of its own. |
 | Pool | `pools.md` | How a Rivet pool decides which machines run your Durable Objects, and when to share a pool, split one, or scale it. |
-| Railway | `railway.md` | Run pools of Rivet nodes on Railway, on a control plane on another cloud. |
+| Railway | `railway.md` | Run a Rivet control plane and pools of nodes on Railway, all in one Railway project. |
 | Rivet Cloud | `rivet-cloud.md` | Use Rivet Cloud as the control plane, sign in to it from the alchemy CLI or CI, and run your nodes on Rivet Cloud or on any cloud. |
 | RivetKit Effect Actors | `rivetkit-effect.md` | Deploy Actors written with RivetKit's Effect SDK, unchanged, to a Rivet control plane and pool on any cloud. |
 | Rust Actors | `rivetkit-rust.md` | Deploy Actors written with RivetKit's Rust SDK, unchanged, to a Rivet control plane and pool. Alchemy compiles the crate into the pool's node image. |
 | RivetKit Actors | `rivetkit.md` | Deploy Actors written with RivetKit, unchanged, to a Rivet control plane and pool on any cloud. |
+| agentOS Sandboxes | `sandboxes.md` | agentOS VMs on Rivet Services as sandboxes — declare a base with its software and environment, get a VM by key, and run commands, read and write files, stream processes, open a terminal and reach servers inside it from any runtime. |
 | Secrets | `secrets.md` | Give a Rivet Durable Object an API key or a password with Config, hand a control plane its object storage keys, and choose where each stage's values come from. |
 | Setup | `setup.md` | Install the Rivet provider, the provider for the cloud you run it on, and get Docker ready to run Rivet on your machine. |
 | Storage | `storage.md` | What each Rivet Durable Object instance keeps — key-value entries, a SQL database and one alarm — and how to change it safely. |

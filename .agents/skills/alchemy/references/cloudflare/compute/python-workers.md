@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/python-workers
      upstream: website/src/content/docs/cloudflare/compute/python-workers.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Python Workers
 
@@ -100,7 +100,7 @@ version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
   "fastapi",
-  "httpx",
+  "httpx<0.29", # 0.29 opens raw sockets, which Workers can't
   "humanize",
 ]
 ```

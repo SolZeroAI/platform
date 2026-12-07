@@ -1,10 +1,10 @@
 <!-- source: https://alchemy.run/domain/project-layout
      upstream: website/src/content/docs/domain/project-layout.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Project layout
 
-> How to lay out an @alchemy.run/domain project. One file per building block, named after its noun and its kind; folders per subdomain; a pure domain package, a server package that hosts it, and a foldkit web package, wired in one stack.
+> How to lay out an @alchemy.run/domain project. One file per building block, named after its noun and its kind; folders per subdomain; a pure domain package, a server package that hosts it, and an Effect UI web package, wired in one stack.
 
 A domain grows into many small pieces: commands, events, rejections, views, policies. Lay them out so a file's name tells you what it holds before you open it, and so the model never depends on how it's hosted.
 
@@ -15,6 +15,7 @@ Every file holds one building block, and its name is the block's name followed b
 ```text
 WithdrawMoney.command.ts
 Account.aggregate.ts
+Registration.decision.ts
 AccountSummary.view.ts
 TransferExecution.policy.ts
 ExecuteTransfer.saga.ts
@@ -63,7 +64,7 @@ Each folder is one part of the business, holding its aggregates and everything a
 ```text
 src/
   Account/      Account.aggregate.ts, WithdrawMoney.command.ts, Statement.view.ts, ...
-  Customer/     Customer.aggregate.ts, RegisterCustomer.command.ts, UsernameReservation.policy.ts, ...
+  Customer/     Customer.aggregate.ts, RegisterCustomer.command.ts, Registration.decision.ts, ...
   Transfer/     Transfer.aggregate.ts, ExecuteTransfer.saga.ts, TransferExecution.policy.ts, ...
   Fraud/        FraudCheck.external.ts, DailyOutflow.view.ts, FraudReview.policy.ts
   Bank.model.ts
@@ -78,7 +79,7 @@ The domain package imports only `@alchemy.run/domain` and `effect`. Its stories 
 packages/
   domain/   @bank/domain   the model, its Apis and its stories
   server/   @bank/server   hosts the model and implements what it depends on
-  web/      @bank/web      the foldkit app
+  web/      @bank/web      the Effect UI app
 alchemy.run.ts             deploys the server and the web app together
 ```
 
@@ -105,7 +106,7 @@ const BankLive = Layer.mergeAll(
 
 ## Build the frontend in a web package
 
-The foldkit app imports the Api and its ids from the domain package, so the browser gets typed commands and live views with no hand-written client:
+The web app imports the Api and its ids from the domain package, so the browser gets typed commands and live views with no hand-written client:
 
 ```typescript title="packages/web/src/entry.ts"
 import { CustomerId } from "@bank/domain/Customer/Customer.id";

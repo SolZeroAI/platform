@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/digitalocean/compute/app-platform
      upstream: website/src/content/docs/digitalocean/compute/app-platform.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # App Platform
 

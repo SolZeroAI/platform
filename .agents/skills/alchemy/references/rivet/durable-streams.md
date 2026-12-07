@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/rivet/durable-streams
      upstream: website/src/content/docs/rivet/durable-streams.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Durable Streams
 
