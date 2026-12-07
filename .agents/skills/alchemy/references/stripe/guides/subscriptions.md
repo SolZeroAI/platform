@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/stripe/guides/subscriptions
      upstream: website/src/content/docs/stripe/guides/subscriptions.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Sell a subscription
 
@@ -565,6 +565,6 @@ const idOf = (
 
 - [Connect](/stripe/guides/connect) — onboard other businesses and pay
   them out.
-- [BillingPortalConfiguration](/providers/stripe/billingportalconfiguration),
-  [Price](/providers/stripe/price),
-  [WebhookEndpoint](/providers/stripe/webhookendpoint) reference.
+- [BillingPortalConfiguration](/providers/stripe/reference/billing#billingportalconfiguration),
+  [Price](/providers/stripe/reference/product#price),
+  [WebhookEndpoint](/providers/stripe/reference/webhook#webhookendpoint) reference.

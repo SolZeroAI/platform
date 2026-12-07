@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cluster/databases
      upstream: website/src/content/docs/cluster/databases.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Databases
 
@@ -51,6 +51,28 @@ export const Database = Cluster.Database.fromUrl({
   url: Config.Redacted("CLUSTER_DATABASE_URL"),
 });
 ```
+
+That database is on none of the pool's networks, so the pool needs one for its runners. A Docker pool makes its own overlay network, and a Fly pool joins a network for the stack and stage. Give it `network` to join one your database is on:
+
+```typescript title="src/Cluster.ts"
+import * as Docker from "@alchemy.run/docker";
+import * as Cluster from "@alchemy.run/effect-cluster";
+import * as ClusterDocker from "@alchemy.run/effect-cluster/Docker";
+import * as Config from "effect/Config";
+import * as Layer from "effect/Layer";
+
+export const Network = Docker.Network("Postgres", { driver: "overlay" });
+
+export const Database = Cluster.Database.fromUrl({
+  url: Config.Redacted("CLUSTER_DATABASE_URL"),
+});
+
+export const Default = ClusterDocker.SwarmPool("Default", { network: Network }).pipe(
+  Layer.provide(Database),
+);
+```
+
+AWS, GCP and Hetzner pools take the VPC or Network to run in as `network`, and a Kubernetes pool takes its `cluster`.
 
 ## Credentials
 

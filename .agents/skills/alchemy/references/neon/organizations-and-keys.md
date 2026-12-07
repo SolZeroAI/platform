@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/neon/organizations-and-keys
      upstream: website/src/content/docs/neon/organizations-and-keys.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Organizations and keys
 

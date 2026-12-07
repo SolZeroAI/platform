@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/infrastructure-as-code/resource
      upstream: website/src/content/docs/infrastructure-as-code/resource.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Resources
 
@@ -379,6 +379,12 @@ Diagram (nodes and edges as authored):
 
 See [Circular Bindings](/infrastructure-as-effects/circular-bindings) for the full A↔B
 build-up and how alchemy plans the two-phase create-then-wire deploy.
+
+A cycle has to run through bindings: resources whose props reference
+each other fail the plan with `DeclarationCycleError`. Two
+[async Workers](/cloudflare/compute/workers#async-workers) can instead
+reach one another with
+[`Worker.ref`](/infrastructure-as-code/references#reference-a-resource-declared-in-this-stack).
 
 ## Where next
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/rivet/control-planes
      upstream: website/src/content/docs/rivet/control-planes.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Control Plane
 
@@ -57,7 +57,7 @@ export const Cluster = RivetAWS.Ec2ControlPlane("Rivet", {
 });
 ```
 
-Each engine gets a disk of its own, and they share the durable copy of every room's data through object storage: S3 on AWS, Cloud Storage on GCP, Tigris on Fly. On Kubernetes and Hetzner you bring the bucket, as `objectStorage`. Each platform page lists its defaults.
+Each engine gets a disk of its own, and they share the durable copy of every room's data through object storage: S3 on AWS, Cloud Storage on GCP, Tigris on Fly. On Kubernetes and Hetzner you bring the bucket, as `objectStorage`. Railway runs one engine, on its volume or a bucket you bring. Each platform page lists its defaults.
 
 <Tree
   nodes={[
@@ -82,5 +82,22 @@ export const Cluster = Rivet.ControlPlane("Rivet", {
 ```
 
 It still creates a namespace for your stage. [Rivet Cloud](/rivet/rivet-cloud) runs the control plane for you.
+
+### Reach it at a private address
+
+When the control plane also has a private address on a network your nodes can join, name both. A pool that runs its nodes on that network connects them to `nodeEndpoint`. Deploys, callers, and pools anywhere else keep using `endpoint`:
+
+```typescript title="src/cluster.ts"
+export const Cluster = Rivet.ControlPlane("Rivet", {
+  endpoint: "https://rivet.example.com",
+  token: Config.Redacted("RIVET_TOKEN"),
+  nodeEndpoint: "http://10.0.0.2:6420",
+  network: RivetGCP.Network(GCP.Compute.Subnetwork.lookup({ subnetworkName: "rivet" })),
+});
+```
+
+`network` comes from the cloud's own resources, declared in your stack or looked up. Each platform page shows its own: [GCP](/rivet/gcp#reach-a-private-control-plane), [AWS](/rivet/aws#reach-a-private-control-plane), [Docker](/rivet/docker#reach-a-private-control-plane) and [Kubernetes](/rivet/kubernetes#reach-a-private-control-plane).
+
+The control planes in this package fill in `nodeEndpoint` and `network` themselves, so you only write them for one you run.
 
 Next, [Pool](/rivet/pools): the nodes that run your code.

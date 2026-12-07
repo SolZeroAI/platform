@@ -12,7 +12,7 @@ this skill's directory.
 
 <!-- BEGIN GENERATED: corpus-stats -->
 
-Indexed from `alchemy-run/alchemy` @ `d1f364a` (2026-11-15), alchemy `2.0.0-beta.87` on `effect@4.1.4`: **851 topic files** across 38 areas.
+Indexed from `alchemy-run/alchemy` @ `489dac8` (2026-12-05), alchemy `2.0.0-beta.88` on `effect@4.2.0`: **948 topic files** across 40 areas.
 
 Reference paths mirror site URLs exactly, so a path is derivable without
 searching: `https://alchemy.run/cloudflare/compute/workers` ->
@@ -197,40 +197,42 @@ yourself.
 ### Areas
 
 - `references/acme/` (9) -- Manage TLS certificates independently of your hosting provider, at deploy time or from an application.
+- `references/ai/` (36) -- Model agentic processes in code with @alchemy.run/ai. A process is prose that mentions the tools, models, other processes and business domain it works on, and runs on any agent harness.
 - `references/apis/` (4) -- Every Function and Server returns { fetch, ...rpcs } — schemaless typed calls are the default for internal communication; Effect RPC and Effect HTTP add schemas where data crosses a trust boundary.
 - `references/archil/` (20) -- Run commands, processes and programs serverlessly against durable disks, in Firecracker microVMs, with Alchemy. Declare disks, sandboxes, images and branches in TypeScript.
-- `references/aws/` (62) -- Build on AWS with Alchemy. Declare Lambda Functions, containers, tables, buckets and queues in TypeScript, and let bindings write each runtime's IAM policy from the calls its code makes.
+- `references/aws/` (72) -- Build on AWS with Alchemy. Declare Lambda Functions, containers, tables, buckets and queues in TypeScript, and let bindings write each runtime's IAM policy from the calls its code makes.
 - `references/axiom/` (8) -- Observability as resources — OTEL datasets, ingest tokens, monitors, notifiers, and dashboards declared next to the code that emits the data.
 - `references/better-auth/` (29) -- Build authentication with an Effect service, automatic database bindings, and deploy-time migrations.
 - `references/boat/` (19) -- Run sandboxes on Boat with Alchemy. Declare sandboxes, snapshots, environments and webhooks in TypeScript, and create sandboxes from any Worker or Function.
 - `references/cli/` (15) -- Every alchemy command at a glance — the command map, common options, and how the interactive TUI decides when to render.
-- `references/cloudflare/` (87) -- Build on Cloudflare with Alchemy. Declare Workers, Durable Objects, R2, D1, KV and Queues in TypeScript, and bind each one into the Worker that uses it with a typed client.
-- `references/cluster/` (23) -- Run Effect Cluster entities, workflows, singletons and crons with Alchemy — a Postgres database and a pool of runners on Docker, AWS, GCP, Kubernetes, Fly or Hetzner, or Durable Objects on Cloudflare.
+- `references/cloudflare/` (89) -- Build on Cloudflare with Alchemy. Declare Workers, Durable Objects, R2, D1, KV and Queues in TypeScript, and bind each one into the Worker that uses it with a typed client.
+- `references/cluster/` (24) -- Run Effect Cluster entities, workflows, singletons and crons with Alchemy — a Postgres database and a pool of runners on Docker, AWS, GCP, Kubernetes, Fly, Hetzner or Railway, or Durable Objects on Cloudflare.
 - `references/command/` (4) -- Alchemy's cloud-agnostic primitives for local processes in the deploy graph — memoized builds, one-off commands, and dev servers.
+- `references/convex/` (25) -- Build on Convex with Alchemy. Declare projects and deployments in TypeScript, write queries, mutations and actions with Effect, and call them typed from your Workers and Lambdas.
 - `references/daytona/` (20) -- Run code you don't fully trust in Daytona sandboxes. Declare snapshots, volumes and secrets in your Stack, and create, drive and delete sandboxes from any Worker or Lambda.
-- `references/digitalocean/` (44) -- Run Effect programs on DigitalOcean with Alchemy. Declare Apps, Functions, Droplets, Kubernetes, Spaces, Managed Databases, AI agents and networking in one TypeScript program.
+- `references/digitalocean/` (45) -- Run Effect programs on DigitalOcean with Alchemy. Declare Apps, Functions, Droplets, Kubernetes, Spaces, Managed Databases, AI agents and networking in one TypeScript program.
 - `references/docker/` (17) -- Docker builds applications into images and runs them as isolated containers on a Docker engine, on your laptop, a CI runner or a server.
-- `references/domain/` (44) -- A domain-driven design framework for Effect. Model your business as commands, aggregates, events, views, projections and policies, test it in memory, and run it on Durable Objects on Cloudflare, Rivet or Effect Cluster.
+- `references/domain/` (56) -- A domain-driven design framework for Effect. Model your business as commands, aggregates, decisions, events, views, projections and policies, test it in memory, and run it on Durable Objects on Cloudflare, Rivet or Effect Cluster.
 - `references/e2b/` (17) -- Run sandboxes for agents on E2B with Alchemy. Declare templates, warm snapshots, volumes and secrets in TypeScript, and create sandboxes from any Worker or Function.
-- `references/environments/` (11) -- Stages, per-environment config, secrets, local dev, and CI.
-- `references/fly/` (38) -- Run Effect programs on Fly.io with Alchemy. Declare Services, Machines, Volumes, Postgres, Redis and Tigris in TypeScript, in the regions near your users.
-- `references/gcp/` (51) -- Build on Google Cloud with Alchemy. Declare Cloud Run services, jobs, Firestore, Cloud Storage and Pub/Sub in TypeScript, and let bindings grant each runtime's service account the roles its code uses.
+- `references/environments/` (12) -- Stages, per-environment config, secrets, local dev, and CI.
+- `references/fly/` (39) -- Run Effect programs on Fly.io with Alchemy. Declare Services, Machines, Volumes, Postgres, Redis and Tigris in TypeScript, in the regions near your users.
+- `references/gcp/` (52) -- Build on Google Cloud with Alchemy. Declare Cloud Run services, jobs, Firestore, Cloud Storage and Pub/Sub in TypeScript, and let bindings grant each runtime's service account the roles its code uses.
 - `references/git/` (26) -- A pluggable, embeddable, self-hostable git server on Cloudflare Workers, Durable Objects, and R2. Smart HTTP for any client, a typed REST plane with pull requests, and a GitHub-compatible API.
 - `references/github/` (7) -- Repositories, Actions secrets, variables and environments, webhooks, repository event sources and pull request comments as Stack resources — the glue for CI/CD.
-- `references/hetzner/` (29) -- Run Effect programs on Hetzner Cloud Servers with Alchemy. Declare Servers, Services, Volumes, networks, firewalls, load balancers and DNS in one TypeScript program.
+- `references/hetzner/` (30) -- Run Effect programs on Hetzner Cloud Servers with Alchemy. Declare Servers, Services, Volumes, networks, firewalls, load balancers and DNS in one TypeScript program.
 - `references/infrastructure-as-code/` (12) -- The noun graph: Stacks, Resources, Actions, Outputs, references, lifecycle, providers.
 - `references/infrastructure-as-effects/` (10) -- One Effect program models runtime code and infrastructure: Runtimes carry code, Bindings wire resources into them, Phases split deploy from runtime, and Layers package it behind typed services.
 - `references/kubernetes/` (20) -- Run containers and Effect programs on any Kubernetes cluster with Alchemy. Declare Deployments, Jobs, raw manifests, and Helm charts in the same typed program as the rest of your infrastructure. No YAML, no kubectl apply.
 - `references/modal/` (28) -- Run Functions, Servers and Sandboxes on Modal with Alchemy. Declare apps, images, volumes and secrets in TypeScript, and create sandboxes from any Worker or Lambda.
-- `references/neon/` (36) -- Declare Neon Postgres projects, branches and roles, plus Functions, storage, Auth, the Data API and AI Gateway, in an Alchemy Stack, with a branch per preview stage.
+- `references/neon/` (37) -- Declare Neon Postgres projects, branches and roles, plus Functions, storage, Auth, the Data API and AI Gateway, in an Alchemy Stack, with a branch per preview stage.
 - `references/planetscale/` (11) -- Declare PlanetScale Postgres and MySQL databases, branches and credentials in your Stack with Alchemy, apply migrations on deploy, and give every preview stage its own branch.
-- `references/prisma/` (31) -- Declare Prisma Postgres databases, connections, branches and Compute apps as Stack resources with Alchemy, and run the same Stack against a local Postgres in dev.
+- `references/prisma/` (32) -- Declare Prisma Postgres databases, connections, branches and Compute apps as Stack resources with Alchemy, and run the same Stack against a local Postgres in dev.
 - `references/project-structure/` (4) -- How to lay out single-stack and multi-stack repos.
-- `references/railway/` (38) -- Run Effect programs on Railway with Alchemy. Declare Projects, Services, Functions, Postgres, MySQL, Redis, Volumes and Buckets in one TypeScript program.
-- `references/rivet/` (29) -- Build on Rivet with Alchemy. Declare Durable Objects and Durable Streams in TypeScript, run the control plane and its nodes on the cloud you choose or on Rivet Cloud, and call any instance by name from any runtime.
+- `references/railway/` (39) -- Run Effect programs on Railway with Alchemy. Declare Projects, Services, Functions, Postgres, MySQL, Redis, Volumes and Buckets in one TypeScript program.
+- `references/rivet/` (30) -- Build on Rivet with Alchemy. Declare Durable Objects, Durable Streams and agentOS sandboxes in TypeScript, run the control plane and its nodes on the cloud you choose or on Rivet Cloud, and call any instance by name from any runtime.
 - `references/sql/` (17) -- Choose a database, connect with Effect SQL, Drizzle, or Prisma ORM, and deploy committed migrations.
 - `references/state-store/` (2) -- How Alchemy persists resource state between deploys to compute diffs and track infrastructure.
-- `references/stripe/` (7) -- Sell subscriptions and onboard merchants from a Cloudflare Worker — catalog, Checkout, the Billing Portal, Connect, and webhooks declared next to the code that uses them.
+- `references/stripe/` (9) -- Sell subscriptions and onboard merchants from a Cloudflare Worker — catalog, Checkout, the Billing Portal, Connect, and webhooks declared next to the code that uses them.
 - `references/testing/` (5) -- How Alchemy tests work — real clouds by default, local emulators on demand, one Stack deploy per suite, isolated stages, deploy → assert → destroy.
 - `references/turso/` (14) -- Create Turso SQLite databases and query them from your Workers.
 
@@ -245,6 +247,14 @@ Every page in the corpus. Append `.md` and prefix `references/<area>/`.
 acme/                      _overview certificate-authorities dns-validation
                            getting-started renewal runtime troubleshooting
                            using-certificates what-is-acme
+ai/                        _overview archil boat cloudflare-containers cloudflare
+                           code-mode coding-tools custom-sandboxes daytona delegation
+                           domain e2b effect-cluster front-end harnesses hosting
+                           in-memory mcp-servers modal models opencode pi process-graphs
+                           processes project-layout rivet sandbox-gateway sandboxes
+                           tools tutorial/part-1 tutorial/part-2 tutorial/part-3
+                           tutorial/part-4 tutorial/part-5 tutorial/part-6
+                           what-is-alchemy-ai
 apis/                      _overview effect-http effect-rpc schemaless
 archil/                    _overview compute/choosing-a-runtime compute/images
                            compute/programs compute/sandboxes organization-and-keys
@@ -261,19 +271,23 @@ aws/                       _overview accounts-and-regions ai/bedrock apis/api-ga
                            compute/nitro-sandboxes compute/web-functions
                            data/drizzle-aurora data/drizzle-dsql data/dynamodb data/rds
                            data/s3 email/receiving email/sending frontend/astro
-                           frontend/foldkit frontend/full-stack-tanstack-rpc-drizzle
-                           frontend/nextjs frontend/nuxt frontend/octane
-                           frontend/react-router frontend/solidstart
-                           frontend/static-site frontend/sveltekit
+                           frontend/effect-ui frontend/foldkit
+                           frontend/full-stack-tanstack-rpc-drizzle frontend/nextjs
+                           frontend/nuxt frontend/octane frontend/react-router
+                           frontend/solidstart frontend/static-site frontend/sveltekit
                            frontend/tanstack-start frontend/vinext frontend/vite-spa
                            frontend/vite frontend/vue frontend/waku frontend/websites
                            iam local-development messaging/dynamodb-streams
                            messaging/eventbridge messaging/kinesis messaging/s3-events
                            messaging/sns messaging/sqs networking/_overview
-                           networking/custom-domains observability/cloudwatch
-                           security/federated-identity security/secrets-env setup
-                           tutorial/part-1 tutorial/part-2 tutorial/part-3
-                           tutorial/part-4 tutorial/part-5 what-is-aws
+                           networking/custom-domains networking/edge
+                           observability/canaries-and-rum observability/cloudwatch
+                           observability/logs observability/omni
+                           observability/opentelemetry observability/overview
+                           observability/prometheus-grafana observability/slos
+                           observability/traces security/federated-identity
+                           security/secrets-env setup tutorial/part-1 tutorial/part-2
+                           tutorial/part-3 tutorial/part-4 tutorial/part-5 what-is-aws
 axiom/                     _overview data/ingest guides/alerting guides/annotations
                            guides/dashboards organizations-and-tokens setup
                            what-is-axiom
@@ -308,7 +322,7 @@ cloudflare/                _overview accounts-and-tokens ai/ai-gateway ai/ai-sea
                            compute/effect-workflows compute/gradual-deployments
                            compute/hibernatable-websockets compute/previews
                            compute/python-workers compute/rate-limiting
-                           compute/run-a-container compute/worker-loader
+                           compute/run-a-container compute/tcp compute/worker-loader
                            compute/workers-for-platforms compute/workers
                            compute/workflows data/artifacts
                            data/branch-from-shared-database data/d1-drizzle data/d1
@@ -316,10 +330,11 @@ cloudflare/                _overview accounts-and-tokens ai/ai-gateway ai/ai-sea
                            data/iceberg-tables data/kv data/pipelines data/prisma
                            data/r2-presigned-urls data/r2 data/shared-database
                            email/_overview email/email-worker email/send-and-receive
-                           frontend/astro frontend/foldkit frontend/frontends
-                           frontend/full-stack-tanstack-rpc-drizzle frontend/nextjs
-                           frontend/nuxt frontend/octane frontend/react-router
-                           frontend/solidstart frontend/static-site frontend/sveltekit
+                           frontend/astro frontend/effect-ui frontend/foldkit
+                           frontend/frontends frontend/full-stack-tanstack-rpc-drizzle
+                           frontend/nextjs frontend/nuxt frontend/octane
+                           frontend/react-router frontend/solidstart
+                           frontend/static-site frontend/sveltekit
                            frontend/tanstack-start frontend/vinext frontend/vite-spa
                            frontend/vite frontend/vue frontend/waku local-development
                            messaging/cron messaging/github-events messaging/k2
@@ -334,10 +349,21 @@ cloudflare/                _overview accounts-and-tokens ai/ai-gateway ai/ai-sea
                            tutorial/part-6 what-is-cloudflare
 cluster/                   _overview aws calling cloudflare crons databases docker
                            entities existing-programs fly gcp hetzner kubernetes
-                           middleware pools setup singletons tutorial/part-1
+                           middleware pools railway setup singletons tutorial/part-1
                            tutorial/part-2 tutorial/part-3 tutorial/part-4
                            what-is-effect-cluster workflows
 command/                   _overview dev-servers memoization what-is-command
+convex/                    _overview deployments/canonical-urls
+                           deployments/custom-domains deployments/deploy-keys
+                           deployments/deployments deployments/projects
+                           deployments/usage-limits functions/calling-functions
+                           functions/connect functions/environment-variables
+                           functions/functions functions/queries-mutations-actions
+                           functions/tables observability/log-streams
+                           self-hosted/backend self-hosted/platform
+                           self-hosted/two-accounts setup teams-and-tokens
+                           tutorial/part-1 tutorial/part-2 tutorial/part-3
+                           tutorial/part-4 tutorial/part-5 what-is-convex
 daytona/                   _overview networking/network observability/telemetry
                            organization/organization organizations-and-keys
                            sandboxes/programs sandboxes/runners sandboxes/sandboxes
@@ -350,11 +376,12 @@ digitalocean/              _overview ai/action-gateway ai/agent-harness ai/genai
                            compute/droplets compute/functions compute/kubernetes
                            compute/sandboxes data/managed-databases data/spaces
                            data/vector-databases data/volumes-nfs frontend/astro
-                           frontend/foldkit frontend/nextjs frontend/nuxt
-                           frontend/octane frontend/react-router frontend/solidstart
-                           frontend/sveltekit frontend/tanstack-start frontend/vinext
-                           frontend/vite frontend/vocs frontend/waku frontend/websites
-                           networking/dns networking/firewalls networking/load-balancers
+                           frontend/effect-ui frontend/foldkit frontend/nextjs
+                           frontend/nuxt frontend/octane frontend/react-router
+                           frontend/solidstart frontend/sveltekit
+                           frontend/tanstack-start frontend/vinext frontend/vite
+                           frontend/vocs frontend/waku frontend/websites networking/dns
+                           networking/firewalls networking/load-balancers
                            networking/reserved-ips networking/vpcs
                            observability/monitoring security/secrets setup
                            teams-projects-and-tokens tutorial/part-1 tutorial/part-2
@@ -365,29 +392,33 @@ docker/                    _overview build-caches build-images cloud-runtimes co
                            local-services networks registries remote-images services
                            setup swarm volumes what-is-docker
 domain/                    _overview aggregate annotations api backfill better-auth cli
-                           cloudflare command deadlines effect-cluster event
-                           external-system foldkit http-api in-memory local-first mcp
-                           model observability optimistic-updates policy project-layout
-                           projection query rivet saga sessions story stream
-                           testing-apis testing-models tutorial/part-1 tutorial/part-2
+                           closing-the-books cloudflare command compaction
+                           correcting-mistakes crypto-shredding deadlines decision
+                           effect-cluster effect-ui erasing-personal-data event
+                           external-system foldkit frontends http-api in-memory
+                           local-first mcp model observability optimistic-updates policy
+                           project-layout projection query rewrite rivet saga
+                           sealed-value sessions story stream testing-apis
+                           testing-models tutorial/part-1 tutorial/part-2
                            tutorial/part-3 tutorial/part-4 tutorial/part-5
                            tutorial/part-6 tutorial/part-7 tutorial/part-8 unique-values
-                           view-security view what-is-ddd
+                           verifiable-code verifying-models view-security view
+                           what-is-ddd
 e2b/                       _overview api-keys lifecycle-events network-and-secrets
                            programs sandboxes setup snapshots templates tutorial/part-1
                            tutorial/part-2 tutorial/part-3 tutorial/part-4
                            tutorial/part-5 tutorial/part-6 volumes what-is-e2b
-environments/              auth-providers ci custom-auth-provider doppler infisical
-                           local-development profiles secret-providers secrets stages
-                           worktrees
+environments/              1password auth-providers ci custom-auth-provider doppler
+                           infisical local-development profiles secret-providers secrets
+                           stages worktrees
 fly/                       _overview compute/apps compute/connecting-services
                            compute/deployments compute/machines compute/regions
                            compute/services compute/sprites data/drizzle-postgres
                            data/postgres data/redis data/secrets data/tigris
                            data/volumes federated-identity frontend/astro
-                           frontend/foldkit frontend/nextjs frontend/nuxt
-                           frontend/octane frontend/react-router frontend/solidstart
-                           frontend/static-site frontend/sveltekit
+                           frontend/effect-ui frontend/foldkit frontend/nextjs
+                           frontend/nuxt frontend/octane frontend/react-router
+                           frontend/solidstart frontend/static-site frontend/sveltekit
                            frontend/tanstack-start frontend/vinext frontend/vite
                            frontend/vocs frontend/waku frontend/websites networking
                            organizations-and-tokens setup tutorial/part-1
@@ -397,9 +428,9 @@ gcp/                       _overview ai/vertex-ai apis/effect-http-api apis/effe
                            compute/cloud-run compute/gke compute/jobs compute/sidecars
                            compute/worker-pools data/bigquery data/cloud-sql
                            data/firestore data/memorystore data/storage frontend/astro
-                           frontend/foldkit frontend/nextjs frontend/nuxt
-                           frontend/octane frontend/react-router frontend/solidstart
-                           frontend/static-site frontend/sveltekit
+                           frontend/effect-ui frontend/foldkit frontend/nextjs
+                           frontend/nuxt frontend/octane frontend/react-router
+                           frontend/solidstart frontend/static-site frontend/sveltekit
                            frontend/tanstack-start frontend/vinext frontend/vite-spa
                            frontend/vite frontend/vocs frontend/vue frontend/waku
                            frontend/websites messaging/eventarc messaging/pubsub
@@ -421,9 +452,9 @@ github/                    _overview accounts-and-tokens actions-config events
                            repository setup what-is-github
 hetzner/                   _overview compute/servers compute/services
                            data/drizzle-postgres data/volumes frontend/astro
-                           frontend/foldkit frontend/nextjs frontend/nuxt
-                           frontend/octane frontend/react-router frontend/solidstart
-                           frontend/static-site frontend/sveltekit
+                           frontend/effect-ui frontend/foldkit frontend/nextjs
+                           frontend/nuxt frontend/octane frontend/react-router
+                           frontend/solidstart frontend/static-site frontend/sveltekit
                            frontend/tanstack-start frontend/vinext frontend/vite
                            frontend/vocs frontend/waku frontend/websites
                            networking/_overview networking/dns projects-and-tokens setup
@@ -452,9 +483,10 @@ modal/                     _overview compute/choosing-a-runtime networking/netwo
                            tutorial/part-5 tutorial/part-6 what-is-modal
                            workspaces-and-tokens
 neon/                      _overview data/branching data/connections data/migrations
-                           data/roles frontend/astro frontend/foldkit frontend/nextjs
-                           frontend/nuxt frontend/octane frontend/react-router
-                           frontend/solidstart frontend/static-site frontend/sveltekit
+                           data/roles frontend/astro frontend/effect-ui frontend/foldkit
+                           frontend/nextjs frontend/nuxt frontend/octane
+                           frontend/react-router frontend/solidstart
+                           frontend/static-site frontend/sveltekit
                            frontend/tanstack-start frontend/vite frontend/vocs
                            frontend/waku functions governance guides/ai-gateway
                            guides/custom-domains guides/drizzle guides/preview-branches
@@ -468,9 +500,10 @@ planetscale/               _overview data/backups data/credentials data/migratio
                            what-is-planetscale
 prisma/                    _overview compute/apps compute/deployments data/branches
                            data/buckets data/connections data/drizzle-postgres
-                           data/postgres frontend/astro frontend/foldkit frontend/nextjs
-                           frontend/nuxt frontend/octane frontend/react-router
-                           frontend/solidstart frontend/static-site frontend/sveltekit
+                           data/postgres frontend/astro frontend/effect-ui
+                           frontend/foldkit frontend/nextjs frontend/nuxt
+                           frontend/octane frontend/react-router frontend/solidstart
+                           frontend/static-site frontend/sveltekit
                            frontend/tanstack-start frontend/vinext frontend/vite
                            frontend/vocs frontend/waku frontend/websites
                            guides/cloudflare-workers setup tutorial/part-1
@@ -482,9 +515,10 @@ railway/                   _overview compute/environments compute/functions
                            compute/projects compute/regions compute/services
                            data/buckets data/drizzle-mysql data/drizzle-postgres
                            data/mongo data/mysql data/postgres data/redis data/variables
-                           data/volumes frontend/astro frontend/foldkit frontend/nextjs
-                           frontend/nuxt frontend/octane frontend/react-router
-                           frontend/solidstart frontend/static-site frontend/sveltekit
+                           data/volumes frontend/astro frontend/effect-ui
+                           frontend/foldkit frontend/nextjs frontend/nuxt
+                           frontend/octane frontend/react-router frontend/solidstart
+                           frontend/static-site frontend/sveltekit
                            frontend/tanstack-start frontend/vinext frontend/vite
                            frontend/vocs frontend/waku frontend/websites networking
                            setup tutorial/part-1 tutorial/part-2 tutorial/part-3
@@ -492,9 +526,9 @@ railway/                   _overview compute/environments compute/functions
 rivet/                     _overview actors aws calling concurrency control-planes
                            docker durable-objects durable-streams fly gcp hetzner
                            kubernetes namespaces pools railway rivet-cloud
-                           rivetkit-effect rivetkit-rust rivetkit secrets setup storage
-                           tokens-and-networks tutorial/part-1 tutorial/part-2
-                           tutorial/part-3 tutorial/part-4 what-is-rivet
+                           rivetkit-effect rivetkit-rust rivetkit sandboxes secrets
+                           setup storage tokens-and-networks tutorial/part-1
+                           tutorial/part-2 tutorial/part-3 tutorial/part-4 what-is-rivet
 sql/                       _overview databases drizzle/d1 drizzle/libsql
                            drizzle/migrations drizzle/mysql drizzle/postgres
                            effect-sql/d1 effect-sql/libsql effect-sql/lifecycle
@@ -502,8 +536,9 @@ sql/                       _overview databases drizzle/d1 drizzle/libsql
                            prisma/contracts prisma/migrations prisma/postgres
                            what-is-sql
 state-store/               _overview custom-state-store
-stripe/                    _overview accounts-and-keys guides/connect
-                           guides/subscriptions guides/webhooks setup what-is-stripe
+stripe/                    _overview accounts-and-keys guides/connect guides/pricing
+                           guides/subscriptions guides/tax-and-payouts guides/webhooks
+                           setup what-is-stripe
 testing/                   _overview observability test-harness testing-a-stack
                            testing-providers
 turso/                     _overview connections database-per-tenant databases groups
@@ -615,7 +650,7 @@ from the conceptual pages.
 Alchemy v2 is **pre-release** and moving fast. It builds against the exact
 stable Effect 4 release named in the corpus stats above (peer range `^4.1.4`
 for `effect`, `@effect/platform-bun`, and `@effect/platform-node`, installed
-from the npm `latest` dist-tag, not `effect@rc`); the `effect-ts` skill
+from the npm `latest` dist-tag, not `effect@rc`); the `effect` skill
 documents that same version, so use it for Effect APIs. Unstable modules import
 without an `unstable` segment (for example `effect/http/HttpServerResponse` and
 `effect/http-api/HttpApi`); rewrite any older `effect/unstable/...` or

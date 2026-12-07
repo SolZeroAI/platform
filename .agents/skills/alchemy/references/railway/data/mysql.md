@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/railway/data/mysql
      upstream: website/src/content/docs/railway/data/mysql.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # MySQL
 

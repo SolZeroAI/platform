@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/rivet/what-is-rivet
      upstream: website/src/content/docs/rivet/what-is-rivet.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # What is Rivet?
 
@@ -146,7 +146,14 @@ const log = yield* ChatLog;
 yield* log.append("lobby", { user: "sam", text: "hello" });
 ```
 
-See [Durable Streams](/rivet/durable-streams).
+An agentOS VM is a sandbox addressed by a key, created from a base on its first call:
+
+```typescript
+const sandboxes = yield* Rivet.CreateSandbox(base);
+const result = yield* sandboxes.getOrCreate("task-42").exec("git --version");
+```
+
+See [Durable Streams](/rivet/durable-streams) and [agentOS Sandboxes](/rivet/sandboxes).
 
 ## Your control plane, or Rivet Cloud
 

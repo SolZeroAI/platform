@@ -1,6 +1,6 @@
 # neon index
 
-36 pages. Declare Neon Postgres projects, branches and roles, plus Functions, storage, Auth, the Data API and AI Gateway, in an Alchemy Stack, with a branch per preview stage.
+37 pages. Declare Neon Postgres projects, branches and roles, plus Functions, storage, Auth, the Data API and AI Gateway, in an Alchemy Stack, with a branch per preview stage.
 
 | Page | File | Covers |
 | --- | --- | --- |
@@ -26,6 +26,7 @@
 | Page | File | Covers |
 | --- | --- | --- |
 | Astro | `frontend/astro.md` | Package Astro SSR or prerendered pages for Neon Functions, with native Astro development. |
+| Effect UI | `frontend/effect-ui.md` | Deploy Effect UI SPA, SSR, SSG, and hybrid applications to Neon Functions with native local development. |
 | Foldkit | `frontend/foldkit.md` | Deploy Foldkit SPA, SSR, SSG, and hybrid applications to Neon Functions with native local development. |
 | Next.js | `frontend/nextjs.md` | Build Next.js for a Neon Function Fetch entry and use next dev locally. |
 | Nuxt | `frontend/nuxt.md` | Package Nuxt SSR and public assets for Neon Functions, with native Nuxt development. |

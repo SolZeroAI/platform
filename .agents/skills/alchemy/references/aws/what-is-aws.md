@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/what-is-aws
      upstream: website/src/content/docs/aws/what-is-aws.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # What is AWS?
 
@@ -216,7 +216,13 @@ yield* AWS.CloudWatch.Dashboard("Api", {
 
 `functionName` is only known once the Function is deployed, so the body is built from it with `Output.map`.
 
-See [CloudWatch](/aws/observability/cloudwatch).
+Your own code's spans, metrics and logs go to CloudWatch too, over **OpenTelemetry**. Each export is signed with the runtime's own role, so there's no token to manage:
+
+```typescript title="src/api.ts"
+Effect.provide(AWS.CloudWatch.Telemetry({ traces: true, metrics: true }));
+```
+
+See [Observability on AWS](/aws/observability/overview).
 
 ## State: Alchemy's record in your account
 

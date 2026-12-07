@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/e2b/programs
      upstream: website/src/content/docs/e2b/programs.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Template programs
 
@@ -91,9 +91,11 @@ export default class Program extends E2B.Template<Program>()(
         return HttpServerResponse.text(report);
       }).pipe(Effect.orDie),
     };
-  }).pipe(Effect.provide(E2B.ReadVolumeHttp)),
+  }).pipe(Effect.provide(Layer.mergeAll(E2B.ReadVolumeHttp, Gateway.Unprotected))),
 ) {}
 ```
+
+`Gateway.Unprotected` (from `alchemy/Gateway`) lets the binding's API key live in the sandbox, which is fine while the sandbox runs only this program. For a sandbox that runs code you don't trust, give it a [gateway](/ai/sandbox-gateway) instead, and the deploy fails if you provide neither.
 
 Any binding works in a template program, from E2B or another provider.
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/better-auth/databases/aurora-data-api
      upstream: website/src/content/docs/better-auth/databases/aurora-data-api.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Aurora Data API
 

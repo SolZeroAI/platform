@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/prisma/guides/cloudflare-workers
      upstream: website/src/content/docs/prisma/guides/cloudflare-workers.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Connect from Cloudflare Workers
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cli
      upstream: website/src/content/docs/cli/index.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # CLI
 
@@ -51,6 +51,12 @@ Each command has its own page: [deploy](/cli/deploy), [plan](/cli/plan), [destro
 | `--fast-distilled`  | Under Node, load each distilled SDK operation on first use. This lowers the CLI's memory and startup time for stacks that import whole providers. Same as `ALCHEMY_FAST_DISTILLED=1`. |
 
 Use `--profile` with `deploy`, `plan`, `destroy`, `dev`, `logs`, `drift`, or `state`.
+
+Set `ALCHEMY_DIR` to move the project's `.alchemy` directory, where local state, run logs, build caches and local emulator data live. Like `ALCHEMY_STAGE`, it's read from the shell, `.env` or `--env-file`. A relative path resolves from the working directory. Add the new directory to `.gitignore`, as you would `.alchemy`.
+
+```sh
+ALCHEMY_DIR=.alchemy-ci alchemy deploy
+```
 
 ## The interactive TUI
 

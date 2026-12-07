@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/railway/frontend/nextjs
      upstream: website/src/content/docs/railway/frontend/nextjs.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Next.js
 
@@ -17,7 +17,7 @@ to Railway as a long-running Node process. It runs a real
   [`Railway.Service`](/railway/compute/services) from a container
   image
 - `.next` and `public/` baked into `/app`; `next`, `react`, and
-  `react-dom` installed with `bun install`
+  `react-dom` installed with `npm install`
 - `url` is `https://{name}.up.railway.app`
 
 This is **not** OpenNext — those wrappers target Lambda and workerd.

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/digitalocean/data/managed-databases
      upstream: website/src/content/docs/digitalocean/data/managed-databases.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Managed Databases
 

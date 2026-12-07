@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/neon/tutorial/functions
      upstream: website/src/content/docs/neon/tutorial/functions.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Protect and process uploads
 

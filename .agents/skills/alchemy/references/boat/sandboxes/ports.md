@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/boat/sandboxes/ports
      upstream: website/src/content/docs/boat/sandboxes/ports.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Ports & URLs
 

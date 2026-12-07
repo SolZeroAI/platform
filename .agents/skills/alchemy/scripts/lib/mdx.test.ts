@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import { convertMdx, splitFrontmatter } from "./mdx.ts";
 
 /** Convert a whole MDX document the way build-skill.ts does. */

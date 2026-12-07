@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/e2b/lifecycle-events
      upstream: website/src/content/docs/e2b/lifecycle-events.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Lifecycle events
 

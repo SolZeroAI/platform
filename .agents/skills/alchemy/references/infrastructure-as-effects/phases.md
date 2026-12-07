@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/infrastructure-as-effects/phases
      upstream: website/src/content/docs/infrastructure-as-effects/phases.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Phases
 

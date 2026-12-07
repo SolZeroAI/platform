@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/in-memory
      upstream: website/src/content/docs/domain/in-memory.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # In memory
 
@@ -30,7 +30,7 @@ export const BankInMemory = Layer.mergeAll(SessionLive, MfaChallengeLive).pipe(
 );
 ```
 
-Policies and projections run for real, and views catch up just after each command, as they do on Cloudflare.
+Policies and projections run for real, and views catch up just after each command, as they do on Cloudflare. A [decision](/domain/decision) records on every instance it reads in one step.
 
 ## Call it through an Api
 
@@ -50,7 +50,7 @@ it.live("a customer registers and deposits", () =>
   Effect.gen(function* () {
     const sam = yield* CustomerApi.clientInProcess.pipe(Effect.provide(signedInAs(customer("c-1"))));
     const accountId = yield* register(sam, "c-1", "sam");
-    const { reply } = yield* sam.DepositMoney(accountId, { amount: 100 });
+    const { reply } = yield* sam.DepositMoney({ accountId, amount: 100 });
     expect(reply.balance).toBe(100);
   }).pipe(Effect.scoped, Effect.provide(BankInMemory)),
 );

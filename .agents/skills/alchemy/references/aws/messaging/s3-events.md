@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/messaging/s3-events
      upstream: website/src/content/docs/aws/messaging/s3-events.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # S3 events
 

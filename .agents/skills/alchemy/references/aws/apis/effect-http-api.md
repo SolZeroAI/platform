@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/apis/effect-http-api
      upstream: website/src/content/docs/aws/apis/effect-http-api.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Effect HTTP API on Lambda
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/archil/setup
      upstream: website/src/content/docs/archil/setup.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Setup
 

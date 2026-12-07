@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/git/blocks/blob-store
      upstream: website/src/content/docs/git/blocks/blob-store.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Blob Store
 

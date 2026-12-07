@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/fly/what-is-fly
      upstream: website/src/content/docs/fly/what-is-fly.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # What is Fly?
 

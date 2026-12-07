@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/github/actions-config
      upstream: website/src/content/docs/github/actions-config.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Actions secrets & variables
 
@@ -95,8 +95,9 @@ The `environment` prop on secrets and variables accepts either a name
 string or the `Environment` resource itself. Reviewers are referenced by
 user login and team slug — alchemy resolves them to the IDs GitHub's API
 expects. `deploymentBranchPolicy` restricts
-which branches can deploy: `{ protectedBranches: true }` or a list of
-branch name patterns via `customBranchPolicies`. Environments on private
+which refs can deploy: `{ protectedBranches: true }`, or name patterns
+for branches in `customBranchPolicies` and for tags in
+`customTagPolicies` (e.g. `["v*"]`). Environments on private
 repositories are plan-gated (Pro/Team/Enterprise); public repositories
 get them on every plan.
 

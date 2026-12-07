@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/rivet/docker
      upstream: website/src/content/docs/rivet/docker.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Docker
 
@@ -36,6 +36,14 @@ export const Default = RivetDocker.SwarmPool("Default", { replicas: 2 }).pipe(La
 ```
 
 Each deploy builds a node image with every class on the pool.
+
+## Reach a private control plane
+
+On a [`Rivet.ControlPlane`](/rivet/control-planes#reach-it-at-a-private-address) with a private address, `network` is the Docker network that address is on. `SwarmPool` and `ServicesPool` join it:
+
+```typescript
+network: RivetDocker.Network(Docker.Network.lookup({ name: "rivet" })),
+```
 
 ## Rivet Services
 

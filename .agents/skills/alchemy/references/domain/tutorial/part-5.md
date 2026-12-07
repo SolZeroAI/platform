@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/tutorial/part-5
      upstream: website/src/content/docs/domain/tutorial/part-5.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Part 5: Deploy to Cloudflare
 
@@ -10,7 +10,9 @@ Put the bank on Cloudflare. Every account, customer, view and policy becomes a D
 
 ## Install the Cloudflare provider
 
-<PackageManagers add="@alchemy.run/cloudflare" />
+<PackageManagers add="@alchemy.run/cloudflare @effect/platform-bun" />
+
+The `alchemy` CLI runs on Bun with `@effect/platform-bun`, and on Node.js with `@effect/platform-node`, which Part 1 installed.
 
 ## Serve the Api from a Worker
 
@@ -92,7 +94,7 @@ const accountId = AccountId.make(`${customerId}-main`);
 
 const program = Effect.gen(function* () {
   const bank = yield* BankApi.client;
-  yield* bank.RegisterCustomer(CustomerId.make(customerId), { name: customerId }).pipe(
+  yield* bank.RegisterCustomer({ customerId: CustomerId.make(customerId), name: customerId }).pipe(
     Effect.catchTag("AlreadyRegistered", () => Effect.void),
   );
   const summaries = bank.AccountSummary.watch(accountId).pipe(
@@ -107,9 +109,9 @@ const program = Effect.gen(function* () {
     Effect.forkChild,
   );
   yield* Effect.sleep("1 second");
-  yield* bank.DepositMoney(accountId, { amount: 100 });
+  yield* bank.DepositMoney({ accountId, amount: 100 });
   yield* Effect.sleep("1 second");
-  yield* bank.WithdrawMoney(accountId, { amount: 30 });
+  yield* bank.WithdrawMoney({ accountId, amount: 30 });
   yield* Effect.sleep("2 seconds");
 });
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/gradual-deployments
      upstream: website/src/content/docs/cloudflare/compute/gradual-deployments.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Gradual deployments
 
@@ -356,6 +356,8 @@ no request-level split between two images:
 
 ```typescript
 export class Api extends Cloudflare.Container<Api>()("Api", {
+  // rollouts belong to fleet-scheduled applications
+  schedulingPolicy: "default",
   main: import.meta.url,
   instances: 4,
   maxInstances: 4,

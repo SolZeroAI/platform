@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/infrastructure-as-code/outputs
      upstream: website/src/content/docs/infrastructure-as-code/outputs.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Inputs & Outputs
 

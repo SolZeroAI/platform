@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/digitalocean/networking/load-balancers
      upstream: website/src/content/docs/digitalocean/networking/load-balancers.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Load balancers and certificates
 

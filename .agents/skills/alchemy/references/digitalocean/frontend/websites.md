@@ -1,10 +1,10 @@
 <!-- source: https://alchemy.run/digitalocean/frontend/websites
      upstream: website/src/content/docs/digitalocean/frontend/websites.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Websites
 
-> Deploy Astro, Next.js, Nuxt, SvelteKit, SolidStart, React Router, TanStack Start, Waku, Vinext, Vite, Vocs, Foldkit, Octane and static sites to DigitalOcean App Platform from one Stack.
+> Deploy Astro, Next.js, Nuxt, SvelteKit, SolidStart, React Router, TanStack Start, Waku, Vinext, Vite, Vocs, Foldkit, Effect UI, Octane and static sites to DigitalOcean App Platform from one Stack.
 
 A website on DigitalOcean runs as an [App](/digitalocean/compute/app-platform): Alchemy builds your framework app on your machine, puts its server and static files into one image, and App Platform serves it over HTTPS. Pages the framework renders on the server and files it builds ahead of time come from the same App.
 
@@ -42,7 +42,7 @@ export default Alchemy.Stack(
 );
 ```
 
-The resources are `Astro`, `Nextjs`, `Nuxt`, `SvelteKit`, `SolidStart`, `ReactRouter`, `TanStackStart`, `Waku`, `Vinext`, `Vite`, `Vocs`, `Foldkit` and `Octane`. Deploy needs Docker, and the team's Container Registry or a `registry` you declare.
+The resources are `Astro`, `Nextjs`, `Nuxt`, `SvelteKit`, `SolidStart`, `ReactRouter`, `TanStackStart`, `Waku`, `Vinext`, `Vite`, `Vocs`, `Foldkit`, `EffectUI` and `Octane`. Deploy needs Docker, and the team's Container Registry or a `registry` you declare.
 
 ## Pass configuration
 

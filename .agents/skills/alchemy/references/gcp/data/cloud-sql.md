@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/data/cloud-sql
      upstream: website/src/content/docs/gcp/data/cloud-sql.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Cloud SQL
 

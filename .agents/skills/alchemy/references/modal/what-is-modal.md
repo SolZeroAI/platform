@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/modal/what-is-modal
      upstream: website/src/content/docs/modal/what-is-modal.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # What is Modal?
 

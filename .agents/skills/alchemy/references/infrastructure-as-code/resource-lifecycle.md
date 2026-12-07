@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/infrastructure-as-code/resource-lifecycle
      upstream: website/src/content/docs/infrastructure-as-code/resource-lifecycle.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Resource Lifecycle
 

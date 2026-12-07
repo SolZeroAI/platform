@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/effect-workflows
      upstream: website/src/content/docs/cloudflare/compute/effect-workflows.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # Effect workflows
 
@@ -164,6 +164,17 @@ Steps run with `step.do`, sleeps with `step.sleep`, and signals are
 Workflow events, so runs show up in the Cloudflare dashboard step by step.
 Cloudflare's limits apply: steps per instance, the size of each step's
 result, and a year at most for a wait.
+
+To keep runs' payloads, step results and outputs inside a jurisdiction, create
+the engine's Workflow there. Cloudflare fixes a Workflow's jurisdiction when it
+creates it, so set it before the first deploy: changing it later deletes the
+runs in flight.
+
+```typescript
+Effect.provide(
+  GreetLive.pipe(Layer.provideMerge(Cloudflare.Workflows.layerNativeEngine({ jurisdiction: "eu" }))),
+)
+```
 
 ## Sleep durably
 

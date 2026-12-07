@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/data/rds
      upstream: website/src/content/docs/aws/data/rds.mdx
-     alchemy 2.0.0-beta.87 @ d1f364a -->
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
 
 # RDS & Aurora
 
@@ -128,6 +128,31 @@ const db = yield* AWS.RDS.Aurora("Database", {
 `readers` adds instances that serve reads and take over on failure. `scaling` sets the Serverless v2 range. Use `instanceClass` for a fixed instance size instead.
 
 `proxy` adds an **RDS Proxy** in front of the cluster. Lambda can start hundreds of environments at once, each opening its own connections, and a database only accepts so many. The proxy holds a shared pool and hands connections out, so a traffic spike doesn't exhaust the database. Bind `AWS.RDS.Connect` to `db.proxy` instead of the cluster to use it.
+
+## Branch the database
+
+An `AWS.RDS.Branch` is a copy-on-write copy of an Aurora PostgreSQL cluster, with its own endpoint and its own serverless compute that scales to zero when idle. Fork one per stage or pull request to run the app, and its pending migrations, against production data without touching production:
+
+```typescript title="src/database.ts"
+const prod = AWS.RDS.DBCluster.lookup({ dbClusterIdentifier: "app-prod" });
+const runner = yield* AWS.RDS.MigrationRunner("MigrationRunner", {
+  subnetIds: network.privateSubnetIds,
+  securityGroupIds: [runnerSecurityGroup.groupId],
+});
+
+const branch = yield* AWS.RDS.Branch("Database", {
+  cluster: prod,
+  ttl: "7 days",
+  migrations: "./migrations",
+  migrationsTransport: runner,
+});
+```
+
+The branch starts with everything the cluster has, including its `__alchemy_migrations` table, so only the files production has not applied run, and only on the branch. It keeps the cluster's network, database users and passwords: bind `AWS.RDS.Connect` to it with the cluster's secret.
+
+Aurora deletes a branch when its `ttl` ends, 90 days at most, and the next deploy forks a fresh one from the cluster's current data. A branch can't be changed once created, so changing `ttl`, `maxCapacity` or `autoPause` forks a new one too.
+
+Branching is in preview, for Aurora PostgreSQL 17 and later in `us-east-2`, `eu-central-1` and `ap-south-1`. A cluster with the Data API enabled can't be branched: create it with `dataApi: false`, and apply migrations through an `AWS.RDS.MigrationRunner` instead.
 
 ## Keep the data across deploys
 

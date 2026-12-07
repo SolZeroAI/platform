@@ -1,0 +1,26 @@
+<!-- source: https://alchemy.run/convex/functions/connect
+     upstream: website/src/content/docs/convex/functions/connect.mdx
+     alchemy 2.0.0-beta.88 @ 489dac8 -->
+
+# Connect
+
+> Give a Worker or Lambda your deployment's URLs for the convex client.
+
+Convex's own `convex` package has clients that call functions by their generated `api` references. `Convex.Connect` gives a Worker or Lambda the deployment's URLs, so it can make one. It grants nothing: public functions need no key.
+
+## Use the convex client
+
+```typescript
+Effect.gen(function* () {
+  const convex = yield* Convex.Connect(Backend);
+  return {
+    fetch: Effect.gen(function* () {
+      const client = new ConvexHttpClient(yield* convex.url);
+      const rows = yield* Effect.tryPromise(() => client.query(api.messages.list, {}));
+      return yield* HttpServerResponse.json(rows);
+    }),
+  };
+}).pipe(Effect.provide(Convex.ConnectHttp));
+```
+
+`siteUrl` is the address of your HTTP actions.
