@@ -22,7 +22,10 @@ export default defineConfig({
   // A disable comment that suppresses nothing fails lint, so stale suppressions cannot pile up.
   options: { reportUnusedDisableDirectives: "error" },
   plugins: ["unicorn", "typescript", "oxc", "react"],
-  jsPlugins: [{ name: "effect", specifier: "@mpsuesser/oxlint-plugin-effect" }],
+  jsPlugins: [
+    { name: "effect", specifier: "@mpsuesser/oxlint-plugin-effect" },
+    "./tools/oxlint/no-file-wide-lint-disable.js",
+  ],
   ignorePatterns: [
     ...agentToolIgnorePatterns,
     ".agents/skills/**",
@@ -38,6 +41,8 @@ export default defineConfig({
   rules: {
     "max-lines": ["error", { max: 1000, skipBlankLines: false, skipComments: false }],
     "solzero/no-colocated-tests": "error",
+    // Named file-wide disables silenced whole modules. Next-line disables stay allowed.
+    "solzero-correct/no-file-wide-lint-disable": "error",
     // Ad hoc typeof, unknown parameters, unknown returns, and open dictionaries are the
     // parsers for provider JSON, tool arguments, workflow manifests, and Durable Object
     // migration RPCs. Replacing them needs a schema migration. A closed schema would reject
