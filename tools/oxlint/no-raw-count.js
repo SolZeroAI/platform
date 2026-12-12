@@ -50,7 +50,7 @@ const rule = {
 }
 
 const plugin = {
-  meta: { name: "solzero-correct" },
+  meta: { name: "solzero-count" },
   rules: { "no-raw-count": rule },
 }
 

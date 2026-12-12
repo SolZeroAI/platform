@@ -45,7 +45,7 @@ export default defineConfig({
     // Named file-wide disables silenced whole modules. Next-line disables stay allowed.
     "solzero-correct/no-file-wide-lint-disable": "error",
     // postgres.js returns COUNT as an int8 string. countStar and countDistinct cast it.
-    "solzero-correct/no-raw-count": "error",
+    "solzero-count/no-raw-count": "error",
     // Ad hoc typeof, unknown parameters, unknown returns, and open dictionaries are the
     // parsers for provider JSON, tool arguments, workflow manifests, and Durable Object
     // migration RPCs. Replacing them needs a schema migration. A closed schema would reject
