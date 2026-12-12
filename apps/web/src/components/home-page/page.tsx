@@ -23,6 +23,7 @@ import { type RepoQueryState } from "@/components/home-session-tools-dialog"
 import { SidebarLayout } from "@/components/sidebar-layout"
 import { fetchGitHubRepos, toGitHubRepos } from "@/hooks/use-github-repos"
 import { useProviderSettings } from "@/hooks/use-provider-settings"
+import { runApi } from "@/lib/api-client"
 import { useAuthSession } from "@/lib/auth-client"
 import { stashSessionPromptError, submitSessionPrompt } from "@/lib/session-prompt"
 import { HomeContentWithSidebar } from "./content"
@@ -390,44 +391,36 @@ export function HomePage({
 
     const promise = (async () => {
       try {
-        const res = await fetch("/api/sessions", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(
-            buildSessionCreateRequestBody({
-              agentRuntime: selectedAgentRuntime,
-              customMcpServers: selectedCustomMcpServers,
-              isolateStepLimit: selectedIsolateStepLimit,
-              model: selectedModel,
-              reasoningEffort,
-              secretKeys: selectedSecretKeys,
-              selectedRepoTool,
-              subagents: selectedSubagents,
-              tools: selectedTools,
+        const data = await runApi(
+          (client) =>
+            client.sessions.create({
+              payload: buildSessionCreateRequestBody({
+                agentRuntime: selectedAgentRuntime,
+                customMcpServers: selectedCustomMcpServers,
+                isolateStepLimit: selectedIsolateStepLimit,
+                model: selectedModel,
+                reasoningEffort,
+                secretKeys: selectedSecretKeys,
+                selectedRepoTool,
+                subagents: selectedSubagents,
+                tools: selectedTools,
+              }),
             }),
-          ),
-          signal: abortController.signal,
-        })
+          { signal: abortController.signal },
+        )
 
-        if (res.ok) {
-          const data = await res.json()
+        if (
+          pendingConfigRef.current?.toolsKey === currentConfig.toolsKey &&
+          pendingConfigRef.current?.customMcpKey === currentConfig.customMcpKey &&
+          pendingConfigRef.current?.secretKeysKey === currentConfig.secretKeysKey &&
+          pendingConfigRef.current?.stepLimit === currentConfig.stepLimit &&
+          pendingConfigRef.current?.subagents === currentConfig.subagents &&
+          pendingConfigRef.current?.model === currentConfig.model &&
+          pendingConfigRef.current?.agentRuntime === currentConfig.agentRuntime
+        ) {
+          setPendingSessionId(data.sessionId)
 
-          if (
-            pendingConfigRef.current?.toolsKey === currentConfig.toolsKey &&
-            pendingConfigRef.current?.customMcpKey === currentConfig.customMcpKey &&
-            pendingConfigRef.current?.secretKeysKey === currentConfig.secretKeysKey &&
-            pendingConfigRef.current?.stepLimit === currentConfig.stepLimit &&
-            pendingConfigRef.current?.subagents === currentConfig.subagents &&
-            pendingConfigRef.current?.model === currentConfig.model &&
-            pendingConfigRef.current?.agentRuntime === currentConfig.agentRuntime
-          ) {
-            setPendingSessionId(data.sessionId)
-
-            // SAFETY: POST /api/sessions includes sessionId as a string when the response is ok.
-            return data.sessionId as string
-          }
-
-          return null
+          return data.sessionId
         }
 
         return null

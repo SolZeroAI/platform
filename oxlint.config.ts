@@ -26,6 +26,7 @@ export default defineConfig({
     { name: "effect", specifier: "@mpsuesser/oxlint-plugin-effect" },
     "./tools/oxlint/no-file-wide-lint-disable.js",
     "./tools/oxlint/no-raw-count.js",
+    "./tools/oxlint/no-raw-s0-api-fetch.js",
   ],
   ignorePatterns: [
     ...agentToolIgnorePatterns,
@@ -46,6 +47,8 @@ export default defineConfig({
     "solzero-correct/no-file-wide-lint-disable": "error",
     // postgres.js returns COUNT as an int8 string. countStar and countDistinct cast it.
     "solzero-count/no-raw-count": "error",
+    // Browser S0Api calls go through runApi. Raw fetch remains for non-JSON responses.
+    "solzero-fetch/no-raw-s0-api-fetch": "error",
     // Ad hoc typeof, unknown parameters, unknown returns, and open dictionaries are the
     // parsers for provider JSON, tool arguments, workflow manifests, and Durable Object
     // migration RPCs. Replacing them needs a schema migration. A closed schema would reject
