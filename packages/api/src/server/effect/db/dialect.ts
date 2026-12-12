@@ -59,6 +59,14 @@ export function countStar(dialect: ControlPlaneDialect): SQL {
   )
 }
 
+/** postgres.js returns COUNT(DISTINCT ...) as an int8 string; cast before numeric use. */
+export function countDistinct(dialect: ControlPlaneDialect, column: SQLWrapper): SQL {
+  return Match.value(dialect).pipe(
+    Match.when("postgres", () => sql`count(distinct ${column})::int`),
+    Match.orElse(() => sql`count(distinct ${column})`),
+  )
+}
+
 export function asFiniteNumber(value: unknown): number {
   const parsed = Number(value)
 

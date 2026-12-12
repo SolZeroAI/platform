@@ -780,8 +780,8 @@ export class AdminStore {
       try: () =>
         this.drizzle
           .select({
-            linkedAccounts: sql<number>`count(*)`,
-            affectedUsers: sql<number>`count(distinct ${this.schema.account.userId})`,
+            linkedAccounts: this.sql.countStar(),
+            affectedUsers: this.sql.countDistinct(this.schema.account.userId),
           })
           .from(this.schema.account)
           .where(eq(this.schema.account.providerId, "github")),
@@ -789,8 +789,8 @@ export class AdminStore {
     })
 
     return {
-      linkedAccounts: Number(rows[0]?.linkedAccounts ?? 0),
-      affectedUsers: Number(rows[0]?.affectedUsers ?? 0),
+      linkedAccounts: asFiniteNumber(rows[0]?.linkedAccounts),
+      affectedUsers: asFiniteNumber(rows[0]?.affectedUsers),
     }
   })
 

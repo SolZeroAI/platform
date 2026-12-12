@@ -2,8 +2,10 @@ import { and, asc, desc, eq, gte, ne, or, sql, type AnyColumn, type SQL } from "
 import * as Effect from "effect/Effect"
 import * as Match from "effect/Match"
 import * as Option from "effect/Option"
+import { asFiniteNumber } from "../../effect/db/dialect"
 import { openD1Drizzle } from "../../effect/db/d1-drizzle"
 import {
+  controlPlaneSql,
   isControlPlaneDb,
   resolveControlPlaneHandle,
   type AppDrizzleDatabase,
@@ -208,11 +210,13 @@ export interface ListWorkflowRunsInput {
 export class WorkflowStore {
   private readonly drizzle
   private readonly schema
+  private readonly sql
 
   constructor(db: AppDrizzleDatabase | ControlPlaneDb) {
     const handle = resolveControlPlaneHandle(db)
     this.drizzle = handle.drizzle
     this.schema = handle.schema
+    this.sql = controlPlaneSql(handle)
   }
 
   private toWorkflowRecord(row: AppSchema["workflows"]["$inferSelect"]): WorkflowRecord {
@@ -516,7 +520,7 @@ export class WorkflowStore {
     const countRows = yield* Effect.tryPromise({
       try: () =>
         this.drizzle
-          .select({ total: sql<number>`count(*)` })
+          .select({ total: this.sql.countStar() })
           .from(this.schema.workflows)
           .where(where),
       catch: d1Error("db.workflows.listWorkflows"),
@@ -527,14 +531,9 @@ export class WorkflowStore {
       Match.when(true, () => rows.slice(0, input.limit)),
       Match.orElse(() => rows),
     )
-    const total = Option.getOrElse(
-      Option.map(Option.fromNullishOr(countRows[0]), (row) => row.total),
-      () => 0,
-    )
-
     return {
       workflows: pageRows.map((row) => this.toWorkflowRecord(row)),
-      total: Number(total),
+      total: asFiniteNumber(countRows[0]?.total),
       hasMore,
     }
   })
@@ -708,7 +707,7 @@ export class WorkflowStore {
     const countRows = yield* Effect.tryPromise({
       try: () =>
         this.drizzle
-          .select({ total: sql<number>`count(*)` })
+          .select({ total: this.sql.countStar() })
           .from(this.schema.workflowRuns)
           .where(where),
       catch: d1Error("db.workflows.listRunPage"),
@@ -717,7 +716,7 @@ export class WorkflowStore {
     const allCountRows = yield* Effect.tryPromise({
       try: () =>
         this.drizzle
-          .select({ total: sql<number>`count(*)` })
+          .select({ total: this.sql.countStar() })
           .from(this.schema.workflowRuns)
           .where(eq(this.schema.workflowRuns.workflowId, input.workflowId)),
       catch: d1Error("db.workflows.listRunPage"),
@@ -726,7 +725,7 @@ export class WorkflowStore {
     const errorCountRows = yield* Effect.tryPromise({
       try: () =>
         this.drizzle
-          .select({ total: sql<number>`count(*)` })
+          .select({ total: this.sql.countStar() })
           .from(this.schema.workflowRuns)
           .where(
             and(
@@ -743,24 +742,11 @@ export class WorkflowStore {
       Match.when(true, () => rows.slice(0, input.limit)),
       Match.orElse(() => rows),
     )
-    const total = Option.getOrElse(
-      Option.map(Option.fromNullishOr(countRows[0]), (row) => row.total),
-      () => 0,
-    )
-    const totalRuns = Option.getOrElse(
-      Option.map(Option.fromNullishOr(allCountRows[0]), (row) => row.total),
-      () => 0,
-    )
-    const errorsLast24Hours = Option.getOrElse(
-      Option.map(Option.fromNullishOr(errorCountRows[0]), (row) => row.total),
-      () => 0,
-    )
-
     return {
       runs: pageRows.map((row) => this.toRunRecord(row)),
-      total: Number(total),
-      totalRuns: Number(totalRuns),
-      errorsLast24Hours: Number(errorsLast24Hours),
+      total: asFiniteNumber(countRows[0]?.total),
+      totalRuns: asFiniteNumber(allCountRows[0]?.total),
+      errorsLast24Hours: asFiniteNumber(errorCountRows[0]?.total),
       hasMore,
     }
   })
