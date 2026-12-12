@@ -25,6 +25,7 @@ export default defineConfig({
   jsPlugins: [
     { name: "effect", specifier: "@mpsuesser/oxlint-plugin-effect" },
     "./tools/oxlint/no-file-wide-lint-disable.js",
+    "./tools/oxlint/no-raw-count.js",
   ],
   ignorePatterns: [
     ...agentToolIgnorePatterns,
@@ -43,6 +44,8 @@ export default defineConfig({
     "solzero/no-colocated-tests": "error",
     // Named file-wide disables silenced whole modules. Next-line disables stay allowed.
     "solzero-correct/no-file-wide-lint-disable": "error",
+    // postgres.js returns COUNT as an int8 string. countStar and countDistinct cast it.
+    "solzero-count/no-raw-count": "error",
     // Ad hoc typeof, unknown parameters, unknown returns, and open dictionaries are the
     // parsers for provider JSON, tool arguments, workflow manifests, and Durable Object
     // migration RPCs. Replacing them needs a schema migration. A closed schema would reject

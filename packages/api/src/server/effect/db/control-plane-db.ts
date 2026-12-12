@@ -17,6 +17,7 @@ import type { ApiEnv } from "infra/types/env"
 import { openD1Drizzle, type D1DrizzleDatabase } from "./d1-drizzle"
 import {
   asFiniteNumber,
+  countDistinct,
   countStar,
   jsonArrayContainsAny,
   jsonArrayElementsFrom,
@@ -384,6 +385,8 @@ export function controlPlaneSql(db: ControlPlaneDb) {
       jsonArrayElementsFrom(db.dialect, column),
     jsonArrayElementValue: () => jsonArrayElementValue(db.dialect),
     countStar: () => countStar(db.dialect),
+    countDistinct: (column: Parameters<typeof countDistinct>[1]) =>
+      countDistinct(db.dialect, column),
     asFiniteNumber,
   }
 }

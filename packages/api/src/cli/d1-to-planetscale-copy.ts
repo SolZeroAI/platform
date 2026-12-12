@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto"
 import type { DatabaseSync } from "node:sqlite"
-import { and, eq, getTableColumns, or, sql } from "drizzle-orm"
+import { and, eq, getTableColumns, or } from "drizzle-orm"
 import type { PgTable } from "drizzle-orm/pg-core"
 import type { drizzle } from "drizzle-orm/postgres-js"
 import * as Effect from "effect/Effect"
+import { asFiniteNumber, countStar } from "../server/effect/db/dialect"
 import { agentSkills } from "../server/effect/db/schema.pg"
 import {
   CONTROL_PLANE_COPY_TABLES,
@@ -96,7 +97,9 @@ export function drizzleCopyDestination(
 
   return {
     countRows: async (table) =>
-      Number((await database.select({ count: sql`count(*)` }).from(table))[0]?.count),
+      asFiniteNumber(
+        (await database.select({ count: countStar("postgres") }).from(table))[0]?.count,
+      ),
     findRows: async (spec, keys) => {
       if (!keys.length) return []
       const columns = getTableColumns(spec.postgres)
