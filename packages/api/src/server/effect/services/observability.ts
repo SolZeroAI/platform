@@ -30,10 +30,6 @@ import {
   type CloudflareTracing,
 } from "../../background/observability/span"
 
-export type TracedExecutionContext = ExecutionContext & {
-  readonly tracing: CloudflareTracing
-}
-
 export function createNoopTracing(): CloudflareTracing {
   class NoopSpan {
     get isTraced() {

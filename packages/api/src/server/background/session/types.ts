@@ -176,8 +176,3 @@ export function toRuntimeActivityRow(row: SandboxActivityRow): RuntimeActivityRo
     createdAt: row.created_at,
   }
 }
-
-export interface PromptDispatchResult {
-  success: boolean
-  error?: string
-}

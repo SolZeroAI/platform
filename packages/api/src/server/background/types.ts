@@ -97,13 +97,6 @@ export interface CreateSessionRequest {
   incognito?: boolean
 }
 
-export interface CreateSessionResponse {
-  sessionId: string
-  sessionKind: SessionKind
-  agentRuntime: AgentRuntime
-  status: SessionStatus
-}
-
 export interface RunSessionPromptRequest extends CreateSessionRequest {
   sessionId?: string
   content: string

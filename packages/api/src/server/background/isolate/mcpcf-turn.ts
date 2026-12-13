@@ -56,11 +56,6 @@ export type IsolateMcpTurnManager = IsolateMcpManager & McpcfMcpToolExposureMana
 
 type CreateObserver = (path: string, routeBranch: string) => McpcfRequestObserver
 
-export interface IsolateMcpTurnPreparation {
-  connectedServerNames: string[]
-  mcpcfMcpServers: IsolateMcpcfMcpPromptServer[]
-}
-
 interface ResolveMcpcfServersInput {
   env: Env
   selectedTools: readonly SessionToolSpec[]
