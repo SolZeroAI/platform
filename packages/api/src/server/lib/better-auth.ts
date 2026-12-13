@@ -52,17 +52,6 @@ export interface BetterAuthUserProfile {
   image: string | null
 }
 
-export interface BetterAuthSessionContext {
-  user: {
-    id: string
-    name: string
-    email: string
-    image?: string | null
-  }
-  githubAccountId: string | null
-  isAdmin: boolean
-}
-
 const GITHUB_PROVIDER_ID = "github"
 const GITHUB_APP_USER_TOKEN_PREFIX = "ghu_"
 const GITHUB_APP_REFRESH_TOKEN_PREFIX = "ghr_"

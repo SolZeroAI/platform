@@ -129,11 +129,6 @@ export type SlackWorkflowActor =
   | { _tag: "workflow_owner" }
   | { _tag: "slack_user"; userId: string; oktaUserId: string | null }
 
-export type SlackWorkflowActorResolution =
-  | SlackWorkflowActor
-  | { _tag: "setup_required"; slackUserId: string; setupUrl: string }
-  | { _tag: "missing_slack_user" }
-
 export function json(data: unknown, status = 200): Response {
   return Response.json(data, { status })
 }

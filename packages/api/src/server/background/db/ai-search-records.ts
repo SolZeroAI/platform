@@ -15,8 +15,6 @@ export const DEFAULT_AI_SEARCH_MAX_RESULTS = 5
 
 export type AiSearchSourceRecordSource = "kv"
 
-export type AiSearchDataSourceType = "built-in" | "r2" | "website"
-
 export interface AiSearchBuiltInDataSourceRecord {
   type: "built-in"
 }

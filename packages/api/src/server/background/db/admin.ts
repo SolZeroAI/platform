@@ -96,15 +96,6 @@ export interface AdminWorkflowRecord {
   runCounts: AdminStatusCount[]
 }
 
-export interface AdminGitHubAccountCleanupPreview {
-  affectedUsers: number
-  linkedAccounts: number
-}
-
-export interface AdminGitHubAccountCleanupResult extends AdminGitHubAccountCleanupPreview {
-  userIds: string[]
-}
-
 interface SessionSelectRow {
   id: string
   userId: string

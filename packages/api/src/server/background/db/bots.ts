@@ -24,7 +24,7 @@ import {
   type ControlPlaneDb,
 } from "../../effect/db/control-plane-db"
 import { generateId } from "../auth/crypto"
-import { BotNotFoundError, BotRoutineNotFoundError, d1Error, type D1Error } from "./errors"
+import { BotNotFoundError, BotRoutineNotFoundError, d1Error } from "./errors"
 
 function newPrefixedId(prefix: string): string {
   return `${prefix}${generateId()}`
@@ -318,5 +318,3 @@ export class BotStore {
     }).pipe(Effect.map(() => undefined))
   }
 }
-
-export type BotStoreError = D1Error | BotNotFoundError | BotRoutineNotFoundError
