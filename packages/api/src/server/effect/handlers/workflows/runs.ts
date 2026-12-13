@@ -228,10 +228,13 @@ const getRunsSnapshot = Effect.fn("workflows.getRunsSnapshot")(function* (input:
 }) {
   const rows = yield* input.store.listRuns(input.workflowId)
 
-  const reconciledRows = yield* Effect.tryPromise(() =>
-    Promise.all(
-      rows.map((run) => reconcileWorkflowRun({ env: input.env, workflow: input.workflow, run })),
-    ),
+  const reconciledRows = yield* Effect.forEach(
+    rows,
+    (run) =>
+      Effect.tryPromise(() =>
+        reconcileWorkflowRun({ env: input.env, workflow: input.workflow, run }),
+      ),
+    { concurrency: "unbounded" },
   )
 
   const runs = reconciledRows.map(formatWorkflowRun)
@@ -552,10 +555,10 @@ export function runs({ params, query }: { params: { id: string }; query: Workflo
         triggerKind: query.triggerKind,
       })
 
-      const reconciledRows = yield* Effect.tryPromise(() =>
-        Promise.all(
-          result.runs.map((run) => reconcileWorkflowRun({ env: context.env, workflow, run })),
-        ),
+      const reconciledRows = yield* Effect.forEach(
+        result.runs,
+        (run) => Effect.tryPromise(() => reconcileWorkflowRun({ env: context.env, workflow, run })),
+        { concurrency: "unbounded" },
       )
 
       return json({

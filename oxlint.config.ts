@@ -27,6 +27,7 @@ export default defineConfig({
     "./tools/oxlint/no-file-wide-lint-disable.js",
     "./tools/oxlint/no-raw-count.js",
     "./tools/oxlint/no-raw-s0-api-fetch.js",
+    "./tools/oxlint/no-promise-all-in-try-promise.js",
   ],
   ignorePatterns: [
     ...agentToolIgnorePatterns,
@@ -49,6 +50,8 @@ export default defineConfig({
     "solzero-count/no-raw-count": "error",
     // Browser S0Api calls go through runApi. Raw fetch remains for non-JSON responses.
     "solzero-fetch/no-raw-s0-api-fetch": "error",
+    // Effect.tryPromise(() => Promise.all(...)) hides the concurrency choice.
+    "solzero-effect/no-promise-all-in-try-promise": "error",
     // Ad hoc typeof, unknown parameters, unknown returns, and open dictionaries are the
     // parsers for provider JSON, tool arguments, workflow manifests, and Durable Object
     // migration RPCs. Replacing them needs a schema migration. A closed schema would reject
