@@ -1,7 +1,3 @@
-/**
- * Shared types and utilities.
- */
-
 export * from "./admin"
 
 export * from "./auth"

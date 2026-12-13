@@ -205,7 +205,6 @@ export function useSessionSocket(sessionId: string): UseSessionSocketReturn {
           break
 
         case "prompt_queued":
-          // Could show queue position indicator
           break
 
         case "sandbox_event":
@@ -223,10 +222,8 @@ export function useSessionSocket(sessionId: string): UseSessionSocketReturn {
           break
 
         case "replay_complete": {
-          // Mark replay as complete
           replayCompleteRef.current = true
 
-          // Set pagination state
           setHasMoreHistory(data.hasMore ?? false)
           cursorRef.current = data.cursor ?? null
 
