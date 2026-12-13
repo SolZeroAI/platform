@@ -1,13 +1,8 @@
-/**
- * Shared type definitions used across packages.
- */
-
 import type { AgentRuntime, SessionKind } from "./agent-runtime"
 import type { OpenCodeMcpServers } from "./provider-config"
 import type { SessionToolSpec } from "./session-tools"
 import type { SubagentMode } from "./subagents"
 
-// Session states
 export type SessionStatus = "created" | "active" | "completed" | "archived"
 
 export type SandboxStatus =

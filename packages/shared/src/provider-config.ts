@@ -369,65 +369,7 @@ export interface ProviderSettingsUpdatePayload {
   customProviders: UserCustomProviderUpdate[]
 }
 
-const RAW_SHARED_PROVIDER_CATALOG = [
-  // OpenAI
-  // https://developers.openai.com/api/docs/guides/reasoning
-  // {
-  //   providerId: "openai",
-  //   name: "OpenAI",
-  //   apiKey: {
-  //     kind: "env",
-  //     name: "OPENAI_API_KEY",
-  //   },
-  //   models: {
-  //     "gpt-5.4": {
-  //       name: "GPT 5.4",
-  //       reasoning: {
-  //         efforts: ["none", "low", "medium", "high", "xhigh"],
-  //         default: "high",
-  //       },
-  //     },
-  //     "gpt-5.4-mini": {
-  //       name: "GPT 5.4 Mini",
-  //       reasoning: {
-  //         efforts: ["none", "low", "medium", "high", "xhigh"],
-  //         default: "medium",
-  //       },
-  //     },
-  //     "gpt-5.4-nano": {
-  //       name: "GPT 5.4 Nano",
-  //       reasoning: {
-  //         efforts: ["none", "low", "medium", "high", "xhigh"],
-  //         default: "low",
-  //       },
-  //     },
-  //   },
-  // },
-  // {
-  //   providerId: "anthropic",
-  //   name: "Anthropic",
-  //   apiKey: {
-  //     kind: "env",
-  //     name: "ANTHROPIC_API_KEY",
-  //   },
-  //   models: {
-  //     "claude-sonnet-4-6": {
-  //       name: "Claude Sonnet 4.6",
-  //       reasoning: {
-  //         efforts: ["high", "max"],
-  //         default: "high",
-  //       },
-  //     },
-  //     "claude-opus-4-6": {
-  //       name: "Claude Opus 4.6",
-  //       reasoning: {
-  //         efforts: ["high", "max"],
-  //         default: "max",
-  //       },
-  //     },
-  //   },
-  // },
-] satisfies SharedProviderCatalog
+const RAW_SHARED_PROVIDER_CATALOG = [] satisfies SharedProviderCatalog
 
 export const SHARED_PROVIDER_CATALOG = Schema.decodeUnknownSync(SharedProviderCatalogSchema)(
   RAW_SHARED_PROVIDER_CATALOG,
