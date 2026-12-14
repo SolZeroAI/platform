@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/observability/overview
      upstream: website/src/content/docs/aws/observability/overview.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Observability on AWS
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/what-is-ddd
      upstream: website/src/content/docs/domain/what-is-ddd.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is Domain-Driven Design?
 

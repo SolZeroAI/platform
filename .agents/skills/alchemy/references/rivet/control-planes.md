@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/rivet/control-planes
      upstream: website/src/content/docs/rivet/control-planes.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Control Plane
 

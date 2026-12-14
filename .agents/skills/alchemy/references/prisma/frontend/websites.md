@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/prisma/frontend/websites
      upstream: website/src/content/docs/prisma/frontend/websites.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Websites
 

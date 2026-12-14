@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/observability/axiom-observability
      upstream: website/src/content/docs/cloudflare/observability/axiom-observability.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Ship Worker telemetry to Axiom
 

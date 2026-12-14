@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/turso/setup
      upstream: website/src/content/docs/turso/setup.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Setup
 

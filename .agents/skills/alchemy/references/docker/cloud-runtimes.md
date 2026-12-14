@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/docker/cloud-runtimes
      upstream: website/src/content/docs/docker/cloud-runtimes.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Images on cloud runtimes
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/daytona/organization/organization
      upstream: website/src/content/docs/daytona/organization/organization.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Members and roles
 

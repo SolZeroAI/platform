@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/daytona/observability/telemetry
      upstream: website/src/content/docs/daytona/observability/telemetry.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Telemetry, webhooks and audit
 

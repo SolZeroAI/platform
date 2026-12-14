@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/neon/what-is-neon
      upstream: website/src/content/docs/neon/what-is-neon.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is Neon?
 

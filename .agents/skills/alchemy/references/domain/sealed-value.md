@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/sealed-value
      upstream: website/src/content/docs/domain/sealed-value.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Sealed Value
 
@@ -95,6 +95,35 @@ export const join = Effect.fn(function* (memberId: string, name: string) {
 
 A value made with `plain` is never stored. Code that builds an event itself seals the value first, with `vault.seal(Name, memberId, "Sam")`.
 
+## Retry a command
+
+Give each join request a `commandId` and keep it across retries. If the first response gets lost, sending the same name again returns the original receipt.
+
+```typescript
+const members = yield* Member;
+const joinAs = (name: string, commandId: string) =>
+  members.send(
+    new Join({ memberId, name: Name.plain(memberId, name) }),
+    { commandId },
+  );
+
+yield* joinAs("Sam", "join-1");
+yield* joinAs("Sam", "join-1"); // Returns the first receipt.
+```
+
+Changing the name under the same ID fails with `CommandIdReused`. Give the correction a new ID.
+
+```typescript
+const result = yield* joinAs("Samuel", "join-1").pipe(Effect.flip);
+result._tag; // "CommandIdReused"
+
+yield* joinAs("Samuel", "join-2"); // A new command.
+```
+
+The [receipt fingerprint](/domain/crypto-shredding#how-the-receipt-recognizes-a-retry) depends on the subject's key. After shredding with `reuse: true`, use a fresh command ID even if the member returns with the same name.
+
+Older receipts and pre-sealed values can limit [which retries compare the text](/domain/crypto-shredding#which-retries-compare-the-text). Keep the same fields plain on each retry.
+
 ## Open it
 
 A [query](/domain/query), a [policy](/domain/policy), a [saga](/domain/saga) step or a [projection](/domain/projection) opens a sealed value with `Domain.Vault`.
@@ -131,7 +160,7 @@ export const MemberNameLive = MemberName.toLayer(
 
 ## Shred a subject's key
 
-`vault.shred` deletes the subject's key.
+`vault.shred` destroys the subject's key, for good.
 
 ```typescript title="src/forget.ts"
 import * as Domain from "@alchemy.run/domain";
@@ -222,7 +251,7 @@ Nothing in the model can depend on a value it can't read. An id, a value a rule 
 
 A handler that opens a value and writes it somewhere holds a plain copy: a projection's table, an email, a log line. Shredding the key does not reach those.
 
-A subject sealed for again after a shred gets a new key, and the new value opens. What was sealed before stays unreadable.
+Nothing is sealed for a shredded subject again: a command that carries a value for it fails with `SubjectShredded`, and nothing is stored. [Shred with `reuse`](/domain/crypto-shredding#let-a-subject-come-back) for a subject that may come back.
 
 ## Where to go next
 

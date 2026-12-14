@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/data/bigquery
      upstream: website/src/content/docs/gcp/data/bigquery.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # BigQuery
 

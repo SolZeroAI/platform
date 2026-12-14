@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/migrating-from-v1
      upstream: website/src/content/docs/migrating-from-v1.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Migrating from v1
 

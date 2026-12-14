@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/prisma/frontend/vite
      upstream: website/src/content/docs/prisma/frontend/vite.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Vite
 

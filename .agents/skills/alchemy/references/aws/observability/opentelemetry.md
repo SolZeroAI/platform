@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/observability/opentelemetry
      upstream: website/src/content/docs/aws/observability/opentelemetry.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # OpenTelemetry
 

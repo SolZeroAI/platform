@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/effect-ui
      upstream: website/src/content/docs/domain/effect-ui.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Effect UI
 
@@ -418,6 +418,37 @@ A Subscription calls `onFailure` and stops. Change its `restartKey` after the ne
 A server render stores the first element of each View entry and closes its stream. The page ships the entry, and the browser shows it without a read. The browser opens the stream once hydration's fetch-free window closes, and then the View follows live changes. Nothing goes in the Model.
 
 A server render does not run Subscriptions. A component that follows a View with `watch` can keep a snapshot in its Model instead. `Bank.AccountSummary.SnapshotSchema` is the Schema of `{ state, cursor }`, and `decodeSnapshot` decodes a root prop: a stale state Schema gives `None` and a fresh watch, and boot continues. To follow the feed from a snapshot, pass its cursor to `events` as `after`.
+
+## Persist queries across reloads
+
+Set `persist: true` on a query, paged query, or View to save its successes to a `KeyValueStore` through Effect UI's `QueryPersistence.layerKvs`:
+
+```typescript title="src/Bank.ts"
+import * as DomainEffectUI from "@alchemy.run/domain/EffectUI";
+import { CustomerApi } from "@bank/domain/CustomerApi.api";
+
+export const Bank = DomainEffectUI.make(CustomerApi, {
+  queries: { AccountLedger: { take: 20, key: (row) => row.id, persist: true } },
+  views: { AccountSummary: { persist: true } },
+});
+```
+
+Provide `QueryPersistence.layerKvs` with a `KeyValueStore` where the app mounts. Put the signed-in user's id in `prefix`, because `QueryPersistence.layerKvs` does not clear saved entries on sign-out:
+
+```typescript title="src/entry.ts"
+import { QueryPersistence } from "effect/ui";
+import * as Layer from "effect/Layer";
+import * as KeyValueStore from "effect/persistence/KeyValueStore";
+
+const Persistence = QueryPersistence.layerKvs({
+  prefix: `bank:${customerId}`,
+  maxAge: "7 days",
+}).pipe(Layer.provide(KeyValueStore.layerStorage(() => localStorage)));
+```
+
+Provide `Persistence` to `BrowserHost.mount` alongside `Connection`. Without `QueryPersistence.layerKvs`, `persist: true` does nothing.
+
+Restored entries start stale: the first paint shows the saved value at once while each query refetches and each View opens its stream, and a failed refetch offline keeps the saved value as `previousSuccess`. Server hydration (`~query`) takes precedence over saved entries, and queries whose args, success, or error Schema holds `Schema.Redacted` are never saved.
 
 ## Test a component with the model
 

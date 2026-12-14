@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/messaging/pubsub
      upstream: website/src/content/docs/gcp/messaging/pubsub.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Pub/Sub
 

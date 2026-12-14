@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/durable-objects
      upstream: website/src/content/docs/cloudflare/compute/durable-objects.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Durable Objects
 
@@ -730,7 +730,14 @@ classes renamed from the same one fail the deploy with
 
 Removing a hosted Durable Object class deletes its namespace and every
 object stored in it, even though the Worker itself is only updated, not
-replaced. Protect the Worker to refuse that deletion. The deploy fails with
+replaced. The plan names the namespace under the Worker's row:
+
+```
+~ Api (Cloudflare.Worker)
+  - api_Counter (Cloudflare.DurableObject)
+```
+
+Protect the Worker to refuse that deletion. The deploy fails with
 `ProtectedDurableObjectClassDeletion` before anything is uploaded:
 
 ```typescript

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/environments/1password
      upstream: website/src/content/docs/environments/1password.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # 1Password
 

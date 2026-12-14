@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/infrastructure-as-code/custom-provider
      upstream: website/src/content/docs/infrastructure-as-code/custom-provider.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Custom Provider
 
@@ -347,7 +347,9 @@ plan.
 `diff` runs at **plan time**, before `reconcile`, and returns one of:
 
 - `{ action: "noop" }` — change is trivial, skip reconciling
-- `{ action: "update", stables?: [...] }` — apply in place
+- `{ action: "update", stables?: [...], deletes?: [...] }` — apply in
+  place; `deletes` lists what the update destroys as `{ name, type }`
+  items, drawn under the resource in the plan
 - `{ action: "replace", deleteFirst?: boolean }` — destroy and
   recreate
 - `undefined` / `void` — fall back to default (plan an in-place

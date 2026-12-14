@@ -1,0 +1,29 @@
+<!-- source: https://alchemy.run/ontology/memgraph
+     upstream: website/src/content/docs/ontology/memgraph.mdx
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
+
+# Memgraph
+
+> Keep an ontology's facts as a graph in Memgraph, or any other database that speaks Bolt.
+
+Memgraph is an in-memory graph database that speaks Cypher over Bolt. An ontology's [graph store](/ontology/graph-database) reaches it, and any other Bolt server, through `neo4j-driver`.
+
+## Provide the store
+
+Memgraph speaks Bolt, a TCP protocol. `OntologyBolt.Database` reaches it, and any other Bolt server, through `neo4j-driver`:
+
+```typescript title="src/BankStore.ts"
+import * as OntologyBolt from "@alchemy.run/ontology/Bolt";
+
+export const BankStore = PropertyGraph.Store(BankOntology).pipe(
+  Layer.provide(
+    OntologyBolt.Database({
+      url: "bolt://memgraph.internal:7687",
+      user: "memgraph",
+      password: Config.Redacted("MEMGRAPH_PASSWORD"),
+    }),
+  ),
+);
+```
+
+Bolt runs from Node.js and Bun, and not in a Cloudflare Worker.

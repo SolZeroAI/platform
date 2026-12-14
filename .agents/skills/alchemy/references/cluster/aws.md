@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cluster/aws
      upstream: website/src/content/docs/cluster/aws.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # AWS
 

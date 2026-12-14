@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/ai/mcp-servers
      upstream: website/src/content/docs/ai/mcp-servers.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # MCP servers
 

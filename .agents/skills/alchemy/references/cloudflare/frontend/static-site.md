@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/frontend/static-site
      upstream: website/src/content/docs/cloudflare/frontend/static-site.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Static sites
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/docker/what-is-docker
      upstream: website/src/content/docs/docker/what-is-docker.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is Docker?
 

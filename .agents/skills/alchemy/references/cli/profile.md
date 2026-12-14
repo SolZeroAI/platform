@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cli/profile
      upstream: website/src/content/docs/cli/profile.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # profile
 
@@ -151,6 +151,7 @@ properties. `stored` is the pasted-credential method every provider shares:
 | AWS         | `stored`   | `accessKeyId`, `secretAccessKey`, `region`, optional `sessionToken`  |
 | AWS         | `sso`      | `ssoProfile` (from `~/.aws/config`)                                  |
 | Axiom       | `stored`   | `token`, optional `orgId`, `apiBaseUrl`                              |
+| Azure       | `stored`   | `tenantId`, `clientId`, `clientSecret`, `subscriptionId`, optional `location` |
 | Cloudflare  | `stored`   | `accountId` plus either `apiToken`, or `apiKey` and `email`          |
 | Fly         | `stored`   | `apiKey`, optional `apiBaseUrl`                                      |
 | GitHub      | `stored`   | `token`, optional `baseUrl`                                          |

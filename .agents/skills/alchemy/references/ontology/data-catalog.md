@@ -1,0 +1,46 @@
+<!-- source: https://alchemy.run/ontology/data-catalog
+     upstream: website/src/content/docs/ontology/data-catalog.mdx
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
+
+# Data catalog
+
+> Publish what an ontology's words mean to the catalog people search. A term per class and property, each carrying the definition the store evaluates.
+
+A data catalog is where people look up what data there is and what it means. An ontology already says what its words mean, so it can fill a catalog's glossary: a term per class and property, each carrying its definition.
+
+```text
+Diagram (nodes and edges as authored):
+<DAG
+  nodes={[
+    { id: "class", label: "Overdrawn", type: "a class, in code", layer: 0 },
+    { id: "term", label: "Overdrawn", type: "a glossary term", layer: 1, tone: "accent" },
+    { id: "reader", label: "Analyst", type: "searches the catalog", layer: 2 },
+  ]}
+  edges={[
+    { from: "class", to: "term", label: "published" },
+    { from: "term", to: "reader" },
+  ]}
+  caption="The definition a person reads in the catalog is the one the store evaluates."
+/>
+```
+
+A term's definition is the term's own `description`, followed by the definition as `Ontology.describe` writes it:
+
+```text
+An account whose balance is below zero.
+
+Class: Overdrawn
+    EquivalentTo: Account and (Balance some integer[< 0])
+```
+
+A term added to the ontology is added on the next publish, and one taken out is deleted.
+
+## Pick a catalog
+
+Each has a page of its own:
+
+- [AWS Glue](/ontology/glue), the glossary of the Glue Data Catalog.
+- [Amazon DataZone](/ontology/datazone), a glossary in a project of a domain.
+- [Google Dataplex](/ontology/dataplex), a glossary of Dataplex Universal Catalog.
+- [DataHub](/ontology/datahub), over its REST API.
+- [Unity Catalog](/ontology/unity-catalog), which keeps the definitions on the lake's table.

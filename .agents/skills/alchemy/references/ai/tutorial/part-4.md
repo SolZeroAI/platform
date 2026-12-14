@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/ai/tutorial/part-4
      upstream: website/src/content/docs/ai/tutorial/part-4.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Part 4: The repository, and another harness
 

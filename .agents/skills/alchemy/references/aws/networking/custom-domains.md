@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/networking/custom-domains
      upstream: website/src/content/docs/aws/networking/custom-domains.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Custom domains
 
@@ -102,7 +102,7 @@ The `domain` prop is made of resources you can declare yourself. A certificate, 
 const cert = yield* AWS.ACM.Certificate("Cert", {
   domainName: "app.example.com",
   subjectAlternativeNames: ["www.app.example.com"],
-  hostedZoneId: zone.id,
+  hostedZoneId: zone.hostedZoneId,
 });
 ```
 
@@ -113,7 +113,7 @@ Alias records pointing a name at a distribution, one per address family:
 ```typescript title="alchemy.run.ts"
 for (const type of ["A", "AAAA"] as const) {
   yield* AWS.Route53.Record(`Alias-${type}`, {
-    hostedZoneId: zone.id,
+    hostedZoneId: zone.hostedZoneId,
     name: "app.example.com",
     type,
     aliasTarget: { hostedZoneId: distribution.hostedZoneId, dnsName: distribution.domainName },

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/e2b/tutorial/part-2
      upstream: website/src/content/docs/e2b/tutorial/part-2.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Part 2: Start Sandboxes from It
 

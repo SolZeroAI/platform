@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/sql/drizzle/migrations
      upstream: website/src/content/docs/sql/drizzle/migrations.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Migrations
 
@@ -223,6 +223,11 @@ pnpm exec drizzle-kit up
 git add drizzle
 git commit -m "Upgrade Drizzle migration layout"
 ```
+
+A database drizzle-orm 0.x migrated keeps its old `__drizzle_migrations`
+table, which records no migration names. The first deploy converts it,
+matching each row to a migration by its timestamp and then its hash, as
+drizzle-orm 1.0 does.
 
 See the [complete Worker example](https://github.com/alchemy-run/alchemy/tree/main/examples/cloudflare-durable-object-sql) for named-object POST and GET routes.
 

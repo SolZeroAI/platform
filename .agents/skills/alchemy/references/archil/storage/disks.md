@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/archil/storage/disks
      upstream: website/src/content/docs/archil/storage/disks.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Disks
 

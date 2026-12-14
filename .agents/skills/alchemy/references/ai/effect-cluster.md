@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/ai/effect-cluster
      upstream: website/src/content/docs/ai/effect-cluster.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Effect Cluster
 

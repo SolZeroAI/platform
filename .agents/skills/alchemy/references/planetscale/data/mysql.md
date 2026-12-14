@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/planetscale/data/mysql
      upstream: website/src/content/docs/planetscale/data/mysql.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # MySQL
 

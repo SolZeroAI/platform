@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/hetzner/data/volumes
      upstream: website/src/content/docs/hetzner/data/volumes.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Volumes
 

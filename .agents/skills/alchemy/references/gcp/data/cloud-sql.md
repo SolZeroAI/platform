@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/data/cloud-sql
      upstream: website/src/content/docs/gcp/data/cloud-sql.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Cloud SQL
 
@@ -162,7 +162,8 @@ applied, and `SCHEMA_VERSION` rolls out a new revision when the schema
 changes.
 
 `Connect` grants `roles/cloudsql.client` on this instance only, and
-`secretAccessor` on the password secret.
+`secretAccessor` on the password secret. Jobs and worker pools connect
+the same way: `Connect` mounts the socket in them too.
 
 ## Register the providers
 

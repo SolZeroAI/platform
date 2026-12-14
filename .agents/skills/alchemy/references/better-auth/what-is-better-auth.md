@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/better-auth/what-is-better-auth
      upstream: website/src/content/docs/better-auth/what-is-better-auth.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is Better Auth?
 

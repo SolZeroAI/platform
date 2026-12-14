@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/ai/cloudflare
      upstream: website/src/content/docs/ai/cloudflare.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Cloudflare
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/railway/data/drizzle-mysql
      upstream: website/src/content/docs/railway/data/drizzle-mysql.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Drizzle MySQL on Railway
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/boat/account-and-keys
      upstream: website/src/content/docs/boat/account-and-keys.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Account & API keys
 

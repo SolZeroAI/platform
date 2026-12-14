@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/setup
      upstream: website/src/content/docs/aws/setup.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Setup
 

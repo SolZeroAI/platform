@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/archil/compute/choosing-a-runtime
      upstream: website/src/content/docs/archil/compute/choosing-a-runtime.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Choosing a runtime
 
@@ -152,6 +152,6 @@ Diagram (nodes and edges as authored):
     { from: "api", to: "dataset", label: "mounts" },
     { from: "indexer", to: "dataset", exit: "side" },
   ]}
-  caption="Three runtimes on one disk at once. An exclusive mount locks the disk for one writer, so mount it read-only or conditional where several clients share it."
+  caption="Three runtimes on one disk at once. Archil gives the write lock to whichever one is writing, so all three can write unless one mounts it exclusive."
 />
 ```

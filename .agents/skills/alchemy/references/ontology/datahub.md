@@ -1,0 +1,27 @@
+<!-- source: https://alchemy.run/ontology/datahub
+     upstream: website/src/content/docs/ontology/datahub.mdx
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
+
+# DataHub
+
+> Publish what an ontology's words mean to DataHub's business glossary, through the REST API of its metadata service.
+
+DataHub is an open-source data catalog, also offered as DataHub Cloud. An ontology fills its business glossary with its own [definitions](/ontology/data-catalog).
+
+## Publish the glossary
+
+`OntologyDataHub.publish` writes a term group named after the ontology, and its terms, through the REST API of DataHub's metadata service. Run it where you deploy, or from a job:
+
+```typescript title="src/publish.ts"
+import * as OntologyDataHub from "@alchemy.run/ontology/DataHub";
+
+yield* OntologyDataHub.publish(BankOntology, {
+  url: "https://datahub.internal:8080",
+  token: Config.Redacted("DATAHUB_TOKEN"),
+  description: "What the bank's words mean.",
+});
+```
+
+Each term's urn is made from the ontology's name and its own (`urn:li:glossaryTerm:Bank.Overdrawn`), so publishing again writes the same terms.
+
+A term taken out of the ontology is deleted on the next publish.
