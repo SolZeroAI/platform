@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/kubernetes/clusters/registries
      upstream: website/src/content/docs/kubernetes/clusters/registries.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Container registries
 

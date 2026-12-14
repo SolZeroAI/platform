@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/convex/self-hosted/backend
      upstream: website/src/content/docs/convex/self-hosted/backend.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Backend
 

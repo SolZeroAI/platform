@@ -1,6 +1,6 @@
 # cluster index
 
-24 pages. Run Effect Cluster entities, workflows, singletons and crons with Alchemy — a Postgres database and a pool of runners on Docker, AWS, GCP, Kubernetes, Fly, Hetzner or Railway, or Durable Objects on Cloudflare.
+25 pages. Run Effect Cluster entities, workflows, singletons and crons with Alchemy — a Postgres database and a pool of runners on Docker, AWS, GCP, Kubernetes, Fly, Hetzner or Railway, or Durable Objects on Cloudflare.
 
 | Page | File | Covers |
 | --- | --- | --- |
@@ -23,6 +23,7 @@
 | Setup | `setup.md` | Install the Effect Cluster provider and get Docker ready to run a cluster on your machine. |
 | Singletons | `singletons.md` | Run one fiber across the whole cluster with an Effect Cluster singleton — on exactly one runner, moved when that runner stops. |
 | What is Effect Cluster? | `what-is-effect-cluster.md` | The concepts behind Effect Cluster — entities addressed by id, messages handled one at a time, shards, runners and pools, the database, workflows, singletons and crons — and how @alchemy.run/effect-cluster deploys them. |
+| workerd | `workerd.md` | Run an Effect Cluster's entities, workflows, singletons and crons on the Durable Objects of a workerd cluster you host yourself, with no database. |
 | Workflows | `workflows.md` | Durable workflows on Effect Cluster — persisted activities, durable sleeps, signals, compensations and child workflows — declared and implemented like an entity and started from any runtime. |
 
 ## tutorial/

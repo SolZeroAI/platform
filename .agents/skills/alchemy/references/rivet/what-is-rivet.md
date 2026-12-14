@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/rivet/what-is-rivet
      upstream: website/src/content/docs/rivet/what-is-rivet.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is Rivet?
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/accounts-and-regions
      upstream: website/src/content/docs/aws/accounts-and-regions.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Accounts and regions
 

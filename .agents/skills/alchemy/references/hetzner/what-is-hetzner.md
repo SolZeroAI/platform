@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/hetzner/what-is-hetzner
      upstream: website/src/content/docs/hetzner/what-is-hetzner.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is Hetzner?
 

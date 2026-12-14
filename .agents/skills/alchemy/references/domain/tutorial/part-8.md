@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/tutorial/part-8
      upstream: website/src/content/docs/domain/tutorial/part-8.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Part 8: Change a deployed model
 

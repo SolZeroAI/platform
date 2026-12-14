@@ -8,15 +8,15 @@
       "sourceType": "github"
     },
     "ai-sdk": {
-      "commit": "39a0ef6cb4809b21e3b1b729f824fd646ebf583a",
-      "computedHash": "b335eedb778b7e58ac3387a2b2d852a0ae3f723352fbc25169da7eeea7ab06ed",
+      "commit": "3b51e8b1c6a28dc2a1c423c023b084fff1fed7ec",
+      "computedHash": "33a5d788a981e49991a8be9bf8e3da76846fd6f2bb4c21bb21ac58753ed8baf1",
       "skillPath": "skills/ai-sdk/SKILL.md",
       "source": "vercel/ai",
       "sourceType": "github"
     },
     "alchemy": {
-      "commit": "ff7e2e24e4795ceaf5d60ea76aa7e3f883d3ee4d",
-      "computedHash": "c1606128ab9c50277027b0bc021470dc602b51612f2730065b01ff88fdd34216",
+      "commit": "b9c40138dff371bbe9260f22cc8e7fc09280d59e",
+      "computedHash": "3a8c9450223b836a023d7865e6c46eafda69b2c0989326ec7a2efe57f1c0ec60",
       "skillPath": "skills/alchemy/SKILL.md",
       "source": "wyattjoh/skills",
       "sourceType": "github"
@@ -29,8 +29,8 @@
       "sourceType": "github"
     },
     "cloudflare": {
-      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
-      "computedHash": "b152ac907608cda7de4f67414315908d62583d50c83e182321cc52dc4f2a5850",
+      "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+      "computedHash": "3a494cf24c3847aa5c28b4d074221f96cfaa8a15fac74d111d0c9bea13463e8b",
       "skillPath": "skills/cloudflare/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github"
@@ -123,8 +123,8 @@
       "sourceType": "github"
     },
     "workers-best-practices": {
-      "commit": "5108325ecceabc899c761e07aa617b09c02445ee",
-      "computedHash": "7f941bbc549454872a4c7c261bf75a1ef7aaa69666bc85cec91e97cf40c11cc6",
+      "commit": "26a7b484ceb2a820a38febe110d190e8cefc7913",
+      "computedHash": "c08ae4848ec2879deb708a7102c011b4303fd4355f9f7e312df96de89cc4639f",
       "skillPath": "skills/workers-best-practices/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github"

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/kubernetes/objects/manifests
      upstream: website/src/content/docs/kubernetes/objects/manifests.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Manifests
 

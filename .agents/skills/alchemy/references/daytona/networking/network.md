@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/daytona/networking/network
      upstream: website/src/content/docs/daytona/networking/network.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Network and previews
 

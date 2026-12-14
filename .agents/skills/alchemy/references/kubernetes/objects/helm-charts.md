@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/kubernetes/objects/helm-charts
      upstream: website/src/content/docs/kubernetes/objects/helm-charts.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Helm charts
 

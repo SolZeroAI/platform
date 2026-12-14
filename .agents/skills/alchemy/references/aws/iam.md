@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/iam
      upstream: website/src/content/docs/aws/iam.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # IAM and bindings
 

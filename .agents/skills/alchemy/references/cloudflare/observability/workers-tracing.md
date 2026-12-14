@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/observability/workers-tracing
      upstream: website/src/content/docs/cloudflare/observability/workers-tracing.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Native Workers tracing
 
@@ -122,9 +122,20 @@ mark the span as failed. Success and interruption leave the status
 `unset`. The Workers Observability dashboard doesn't show span status
 yet, so filter on `effect.exit` there.
 
+A failure also records the OpenTelemetry exception attributes:
+`exception.type` and `exception.message` from the first error, and
+`exception.stacktrace` with every error's stack. Filter on
+`exception.type` to find the spans that failed with one error class.
+OpenTelemetry destinations also receive one `exception` span event per
+error.
+
 ```typescript
-yield* Effect.fail(new Error("boom")).pipe(
-  Effect.withSpan("failing"), // effect.exit = "failure", status = error
+class NotFound extends Data.TaggedError("NotFound")<{ message: string }> {}
+
+yield* Effect.fail(new NotFound({ message: "no such user" })).pipe(
+  // effect.exit = "failure", status = error,
+  // exception.type = "NotFound", exception.message = "no such user"
+  Effect.withSpan("failing"),
   Effect.ignore,
 );
 const fiber = yield* Effect.forkChild(

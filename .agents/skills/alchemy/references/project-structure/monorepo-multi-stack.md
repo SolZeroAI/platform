@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/project-structure/monorepo-multi-stack
      upstream: website/src/content/docs/project-structure/monorepo-multi-stack.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Multiple Stacks
 

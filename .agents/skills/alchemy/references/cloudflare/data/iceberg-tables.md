@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/data/iceberg-tables
      upstream: website/src/content/docs/cloudflare/data/iceberg-tables.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Iceberg tables
 

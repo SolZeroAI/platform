@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/neon/guides/state-recovery
      upstream: website/src/content/docs/neon/guides/state-recovery.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # State and recovery
 

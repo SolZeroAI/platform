@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/prisma/frontend/effect-ui
      upstream: website/src/content/docs/prisma/frontend/effect-ui.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Effect UI
 

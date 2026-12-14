@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/what-is-aws
      upstream: website/src/content/docs/aws/what-is-aws.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is AWS?
 

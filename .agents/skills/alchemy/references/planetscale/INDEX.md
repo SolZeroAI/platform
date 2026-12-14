@@ -17,7 +17,7 @@
 | Credentials | `data/credentials.md` | PlanetScale credentials as Stack resources — Postgres roles, the default role and forceReset, MySQL passwords, TTLs, CIDR allowlists, and direct vs pooled connection origins. |
 | Migrations | `data/migrations.md` | Apply SQL migrations and seed data to PlanetScale databases and branches as part of every deploy — ordered, hashed, tracked, and run over short-lived credentials. |
 | MySQL | `data/mysql.md` | PlanetScale MySQL (Vitess) as Stack resources — databases, branches, and passwords, with SQL migrations per branch and a straight line into Cloudflare Hyperdrive. |
-| Postgres | `data/postgres.md` | PlanetScale Postgres as Stack resources — databases, branches, roles with least-privilege inherited roles, and direct vs pooled connection origins. |
+| Postgres | `data/postgres.md` | PlanetScale Postgres as Stack resources — databases, branches, roles with least-privilege inherited roles, direct vs pooled connection origins, and dedicated PgBouncers. |
 
 ## guides/
 

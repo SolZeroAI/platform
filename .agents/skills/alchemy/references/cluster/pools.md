@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cluster/pools
      upstream: website/src/content/docs/cluster/pools.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Pools
 

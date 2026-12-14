@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/security/secrets-env
      upstream: website/src/content/docs/aws/security/secrets-env.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Secrets & env
 
@@ -22,7 +22,7 @@ Together, a Function's environment variables can be at most 4 KB. Larger values 
 
 ## Values from a secrets manager
 
-`.env` is only the default. A Stack's `secrets` option reads the same `Config` values from a secrets manager instead, like Doppler or Infisical, so production keys never sit in a file on anyone's machine. Pick the source per stage:
+`.env` is only the default. A Stack's `secrets` option reads the same `Config` values from a secrets manager instead, like Doppler or Infisical, so developers don't need production keys in their local `.env` files. Pick the source per stage:
 
 ```typescript title="alchemy.run.ts"
 import * as Alchemy from "alchemy";
@@ -60,7 +60,9 @@ So keep values from your own `.env`, read only by your code, in Config. Put valu
 
 ## Create a secret
 
-Declare a secret and give it a value as `Redacted`, so it stays out of logs and state:
+Use `Config.Redacted` to mask the secret in logs. Alchemy still saves the value in state.
+
+`AWS.state()` encrypts secrets by default. With `localState()`, anyone who can read the state files can read the secret in plain text unless you [enable state encryption](/state-store/#encrypting-secrets) with a layer such as `AWS.stateEncryption()`.
 
 ```typescript title="alchemy.run.ts"
 const webhookSecret = yield* AWS.SecretsManager.Secret("WebhookSecret", {

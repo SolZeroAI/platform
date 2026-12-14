@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/what-is-gcp
      upstream: website/src/content/docs/gcp/what-is-gcp.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is GCP?
 

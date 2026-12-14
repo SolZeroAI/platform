@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/docker/limits-and-security
      upstream: website/src/content/docs/docker/limits-and-security.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Limits & security
 
@@ -39,6 +39,21 @@ const worker = yield* Docker.Container("worker", {
 `memory` is a hard limit: when the container goes over it, the kernel kills a process inside. `memorySwap` caps memory **plus** swap, so setting it equal to `memory` turns swap off. `memoryReservation` is a softer target Docker holds the container to when the host runs short. `cpus: 0.5` allows half a core, and `pidsLimit` caps processes and threads, which stops a fork bomb.
 
 `sharedMemorySize` sizes `/dev/shm`, which Postgres uses for parallel queries; Docker's default is 64 MB. It counts separately from `memory`. A container that shares another's IPC namespace uses that namespace's `/dev/shm`, so it can't set one.
+
+## Pin execution and memory allocation
+
+`cpus` limits how much CPU time a container gets; `cpuSet` and `memoryNodes` choose where it runs:
+
+```typescript
+const worker = yield* Docker.Container("pinned-worker", {
+  image: "ghcr.io/acme/worker:latest",
+  cpus: 2, // at most two cores' worth of time
+  cpuSet: "0,2-4", // only on CPUs 0, 2, 3 and 4
+  memoryNodes: "0", // allocate memory from NUMA node 0
+});
+```
+
+These need a Linux engine, and the IDs must exist on the daemon; Alchemy checks only the syntax. Changing either replaces the container.
 
 ## Drop privileges
 

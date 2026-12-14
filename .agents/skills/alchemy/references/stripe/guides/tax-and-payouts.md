@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/stripe/guides/tax-and-payouts
      upstream: website/src/content/docs/stripe/guides/tax-and-payouts.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Collect tax and pay out
 

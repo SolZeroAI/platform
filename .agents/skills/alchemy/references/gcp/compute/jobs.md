@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/compute/jobs
      upstream: website/src/content/docs/gcp/compute/jobs.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Cloud Run jobs
 
@@ -82,6 +82,28 @@ export default class Summarize extends GCP.Run.Job<Summarize>()(
 
 A failed run retries `maxRetries` times, then the execution fails.
 `timeout` caps each attempt.
+
+## Mount volumes
+
+A job mounts volumes with the same bindings as a
+[service](/gcp/compute/cloud-run#mount-volumes). Each task gets its own
+copy of an in-memory volume, so stage files there and write results to a
+bucket:
+
+```typescript
+Effect.gen(function* () {
+  const reports = yield* GCP.Storage.MountBucket(Reports, { path: "/reports" });
+  const fs = yield* FileSystem.FileSystem;
+
+  return {
+    run: fs.writeFileString(`${reports.path}/summary.txt`, "done").pipe(Effect.orDie),
+  };
+}).pipe(Effect.provide(GCP.Storage.MountBucketLive)),
+```
+
+`GCP.SQL.Connect` mounts the Cloud SQL socket in a job too, so a job can
+run queries the way a service does. See
+[Connect from Cloud Run](/gcp/data/cloud-sql#connect-from-cloud-run).
 
 ## Start it from a service
 

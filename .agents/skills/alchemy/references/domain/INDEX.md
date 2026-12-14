@@ -1,6 +1,6 @@
 # domain index
 
-56 pages. A domain-driven design framework for Effect. Model your business as commands, aggregates, decisions, events, views, projections and policies, test it in memory, and run it on Durable Objects on Cloudflare, Rivet or Effect Cluster.
+57 pages. A domain-driven design framework for Effect. Model your business as commands, aggregates, decisions, events, views, projections and policies, test it in memory, and run it on Durable Objects on Cloudflare, Rivet or Effect Cluster.
 
 | Page | File | Covers |
 | --- | --- | --- |
@@ -52,6 +52,7 @@
 | Views as security boundaries | `view-security.md` | Decide who may read each view, keep watches honest as data changes hands, and give each audience a view of its own. |
 | View | `view.md` | How a view folds events into a read model per key, emits events of its own, combines other views, and serves reads. |
 | What is Domain-Driven Design? | `what-is-ddd.md` | The concepts of Domain-Driven Design, event sourcing and CQRS, and how they fit together to model a business. |
+| workerd | `workerd.md` | Host a domain model on the Durable Objects of a workerd pool you run yourself, and serve its Apis from the Worker that hosts it. |
 
 ## tutorial/
 

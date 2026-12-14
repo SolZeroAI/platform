@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/decision
      upstream: website/src/content/docs/domain/decision.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Decision
 
@@ -438,7 +438,7 @@ An instance that many decisions read becomes the place they queue. Two transfers
 
 ## Read as many instances as the command names
 
-A key can stand for several instances of its aggregate. Return an array of ids for it, and `decide` receives an array.
+A key can stand for several instances of its aggregate. An aggregate class is also the Schema of its id, so `Schema.Array(Account)` in `reads` reads several accounts. `keyOf` returns an array of ids for it, and `decide` receives an array.
 
 ```typescript title="src/Account/PayOut.command.ts"
 import * as Domain from "@alchemy.run/domain";
@@ -457,12 +457,13 @@ export class PayOut extends Domain.Command("PayOut", {
 
 ```typescript title="src/Account/Payout.decision.ts"
 import * as Domain from "@alchemy.run/domain";
+import * as Schema from "effect/Schema";
 import { Account } from "./Account.aggregate.ts";
 import { PayOut } from "./PayOut.command.ts";
 import { InsufficientFunds, TransferReceived, TransferSent } from "./TransferMoney.command.ts";
 
 export class Payout extends Domain.Decision(PayOut, {
-  reads: { from: Account, to: Account },
+  reads: { from: Account, to: Schema.Array(Account) },
   keyOf: (cmd) => ({ from: cmd.from, to: cmd.to }),
   decide: ({ from, to }, cmd) =>
     cmd.amount * to.length > from.state.balance

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/apis/effect-rpc
      upstream: website/src/content/docs/cloudflare/apis/effect-rpc.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Effect RPC
 
@@ -475,10 +475,9 @@ export default TaskWorker.make(
 );
 ```
 
-The class can also declare DOs it publishes via the second type
-argument — `RpcWorker<Self, Deps>()` mirrors
-`Cloudflare.Worker<Self, Bindings, Deps>` so cross-script
-`Counter.from(TaskWorker)` type-checks.
+The class can also declare the DOs it publishes with `objects` in
+its props — `{ schema: TaskRpcs, objects: [Counter] }` — so
+cross-script `Counter.from(TaskWorker)` type-checks.
 
 ## Sugar: `Cloudflare.RpcDurableObject`
 

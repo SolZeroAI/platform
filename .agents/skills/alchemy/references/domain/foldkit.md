@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/foldkit
      upstream: website/src/content/docs/domain/foldkit.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Integrate with Foldkit
 

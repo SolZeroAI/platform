@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/networking/vpc
      upstream: website/src/content/docs/gcp/networking/vpc.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # VPC & private networking
 
@@ -61,6 +61,11 @@ export default class Api extends GCP.Function<Api>()(
 VPC. Everything else, including Google APIs, leaves the normal way.
 Use `ALL_TRAFFIC` to send everything through the VPC, for example to
 leave through a fixed NAT address.
+
+An NFS mount (`GCP.Filestore.MountInstance`, `GCP.NetApp.MountVolume`)
+sets this up for you: the service gets `PRIVATE_RANGES_ONLY` egress on
+the share's network unless you set `vpcAccess` yourself. See
+[Mount volumes](/gcp/compute/cloud-run#mount-volumes).
 
 ## Create your own network
 

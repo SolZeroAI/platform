@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/state-store
      upstream: website/src/content/docs/state-store/index.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # State Store
 
@@ -41,7 +41,7 @@ By default, state is stored on disk in the `.alchemy/` directory:
         Worker.json
 ```
 
-Add `.alchemy/` to your `.gitignore`:
+Local state stores secrets in plain text by default, even when you use `Redacted`. [Enable encryption](#encrypting-secrets) to protect them on disk. Keep state files out of version control by adding `.alchemy/` to your `.gitignore`:
 
 ```sh
 echo ".alchemy/" >> .gitignore
@@ -291,7 +291,9 @@ state to recover on the next deploy.
 
 ## Encrypting secrets
 
-A record can hold secrets: a minted API token, a `Random` value, any `Redacted` output. Provide a `StateEncryption` layer to a state store and it encrypts each secret before writing, so the store only ever holds ciphertext. Everything else in a record stays readable, so plans and `alchemy state` still show it:
+`Redacted` masks values in logs. Without state encryption, a resource property or stack output containing a `Redacted` value appears in the state record as plain text, for example `{"__redacted__":"example-password"}`.
+
+A `StateEncryption` layer encrypts each secret before Alchemy writes the record. Other fields stay readable, so plans and `alchemy state` still show them:
 
 ```json
 alchemy:sealed:1:aws-kms:AQIDAHh…

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/cross-worker-durable-object
      upstream: website/src/content/docs/cloudflare/compute/cross-worker-durable-object.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Bind to another Worker's Durable Object
 
@@ -106,28 +106,27 @@ will pull in the runtime. Workers that only import the class
 `WorkerA` _hosts_ `Counter` — its bundle contains the DO runtime
 and Cloudflare runs the DO class inside WorkerA's script.
 
-The key move is the **third type argument** on `Cloudflare.Worker`:
+The key move is listing the DO under `objects` on `Cloudflare.Worker`:
 
 ```typescript
 // src/workerA.ts
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import { Counter } from "./object.ts";
 
-export class WorkerA extends Cloudflare.Worker<WorkerA, {}, Counter>()(
-  "WorkerA",
-) {}
+export class WorkerA extends Cloudflare.Worker<WorkerA>()("WorkerA", {
+  objects: [Counter],
+}) {}
 ```
 
-`Worker<Self, Bindings, Deps>` — the third slot `Deps` is what
-the script publishes as part of its public contract. By writing
-`, Counter`, we're saying "WorkerA hosts Counter; other scripts
-may bind to it."
+What a Worker lists beside its id is what the script publishes as
+part of its public contract. By writing `objects: [Counter]`, we're
+saying "WorkerA hosts Counter; other scripts may bind to it."
 
-:::caution[The third type argument is what unlocks cross-script binding]
-You can omit `, Counter` and the runtime still works — but
+:::caution[Listing the DO is what unlocks cross-script binding]
+You can omit `objects: [Counter]` and the runtime still works — but
 `Counter.from(WorkerA)` from another Worker will be a **TypeScript
 error** because `WorkerA` doesn't declare `Counter` as part of its
-contract. Always declare cross-script DOs in `Deps`.
+contract. Always list cross-script DOs under `objects`.
 :::
 
 ## Provide the DO runtime from WorkerA
@@ -145,9 +144,9 @@ import * as Effect from "effect/Effect";
 -import { Counter } from "./object.ts";
 +import CounterLive, { Counter } from "./object.ts";
 
-export class WorkerA extends Cloudflare.Worker<WorkerA, {}, Counter>()(
-  "WorkerA",
-) {}
+export class WorkerA extends Cloudflare.Worker<WorkerA>()("WorkerA", {
+  objects: [Counter],
+}) {}
 
 +export default WorkerA.make(
 +  { main: import.meta.url },
@@ -201,7 +200,7 @@ export default class WorkerB extends Cloudflare.Worker<WorkerB>()(
 ) {}
 ```
 
-`Counter.from(WorkerA)` reads `WorkerA`'s `Deps` to confirm that
+`Counter.from(WorkerA)` reads `WorkerA`'s `objects` to confirm that
 `Counter` is part of its public contract, then produces a typed
 namespace stub. Under the hood it emits a Cloudflare binding with
 `scriptName: "WorkerA"` so the runtime routes every call to
@@ -316,7 +315,7 @@ host-agnostic.
 
 :::tip[A Worker can host its own isolated namespace]
 If `WorkerC` declares `Counter` in its own contract
-(`Worker<WorkerC, {}, Counter>`) and provides `CounterLive`,
+(`objects: [Counter]`) and provides `CounterLive`,
 then `Counter.from(WorkerC)` from inside `WorkerC` binds to a
 **separate** DO namespace — instances under WorkerC are
 isolated from WorkerA's. This is how you give each script its
@@ -376,8 +375,7 @@ order correct (the new host uploads first).
 
 ### Make WorkerB the host
 
-`WorkerB` takes over the host role: it declares `Counter` in its
-`Deps`, provides `CounterLive`, and binds with `.from(Self)`:
+`WorkerB` takes over the host role: it lists `Counter` under `objects`, provides `CounterLive`, and binds with `.from(Self)`:
 
 ```typescript
 // src/workerB.ts
@@ -387,9 +385,9 @@ import { HttpServerRequest } from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import CounterLive, { Counter } from "./object.ts";
 
-export class WorkerB extends Cloudflare.Worker<WorkerB, {}, Counter>()(
-  "WorkerB",
-) {}
+export class WorkerB extends Cloudflare.Worker<WorkerB>()("WorkerB", {
+  objects: [Counter],
+}) {}
 
 export default WorkerB.make(
   { main: import.meta.url },
@@ -418,10 +416,10 @@ cross-script, now hosted by `WorkerB`:
 +import { Counter } from "./object.ts";
 +import { WorkerB } from "./workerB.ts";
 
--export class WorkerA extends Cloudflare.Worker<WorkerA, {}, Counter>()(
-+export class WorkerA extends Cloudflare.Worker<WorkerA>()(
-  "WorkerA",
-) {}
+-export class WorkerA extends Cloudflare.Worker<WorkerA>()("WorkerA", {
+-  objects: [Counter],
+-}) {}
++export class WorkerA extends Cloudflare.Worker<WorkerA>()("WorkerA") {}
 
 export default WorkerA.make(
   { main: import.meta.url },
@@ -518,8 +516,8 @@ Two rules for less common shapes:
 
 ## Closing
 
-Two Workers, one DO, type-safe end-to-end. The third type argument
-`, Counter` on `WorkerA` is the small but critical piece that
+Two Workers, one DO, type-safe end-to-end. The
+`objects: [Counter]` on `WorkerA` is the small but critical piece that
 makes `Counter.from(WorkerA)` type-check from `WorkerB` — and
 that same form (`Counter.from(Self)`) lets a host script bind to
 its own DO from inside a Layer without caring whether it's the

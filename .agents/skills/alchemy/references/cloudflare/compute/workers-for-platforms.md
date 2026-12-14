@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/workers-for-platforms
      upstream: website/src/content/docs/cloudflare/compute/workers-for-platforms.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Workers for Platforms
 
@@ -333,7 +333,10 @@ deployed stage.
 
 ## Where next
 
+- [A Worker per tenant](/cloudflare/compute/workers-for-platforms-multi-tenant):
+  create tenants' Workers at runtime from a template, with egress, limits
+  and rollouts.
 - [Workers](/cloudflare/compute/workers) — the two-phase Worker model the
   platform Worker is built on.
-- [DispatchNamespace API reference](/providers/cloudflare/workersforplatforms/dispatchnamespace)
-- [Get API reference](/providers/cloudflare/workersforplatforms/get)
+- [DispatchNamespace API reference](/providers/cloudflare/workersforplatforms#dispatchnamespace)
+- [Get API reference](/providers/cloudflare/workersforplatforms#get)

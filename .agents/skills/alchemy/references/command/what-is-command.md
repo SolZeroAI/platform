@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/command/what-is-command
      upstream: website/src/content/docs/command/what-is-command.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # How commands work
 

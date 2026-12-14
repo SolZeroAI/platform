@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/git/github-api
      upstream: website/src/content/docs/git/github-api.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # GitHub API compatibility
 

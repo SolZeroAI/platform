@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/aws/observability/canaries-and-rum
      upstream: website/src/content/docs/aws/observability/canaries-and-rum.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Canaries & real-user monitoring
 

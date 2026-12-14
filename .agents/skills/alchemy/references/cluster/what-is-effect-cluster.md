@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cluster/what-is-effect-cluster
      upstream: website/src/content/docs/cluster/what-is-effect-cluster.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is Effect Cluster?
 

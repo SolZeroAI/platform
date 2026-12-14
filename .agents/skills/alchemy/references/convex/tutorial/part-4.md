@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/convex/tutorial/part-4
      upstream: website/src/content/docs/convex/tutorial/part-4.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Part 4: Stages
 

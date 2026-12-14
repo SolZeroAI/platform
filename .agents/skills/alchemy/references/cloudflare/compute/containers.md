@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/containers
      upstream: website/src/content/docs/cloudflare/compute/containers.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Containers
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/planetscale/what-is-planetscale
      upstream: website/src/content/docs/planetscale/what-is-planetscale.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is PlanetScale?
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/convex/deployments/usage-limits
      upstream: website/src/content/docs/convex/deployments/usage-limits.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Usage limits
 

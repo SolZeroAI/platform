@@ -1,0 +1,28 @@
+<!-- source: https://alchemy.run/ontology/datazone
+     upstream: website/src/content/docs/ontology/datazone.mdx
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
+
+# Amazon DataZone
+
+> Publish what an ontology's words mean to a business glossary of an Amazon DataZone domain, where its people search for data.
+
+Amazon DataZone is where an organization's people find, request and govern data. A domain's projects keep business glossaries, and an ontology fills one with its own [definitions](/ontology/data-catalog).
+
+## Declare the glossary
+
+`OntologyAWS.DataZoneGlossary` declares a business glossary in a project of an Amazon DataZone domain, where the domain's people search for data and attach terms to its assets:
+
+```typescript title="alchemy.run.ts"
+const domain = yield* AWS.DataZone.Domain("Governance", {});
+const project = yield* AWS.DataZone.Project("Bank", { domainId: domain.domainId });
+
+yield* OntologyAWS.DataZoneGlossary(BankOntology, {
+  domainId: domain.domainId,
+  projectId: project.projectId,
+  description: "What the bank's words mean.",
+});
+```
+
+A term's short description is the term's own `description`, and its long description the definition.
+
+A term added to the ontology is added on the next deploy, and one taken out is deleted.

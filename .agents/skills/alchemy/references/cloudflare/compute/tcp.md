@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/compute/tcp
      upstream: website/src/content/docs/cloudflare/compute/tcp.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Accept TCP connections
 

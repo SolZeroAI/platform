@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/external-system
      upstream: website/src/content/docs/domain/external-system.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # External System
 

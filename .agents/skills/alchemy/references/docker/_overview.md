@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/docker
      upstream: website/src/content/docs/docker/index.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Docker
 
@@ -33,7 +33,7 @@ export default Alchemy.Stack(
       image: "postgres:18-alpine",
       environment: { POSTGRES_PASSWORD: yield* Config.Redacted("POSTGRES_PASSWORD") },
       ports: [{ external: 15432, internal: 5432 }],
-      volumes: [{ hostPath: data.name, containerPath: "/var/lib/postgresql/data" }],
+      mounts: [{ type: "volume", source: data.name, target: "/var/lib/postgresql" }],
       start: true,
     });
 

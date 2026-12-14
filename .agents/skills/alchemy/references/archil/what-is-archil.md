@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/archil/what-is-archil
      upstream: website/src/content/docs/archil/what-is-archil.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is Archil?
 
@@ -97,7 +97,7 @@ See [Images](/archil/compute/images).
 
 ## Mounts: a disk at a path, on any machine
 
-A **mount** puts a disk at a path, in a sandbox or on any Linux machine running Archil's FUSE client. Its **mode** decides who can write: `exclusive` (the default) gives one client the whole disk, `conditional` lets many write anywhere, `shared` lets many write the paths they check out, and `read-only` never writes.
+A **mount** puts a disk at a path, in a sandbox or on any Linux machine running Archil's FUSE client. By default many mounts can write one disk, and Archil gives each the write lock on the paths it's using. A mount's **mode** narrows that: `exclusive` gives one client the whole disk, and `read-only` never writes.
 
 ```typescript
 const dataset = yield* Archil.MountDisk(Dataset, { path: "/data", mode: "read-only" });

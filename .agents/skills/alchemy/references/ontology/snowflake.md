@@ -1,0 +1,33 @@
+<!-- source: https://alchemy.run/ontology/snowflake
+     upstream: website/src/content/docs/ontology/snowflake.mdx
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
+
+# Snowflake
+
+> Keep an ontology's facts in Snowflake, over its SQL API, signed in with a programmatic access token.
+
+Snowflake is a cloud data warehouse reached over a SQL API. An ontology is kept in it as in any [data warehouse](/ontology/data-warehouse), as one table of statements with views over it.
+
+## Provide the store
+
+`OntologySnowflake.Engine` is the engine on Snowflake, over its SQL API, signed in with a programmatic access token:
+
+```typescript title="src/BankStore.ts"
+import * as OntologySnowflake from "@alchemy.run/ontology/Snowflake";
+
+export const BankStore = Lake.EngineStore(BankOntology).pipe(
+  Layer.provide(
+    OntologySnowflake.Engine({
+      account: "acme-prod",
+      token: Config.Redacted("SNOWFLAKE_TOKEN"),
+      warehouse: "COMPUTE_WH",
+      database: "BANK",
+      schema: "PUBLIC",
+    }),
+  ),
+);
+```
+
+:::caution
+This engine has not yet been run against Snowflake. Every other warehouse needed a change that only its own server showed, so run the store cases against your account before relying on it.
+:::

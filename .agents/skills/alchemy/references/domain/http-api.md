@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/domain/http-api
      upstream: website/src/content/docs/domain/http-api.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Plain HTTP and OpenAPI
 

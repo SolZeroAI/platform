@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/ai/what-is-alchemy-ai
      upstream: website/src/content/docs/ai/what-is-alchemy-ai.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # What is Alchemy AI?
 

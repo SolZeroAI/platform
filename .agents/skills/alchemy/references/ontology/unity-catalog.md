@@ -1,0 +1,27 @@
+<!-- source: https://alchemy.run/ontology/unity-catalog
+     upstream: website/src/content/docs/ontology/unity-catalog.mdx
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
+
+# Unity Catalog
+
+> Register an ontology's lake in Unity Catalog, with each definition kept as a property of the table.
+
+Unity Catalog is an open catalog of tables, from Databricks. It has no glossary, so an ontology's [definitions](/ontology/data-catalog) are kept on the lake's table there.
+
+## Register the table
+
+Unity Catalog has no glossary. `OntologyUnityCatalog.publish` registers the lake's table there instead, with a comment on each column, and keeps each definition as a property of the table, `term.<name>`:
+
+```typescript title="src/publish.ts"
+import * as OntologyUnityCatalog from "@alchemy.run/ontology/UnityCatalog";
+
+yield* OntologyUnityCatalog.publish(BankOntology, {
+  url: "https://unity.internal",
+  token: Config.Redacted("UNITY_CATALOG_TOKEN"),
+  catalog: "unity",
+  storageLocation: "s3://bank-lake/bank/facts",
+  description: "What the bank's words mean.",
+});
+```
+
+It makes a schema named after the ontology (`bank`) and the table `facts` in it. The table's files are never touched: when a definition changes, the table is registered again over the same location.

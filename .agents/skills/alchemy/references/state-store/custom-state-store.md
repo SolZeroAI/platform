@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/state-store/custom-state-store
      upstream: website/src/content/docs/state-store/custom-state-store.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Custom State Store
 

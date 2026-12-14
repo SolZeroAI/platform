@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/ai/e2b
      upstream: website/src/content/docs/ai/e2b.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # E2B
 

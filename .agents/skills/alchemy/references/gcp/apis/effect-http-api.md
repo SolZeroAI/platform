@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/apis/effect-http-api
      upstream: website/src/content/docs/gcp/apis/effect-http-api.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Effect HTTP API on Cloud Run
 

@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/gcp/apis/effect-rpc
      upstream: website/src/content/docs/gcp/apis/effect-rpc.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Effect RPC on Cloud Run
 

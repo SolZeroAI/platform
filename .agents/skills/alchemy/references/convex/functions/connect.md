@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/convex/functions/connect
      upstream: website/src/content/docs/convex/functions/connect.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Connect
 

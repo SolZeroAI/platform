@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/environments/worktrees
      upstream: website/src/content/docs/environments/worktrees.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Worktrees
 

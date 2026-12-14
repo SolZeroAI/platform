@@ -1,12 +1,13 @@
 # cloudflare index
 
-89 pages. Build on Cloudflare with Alchemy. Declare Workers, Durable Objects, R2, D1, KV and Queues in TypeScript, and bind each one into the Worker that uses it with a typed client.
+92 pages. Build on Cloudflare with Alchemy. Declare Workers, Durable Objects, R2, D1, KV and Queues in TypeScript, and bind each one into the Worker that uses it with a typed client.
 
 | Page | File | Covers |
 | --- | --- | --- |
 | Cloudflare | `_overview.md` | Build on Cloudflare with Alchemy. Declare Workers, Durable Objects, R2, D1, KV and Queues in TypeScript, and bind each one into the Worker that uses it with a typed client. |
 | Accounts and API tokens | `accounts-and-tokens.md` | How a Cloudflare account holds your Workers, storage and zones, how Alchemy signs in to it with OAuth or an API token, and how your Stack mints scoped tokens for CI and runtimes. |
 | Local development | `local-development.md` | alchemy dev runs Workers in workerd with local simulators for KV, R2, D1, Queues, Hyperdrive, Workflows, Containers, and the Worker binding surface — browser rendering, images, email, cron, Stream, and more. |
+| Migrating from Wrangler | `migrating-from-wrangler.md` | Move a Worker deployed by Wrangler, with its Durable Objects and R2 Buckets, to Alchemy without recreating it. |
 | Setup | `setup.md` | Install Alchemy, create a Cloudflare account, and connect the two — OAuth or API token, saved to a local profile. No environment variables required. |
 | What is Cloudflare? | `what-is-cloudflare.md` | The concepts behind Cloudflare — accounts, zones, the global network, Workers, bindings, Durable Objects, storage, queues, workflows, containers and API tokens — and how @alchemy.run/cloudflare models each of them. |
 
@@ -41,6 +42,7 @@
 | Bind to another Worker's Durable Object | `compute/cross-worker-durable-object.md` | Share a Durable Object across multiple Workers — one Worker hosts the runtime, others bind to it by scriptName for a typed RPC stub — and move the host later with the data intact. |
 | Durable Objects | `compute/durable-objects.md` | Durable Objects are globally-unique stateful instances with transactional storage — define one as an Effect, persist state per key, expose typed RPC methods, and stream values back to the caller. |
 | Effect workflows | `compute/effect-workflows.md` | Run Effect workflows on Cloudflare, on Durable Objects or Cloudflare Workflows. Declare a workflow with effect/workflow, implement it with Workflows.layer, start runs with Workflows.RunWorkflow, and let them sleep, wait for signals and undo steps durably. |
+| Worker entrypoints | `compute/entrypoints.md` | Declare named WorkerEntrypoint classes as class tags, add them to a Worker beside its default export, and bind them from other Workers, from the Worker's own code, or as the route for a Container's outbound requests. |
 | Gradual deployments | `compute/gradual-deployments.md` | Roll out Worker deploys incrementally — upload preview versions, canary a percentage of live traffic, ramp to 100%, pin users to a version during the rollout, and verify which version served each request. |
 | Accept WebSockets | `compute/hibernatable-websockets.md` | Accept WebSocket connections in a Durable Object, broadcast between peers, and survive Cloudflare's hibernation. |
 | Worker Previews | `compute/previews.md` | Deploy a branch or pull request as a first-class Preview of another Worker — its own URL, bindings, and isolated Durable Object state, without touching production traffic. |
@@ -49,6 +51,7 @@
 | Run a Container | `compute/run-a-container.md` | Run a long-lived container alongside a Durable Object, expose RPC methods, and proxy HTTP requests to ports inside the container. |
 | Accept TCP connections | `compute/tcp.md` | Serve raw TCP from a Worker's connect handler, expose it on a public port with Spectrum, and open TCP connections to it from other Workers. |
 | Worker Loader | `compute/worker-loader.md` | Load and run ephemeral Workers at runtime from inline source — each in its own sandboxed isolate, with optional outbound-network control and typed RPC entrypoints. |
+| A Worker per tenant | `compute/workers-for-platforms-multi-tenant.md` | Build a multi-tenant platform on Workers for Platforms — a template Worker, a Worker per tenant put at runtime with WriteScripts, an outbound Worker for egress, limits, and the namespace's protection. |
 | Workers for Platforms | `compute/workers-for-platforms.md` | Run your customers' Workers in your own account — create a dispatch namespace, upload user Workers into it, and route requests from a platform Worker with the Get binding. |
 | Workers | `compute/workers.md` | Cloudflare Workers are the compute Runtime of every Alchemy app — declare the Worker and its handler in one file, bind resources with full type safety, and call other Workers over schemaless RPC. |
 | Workflows | `compute/workflows.md` | Cloudflare Workflows run durable multi-step jobs — define a typed workflow class, checkpoint steps with task and sleep, trigger instances from a Worker, and poll status until completion. |

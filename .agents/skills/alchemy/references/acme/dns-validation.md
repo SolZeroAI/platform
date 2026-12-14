@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/acme/dns-validation
      upstream: website/src/content/docs/acme/dns-validation.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # DNS validation
 

@@ -2,12 +2,12 @@
   "source": {
     "repo": "https://github.com/alchemy-run/alchemy.git",
     "ref": "main",
-    "sha": "489dac8",
-    "date": "2026-12-05",
+    "sha": "51c5efb",
+    "date": "2026-12-14",
     "alchemyVersion": "2.0.0-beta.88",
     "effectVersion": "4.2.0"
   },
-  "generated": 948,
+  "generated": 1119,
   "pages": [
     {
       "title": "Certificate authorities",
@@ -607,7 +607,7 @@
       "upstream": "website/src/content/docs/archil/compute/choosing-a-runtime.mdx",
       "url": "https://alchemy.run/archil/compute/choosing-a-runtime",
       "lines": 158,
-      "bytes": 6917
+      "bytes": 6910
     },
     {
       "title": "Images",
@@ -643,7 +643,7 @@
       "upstream": "website/src/content/docs/archil/compute/sandboxes.mdx",
       "url": "https://alchemy.run/archil/compute/sandboxes",
       "lines": 161,
-      "bytes": 5884
+      "bytes": 6000
     },
     {
       "title": "Archil",
@@ -738,8 +738,8 @@
       "path": "references/archil/storage/mounting.md",
       "upstream": "website/src/content/docs/archil/storage/mounting.mdx",
       "url": "https://alchemy.run/archil/storage/mounting",
-      "lines": 146,
-      "bytes": 5845
+      "lines": 149,
+      "bytes": 5858
     },
     {
       "title": "Your own bucket",
@@ -835,7 +835,7 @@
       "upstream": "website/src/content/docs/archil/what-is-archil.mdx",
       "url": "https://alchemy.run/archil/what-is-archil",
       "lines": 150,
-      "bytes": 8423
+      "bytes": 8420
     },
     {
       "title": "Accounts and regions",
@@ -1374,8 +1374,8 @@
       "path": "references/aws/local-development.md",
       "upstream": "website/src/content/docs/aws/local-development.mdx",
       "url": "https://alchemy.run/aws/local-development",
-      "lines": 279,
-      "bytes": 11396
+      "lines": 311,
+      "bytes": 12344
     },
     {
       "title": "DynamoDB Streams",
@@ -1459,7 +1459,7 @@
       "upstream": "website/src/content/docs/aws/networking/custom-domains.mdx",
       "url": "https://alchemy.run/aws/networking/custom-domains",
       "lines": 131,
-      "bytes": 6262
+      "bytes": 6282
     },
     {
       "title": "EC2 at the edge",
@@ -1470,8 +1470,8 @@
       "path": "references/aws/networking/edge.md",
       "upstream": "website/src/content/docs/aws/networking/edge.mdx",
       "url": "https://alchemy.run/aws/networking/edge",
-      "lines": 167,
-      "bytes": 7943
+      "lines": 195,
+      "bytes": 8950
     },
     {
       "title": "VPC & networking",
@@ -1614,8 +1614,8 @@
       "path": "references/aws/security/secrets-env.md",
       "upstream": "website/src/content/docs/aws/security/secrets-env.mdx",
       "url": "https://alchemy.run/aws/security/secrets-env",
-      "lines": 103,
-      "bytes": 5219
+      "lines": 105,
+      "bytes": 5484
     },
     {
       "title": "Setup",
@@ -1796,6 +1796,858 @@
       "url": "https://alchemy.run/axiom/what-is-axiom",
       "lines": 102,
       "bytes": 5364
+    },
+    {
+      "title": "Agents",
+      "description": "Run agents on the Azure AI Foundry Agent Service — a Foundry account and project, a model deployment, then create agents, start threads and runs, poll them, and answer tool calls from a Function.",
+      "area": "azure",
+      "group": "ai",
+      "slug": "azure/ai/agents",
+      "path": "references/azure/ai/agents.md",
+      "upstream": "website/src/content/docs/azure/ai/agents.mdx",
+      "url": "https://alchemy.run/azure/ai/agents",
+      "lines": 185,
+      "bytes": 6435
+    },
+    {
+      "title": "Content Safety",
+      "description": "Screen user input and model output with Azure AI Content Safety — score text and images for harm, catch prompt injection, match blocklists — and set content filters on your Azure OpenAI deployments.",
+      "area": "azure",
+      "group": "ai",
+      "slug": "azure/ai/content-safety",
+      "path": "references/azure/ai/content-safety.md",
+      "upstream": "website/src/content/docs/azure/ai/content-safety.mdx",
+      "url": "https://alchemy.run/azure/ai/content-safety",
+      "lines": 161,
+      "bytes": 5357
+    },
+    {
+      "title": "Document Intelligence",
+      "description": "Extract text, tables and fields from PDFs and images with Azure AI Document Intelligence — start an analysis from a Function with a prebuilt model, then read the result, with Entra roles on the account.",
+      "area": "azure",
+      "group": "ai",
+      "slug": "azure/ai/document-intelligence",
+      "path": "references/azure/ai/document-intelligence.md",
+      "upstream": "website/src/content/docs/azure/ai/document-intelligence.mdx",
+      "url": "https://alchemy.run/azure/ai/document-intelligence",
+      "lines": 125,
+      "bytes": 4636
+    },
+    {
+      "title": "Language, speech & vision",
+      "description": "Call Azure AI Language, Translator, Speech and Vision from a Function — sentiment, entities and PII, translation, transcription and image analysis — each with one Entra role on your Azure AI services account.",
+      "area": "azure",
+      "group": "ai",
+      "slug": "azure/ai/language-speech-vision",
+      "path": "references/azure/ai/language-speech-vision.md",
+      "upstream": "website/src/content/docs/azure/ai/language-speech-vision.mdx",
+      "url": "https://alchemy.run/azure/ai/language-speech-vision",
+      "lines": 144,
+      "bytes": 4953
+    },
+    {
+      "title": "Machine Learning",
+      "description": "Declare an Azure Machine Learning workspace, training compute that scales to zero, managed online endpoints with blue-green deployments, and pay-per-token serverless endpoints for catalog models.",
+      "area": "azure",
+      "group": "ai",
+      "slug": "azure/ai/machine-learning",
+      "path": "references/azure/ai/machine-learning.md",
+      "upstream": "website/src/content/docs/azure/ai/machine-learning.mdx",
+      "url": "https://alchemy.run/azure/ai/machine-learning",
+      "lines": 164,
+      "bytes": 5995
+    },
+    {
+      "title": "Azure OpenAI",
+      "description": "Deploy gpt-4.1-mini and an embeddings model on an Azure AI services account, and call them from a Function with its managed identity, with no API key.",
+      "area": "azure",
+      "group": "ai",
+      "slug": "azure/ai/openai",
+      "path": "references/azure/ai/openai.md",
+      "upstream": "website/src/content/docs/azure/ai/openai.mdx",
+      "url": "https://alchemy.run/azure/ai/openai",
+      "lines": 198,
+      "bytes": 6431
+    },
+    {
+      "title": "AI Search",
+      "description": "Run Azure AI Search — a search service, an index schema with suggesters, scoring and vector fields — and load and query documents from a Function with Entra ID roles on the index.",
+      "area": "azure",
+      "group": "ai",
+      "slug": "azure/ai/search",
+      "path": "references/azure/ai/search.md",
+      "upstream": "website/src/content/docs/azure/ai/search.mdx",
+      "url": "https://alchemy.run/azure/ai/search",
+      "lines": 186,
+      "bytes": 5960
+    },
+    {
+      "title": "Data Explorer",
+      "description": "Run Azure Data Explorer — a Kusto cluster and database with retention and caching, tables and mappings from a KQL script, continuous ingestion from Event Hubs, and database roles.",
+      "area": "azure",
+      "group": "analytics",
+      "slug": "azure/analytics/data-explorer",
+      "path": "references/azure/analytics/data-explorer.md",
+      "upstream": "website/src/content/docs/azure/analytics/data-explorer.mdx",
+      "url": "https://alchemy.run/azure/analytics/data-explorer",
+      "lines": 132,
+      "bytes": 4680
+    },
+    {
+      "title": "Stream Analytics",
+      "description": "Query events as they arrive with Azure Stream Analytics — a streaming job, Event Hubs and Blob inputs, a SQL query with time windows, outputs to Storage and Event Hubs — and start it from a Function.",
+      "area": "azure",
+      "group": "analytics",
+      "slug": "azure/analytics/stream-analytics",
+      "path": "references/azure/analytics/stream-analytics.md",
+      "upstream": "website/src/content/docs/azure/analytics/stream-analytics.mdx",
+      "url": "https://alchemy.run/azure/analytics/stream-analytics",
+      "lines": 145,
+      "bytes": 4663
+    },
+    {
+      "title": "Synapse & Data Factory",
+      "description": "Build a data platform on Azure — a Data Lake, a Synapse workspace with serverless SQL, a dedicated SQL pool and a Spark pool, and Data Factory pipelines on a schedule or started from a Function.",
+      "area": "azure",
+      "group": "analytics",
+      "slug": "azure/analytics/synapse",
+      "path": "references/azure/analytics/synapse.md",
+      "upstream": "website/src/content/docs/azure/analytics/synapse.mdx",
+      "url": "https://alchemy.run/azure/analytics/synapse",
+      "lines": 180,
+      "bytes": 6270
+    },
+    {
+      "title": "API Management",
+      "description": "Put Azure API Management in front of your APIs — a gateway service, APIs imported from OpenAPI or defined by operation, policies, backends, products and subscription keys.",
+      "area": "azure",
+      "group": "apis",
+      "slug": "azure/apis/api-management",
+      "path": "references/azure/apis/api-management.md",
+      "upstream": "website/src/content/docs/azure/apis/api-management.mdx",
+      "url": "https://alchemy.run/azure/apis/api-management",
+      "lines": 191,
+      "bytes": 6167
+    },
+    {
+      "title": "Web PubSub & SignalR",
+      "description": "Push messages to browsers over WebSockets with Azure Web PubSub — a service and hubs, client tokens from a Function, groups, and sending from your code — and when to use Azure SignalR Service instead.",
+      "area": "azure",
+      "group": "apis",
+      "slug": "azure/apis/web-pubsub",
+      "path": "references/azure/apis/web-pubsub.md",
+      "upstream": "website/src/content/docs/azure/apis/web-pubsub.mdx",
+      "url": "https://alchemy.run/azure/apis/web-pubsub",
+      "lines": 171,
+      "bytes": 5533
+    },
+    {
+      "title": "AKS",
+      "description": "Run Effect programs as Kubernetes Deployments on an Azure Kubernetes Service cluster, with images built without Docker and bindings granted through Microsoft Entra Workload ID.",
+      "area": "azure",
+      "group": "compute",
+      "slug": "azure/compute/aks",
+      "path": "references/azure/compute/aks.md",
+      "upstream": "website/src/content/docs/azure/compute/aks.mdx",
+      "url": "https://alchemy.run/azure/compute/aks",
+      "lines": 252,
+      "bytes": 7577
+    },
+    {
+      "title": "App Service",
+      "description": "Run an Effect or plain fetch handler as an App Service Web App on a plan you size, keep it always on, scale its instances, stage releases in a slot, and bind Storage, Key Vault and Service Bus.",
+      "area": "azure",
+      "group": "compute",
+      "slug": "azure/compute/app-service",
+      "path": "references/azure/compute/app-service.md",
+      "upstream": "website/src/content/docs/azure/compute/app-service.mdx",
+      "url": "https://alchemy.run/azure/compute/app-service",
+      "lines": 237,
+      "bytes": 7480
+    },
+    {
+      "title": "Batch",
+      "description": "Run large parallel workloads on Azure Batch — declare an account and a pool of VMs that scales on pending tasks, then submit jobs and tasks and track them from a Function.",
+      "area": "azure",
+      "group": "compute",
+      "slug": "azure/compute/batch",
+      "path": "references/azure/compute/batch.md",
+      "upstream": "website/src/content/docs/azure/compute/batch.mdx",
+      "url": "https://alchemy.run/azure/compute/batch",
+      "lines": 167,
+      "bytes": 5829
+    },
+    {
+      "title": "Choosing a runtime",
+      "description": "How Azure Functions, App Service, Container Apps, Container Instances, AKS and virtual machines differ in how they run your code, scale and cost, and how to choose one for each part of an app.",
+      "area": "azure",
+      "group": "compute",
+      "slug": "azure/compute/choosing-a-runtime",
+      "path": "references/azure/compute/choosing-a-runtime.md",
+      "upstream": "website/src/content/docs/azure/compute/choosing-a-runtime.mdx",
+      "url": "https://alchemy.run/azure/compute/choosing-a-runtime",
+      "lines": 237,
+      "bytes": 10896
+    },
+    {
+      "title": "Container Apps",
+      "description": "Run an Effect program as an Azure Container App or Container Apps job — no Docker, scale to zero, KEDA event sources, schedules, and bindings that grant roles to its managed identity.",
+      "area": "azure",
+      "group": "compute",
+      "slug": "azure/compute/container-apps",
+      "path": "references/azure/compute/container-apps.md",
+      "upstream": "website/src/content/docs/azure/compute/container-apps.mdx",
+      "url": "https://alchemy.run/azure/compute/container-apps",
+      "lines": 420,
+      "bytes": 12224
+    },
+    {
+      "title": "Container Instances",
+      "description": "Run your program or any image as an Azure Container Instances container group, billed per second, with sidecars, run-to-completion jobs, Spot capacity, a private subnet and bindings.",
+      "area": "azure",
+      "group": "compute",
+      "slug": "azure/compute/container-instances",
+      "path": "references/azure/compute/container-instances.md",
+      "upstream": "website/src/content/docs/azure/compute/container-instances.mdx",
+      "url": "https://alchemy.run/azure/compute/container-instances",
+      "lines": 209,
+      "bytes": 6537
+    },
+    {
+      "title": "Container Registry",
+      "description": "Keep container images in Azure Container Registry — create a registry, give CI a repository-scoped token, cache upstream images, build on a schedule with ACR Tasks, and read tags from a runtime.",
+      "area": "azure",
+      "group": "compute",
+      "slug": "azure/compute/container-registry",
+      "path": "references/azure/compute/container-registry.md",
+      "upstream": "website/src/content/docs/azure/compute/container-registry.mdx",
+      "url": "https://alchemy.run/azure/compute/container-registry",
+      "lines": 136,
+      "bytes": 4516
+    },
+    {
+      "title": "Effect workflows",
+      "description": "Host Effect workflows in an Azure.Functions.WorkflowFunction, start and read runs from another runtime, and let them sleep and wait for signals durably.",
+      "area": "azure",
+      "group": "compute",
+      "slug": "azure/compute/effect-workflows",
+      "path": "references/azure/compute/effect-workflows.md",
+      "upstream": "website/src/content/docs/azure/compute/effect-workflows.mdx",
+      "url": "https://alchemy.run/azure/compute/effect-workflows",
+      "lines": 315,
+      "bytes": 10695
+    },
+    {
+      "title": "Azure Functions",
+      "description": "Run an Effect HTTP handler on Azure Functions (Flex Consumption) with Azure.Functions.Function — bindings that grant roles to its managed identity, timers, event triggers, and scaling.",
+      "area": "azure",
+      "group": "compute",
+      "slug": "azure/compute/functions",
+      "path": "references/azure/compute/functions.md",
+      "upstream": "website/src/content/docs/azure/compute/functions.mdx",
+      "url": "https://alchemy.run/azure/compute/functions",
+      "lines": 392,
+      "bytes": 13044
+    },
+    {
+      "title": "Virtual machines",
+      "description": "Run an Effect program on an Azure Linux virtual machine as a systemd service, with its network, SSH key, background loops, and bindings that grant roles to the VM's managed identity.",
+      "area": "azure",
+      "group": "compute",
+      "slug": "azure/compute/vms",
+      "path": "references/azure/compute/vms.md",
+      "upstream": "website/src/content/docs/azure/compute/vms.mdx",
+      "url": "https://alchemy.run/azure/compute/vms",
+      "lines": 294,
+      "bytes": 9077
+    },
+    {
+      "title": "Cosmos DB",
+      "description": "Create a serverless Cosmos DB for NoSQL account, read and write documents from an Azure Function with Read, Write, and ReadWrite container bindings, and react to the change feed.",
+      "area": "azure",
+      "group": "data",
+      "slug": "azure/data/cosmos-db",
+      "path": "references/azure/data/cosmos-db.md",
+      "upstream": "website/src/content/docs/azure/data/cosmos-db.mdx",
+      "url": "https://alchemy.run/azure/data/cosmos-db",
+      "lines": 307,
+      "bytes": 10102
+    },
+    {
+      "title": "MySQL",
+      "description": "Run Azure Database for MySQL flexible server — a server, databases, firewall rules and migrations at deploy time — and connect to it from a Function.",
+      "area": "azure",
+      "group": "data",
+      "slug": "azure/data/mysql",
+      "path": "references/azure/data/mysql.md",
+      "upstream": "website/src/content/docs/azure/data/mysql.mdx",
+      "url": "https://alchemy.run/azure/data/mysql",
+      "lines": 184,
+      "bytes": 6139
+    },
+    {
+      "title": "PostgreSQL",
+      "description": "Run Azure Database for PostgreSQL flexible server, apply Drizzle migrations at deploy time, and query it from an Azure Function.",
+      "area": "azure",
+      "group": "data",
+      "slug": "azure/data/postgres",
+      "path": "references/azure/data/postgres.md",
+      "upstream": "website/src/content/docs/azure/data/postgres.mdx",
+      "url": "https://alchemy.run/azure/data/postgres",
+      "lines": 276,
+      "bytes": 9093
+    },
+    {
+      "title": "Azure Managed Redis",
+      "description": "Create an Azure Managed Redis cluster, grant an Azure Function access with an access policy, and run Redis commands with a Microsoft Entra token.",
+      "area": "azure",
+      "group": "data",
+      "slug": "azure/data/redis",
+      "path": "references/azure/data/redis.md",
+      "upstream": "website/src/content/docs/azure/data/redis.mdx",
+      "url": "https://alchemy.run/azure/data/redis",
+      "lines": 270,
+      "bytes": 8420
+    },
+    {
+      "title": "Azure SQL",
+      "description": "Create an Azure SQL server and database, query it from an Azure Function with @effect/sql-mssql, and apply migrations on the first request.",
+      "area": "azure",
+      "group": "data",
+      "slug": "azure/data/sql",
+      "path": "references/azure/data/sql.md",
+      "upstream": "website/src/content/docs/azure/data/sql.mdx",
+      "url": "https://alchemy.run/azure/data/sql",
+      "lines": 330,
+      "bytes": 10625
+    },
+    {
+      "title": "Blob and Table storage",
+      "description": "Create an Azure Storage account, read and write blobs from an Azure Function with Read, Write, and ReadWrite bindings, and keep key/value entities in Table storage.",
+      "area": "azure",
+      "group": "data",
+      "slug": "azure/data/storage",
+      "path": "references/azure/data/storage.md",
+      "upstream": "website/src/content/docs/azure/data/storage.mdx",
+      "url": "https://alchemy.run/azure/data/storage",
+      "lines": 329,
+      "bytes": 10801
+    },
+    {
+      "title": "Sending email",
+      "description": "Send email with Azure Communication Services — an email service, an Azure-managed or custom sender domain, sender addresses, and SendEmail from a Function with an Entra role, no keys.",
+      "area": "azure",
+      "group": "email",
+      "slug": "azure/email/email",
+      "path": "references/azure/email/email.md",
+      "upstream": "website/src/content/docs/azure/email/email.mdx",
+      "url": "https://alchemy.run/azure/email/email",
+      "lines": 147,
+      "bytes": 5211
+    },
+    {
+      "title": "SMS",
+      "description": "Send text messages with Azure Communication Services — get a phone number, send from a Function with an Entra role, read delivery reports, and keep track of opt-outs.",
+      "area": "azure",
+      "group": "email",
+      "slug": "azure/email/sms",
+      "path": "references/azure/email/sms.md",
+      "upstream": "website/src/content/docs/azure/email/sms.mdx",
+      "url": "https://alchemy.run/azure/email/sms",
+      "lines": 112,
+      "bytes": 3835
+    },
+    {
+      "title": "Astro",
+      "description": "Deploy an Astro app to Azure with Azure.Website.Astro — on-demand pages on a Flex Consumption Function, assets and prerendered pages on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/astro",
+      "path": "references/azure/frontend/astro.md",
+      "upstream": "website/src/content/docs/azure/frontend/astro.mdx",
+      "url": "https://alchemy.run/azure/frontend/astro",
+      "lines": 121,
+      "bytes": 3933
+    },
+    {
+      "title": "Foldkit",
+      "description": "Deploy a Foldkit app to Azure with Azure.Website.Foldkit — a browser-only SPA or prerendered pages on Blob Storage, SSR on a Flex Consumption Function, all behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/foldkit",
+      "path": "references/azure/frontend/foldkit.md",
+      "upstream": "website/src/content/docs/azure/frontend/foldkit.mdx",
+      "url": "https://alchemy.run/azure/frontend/foldkit",
+      "lines": 105,
+      "bytes": 3560
+    },
+    {
+      "title": "Next.js",
+      "description": "Deploy a Next.js app to Azure with Azure.Website.Nextjs — Next's standalone server on a Flex Consumption Function, hashed assets and public/ files on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/nextjs",
+      "path": "references/azure/frontend/nextjs.md",
+      "upstream": "website/src/content/docs/azure/frontend/nextjs.mdx",
+      "url": "https://alchemy.run/azure/frontend/nextjs",
+      "lines": 103,
+      "bytes": 3553
+    },
+    {
+      "title": "Nuxt",
+      "description": "Deploy a Nuxt app to Azure with Azure.Website.Nuxt — nitro's server on a Flex Consumption Function, assets and prerendered routes on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/nuxt",
+      "path": "references/azure/frontend/nuxt.md",
+      "upstream": "website/src/content/docs/azure/frontend/nuxt.mdx",
+      "url": "https://alchemy.run/azure/frontend/nuxt",
+      "lines": 106,
+      "bytes": 3606
+    },
+    {
+      "title": "Octane",
+      "description": "Deploy an OctaneJS app to Azure with Azure.Website.Octane — SSR on a Flex Consumption Function, assets on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/octane",
+      "path": "references/azure/frontend/octane.md",
+      "upstream": "website/src/content/docs/azure/frontend/octane.mdx",
+      "url": "https://alchemy.run/azure/frontend/octane",
+      "lines": 98,
+      "bytes": 3144
+    },
+    {
+      "title": "React Router",
+      "description": "Deploy a React Router v7 app in framework mode to Azure with Azure.Website.ReactRouter — loaders on a Flex Consumption Function, assets on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/react-router",
+      "path": "references/azure/frontend/react-router.md",
+      "upstream": "website/src/content/docs/azure/frontend/react-router.mdx",
+      "url": "https://alchemy.run/azure/frontend/react-router",
+      "lines": 111,
+      "bytes": 3664
+    },
+    {
+      "title": "SolidStart",
+      "description": "Deploy a SolidStart app to Azure with Azure.Website.SolidStart — the nitro server on a Flex Consumption Function, .output/public on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/solidstart",
+      "path": "references/azure/frontend/solidstart.md",
+      "upstream": "website/src/content/docs/azure/frontend/solidstart.mdx",
+      "url": "https://alchemy.run/azure/frontend/solidstart",
+      "lines": 123,
+      "bytes": 4024
+    },
+    {
+      "title": "Static sites",
+      "description": "Deploy any build command's output to Blob Storage behind Azure Front Door with Azure.Website.StaticSite — no server, no Docker, and a purge of changed paths on every deploy.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/static-site",
+      "path": "references/azure/frontend/static-site.md",
+      "upstream": "website/src/content/docs/azure/frontend/static-site.mdx",
+      "url": "https://alchemy.run/azure/frontend/static-site",
+      "lines": 189,
+      "bytes": 5850
+    },
+    {
+      "title": "SvelteKit",
+      "description": "Deploy a SvelteKit app to Azure with Azure.Website.SvelteKit — kit's server on a Flex Consumption Function, client assets and prerendered pages on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/sveltekit",
+      "path": "references/azure/frontend/sveltekit.md",
+      "upstream": "website/src/content/docs/azure/frontend/sveltekit.mdx",
+      "url": "https://alchemy.run/azure/frontend/sveltekit",
+      "lines": 127,
+      "bytes": 4174
+    },
+    {
+      "title": "TanStack Start",
+      "description": "Deploy a TanStack Start app to Azure with Azure.Website.TanStackStart — server rendering and server functions on a Flex Consumption Function, assets on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/tanstack-start",
+      "path": "references/azure/frontend/tanstack-start.md",
+      "upstream": "website/src/content/docs/azure/frontend/tanstack-start.mdx",
+      "url": "https://alchemy.run/azure/frontend/tanstack-start",
+      "lines": 108,
+      "bytes": 3642
+    },
+    {
+      "title": "Vinext",
+      "description": "Deploy a vinext App Router app to Azure with Azure.Website.Vinext — rendering and route handlers on a Flex Consumption Function, assets on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/vinext",
+      "path": "references/azure/frontend/vinext.md",
+      "upstream": "website/src/content/docs/azure/frontend/vinext.mdx",
+      "url": "https://alchemy.run/azure/frontend/vinext",
+      "lines": 125,
+      "bytes": 4135
+    },
+    {
+      "title": "Vite",
+      "description": "Deploy a Vite SPA to Blob Storage behind Azure Front Door with Azure.Website.Vite — no Docker, no server, and Vite's own dev server under alchemy dev.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/vite",
+      "path": "references/azure/frontend/vite.md",
+      "upstream": "website/src/content/docs/azure/frontend/vite.mdx",
+      "url": "https://alchemy.run/azure/frontend/vite",
+      "lines": 73,
+      "bytes": 2294
+    },
+    {
+      "title": "Vocs",
+      "description": "Deploy a Vocs documentation site to Azure with Azure.Website.Vocs — pages on a Flex Consumption Function, assets on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/vocs",
+      "path": "references/azure/frontend/vocs.md",
+      "upstream": "website/src/content/docs/azure/frontend/vocs.mdx",
+      "url": "https://alchemy.run/azure/frontend/vocs",
+      "lines": 100,
+      "bytes": 3120
+    },
+    {
+      "title": "Waku",
+      "description": "Deploy a Waku app to Azure with Azure.Website.Waku — React Server Components on a Flex Consumption Function, assets and prerendered pages on Blob Storage, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/waku",
+      "path": "references/azure/frontend/waku.md",
+      "upstream": "website/src/content/docs/azure/frontend/waku.mdx",
+      "url": "https://alchemy.run/azure/frontend/waku",
+      "lines": 111,
+      "bytes": 3824
+    },
+    {
+      "title": "Websites",
+      "description": "Deploy Vite, Astro, Next.js, Nuxt, SvelteKit, TanStack Start, React Router, SolidStart, Waku, vinext, Octane, Foldkit, Vocs, or any static build to Azure with Azure.Website — assets on Blob Storage, server rendering on Azure Functions, both behind Azure Front Door.",
+      "area": "azure",
+      "group": "frontend",
+      "slug": "azure/frontend/websites",
+      "path": "references/azure/frontend/websites.md",
+      "upstream": "website/src/content/docs/azure/frontend/websites.mdx",
+      "url": "https://alchemy.run/azure/frontend/websites",
+      "lines": 194,
+      "bytes": 6881
+    },
+    {
+      "title": "Azure",
+      "description": "Build on Microsoft Azure with Alchemy. Declare Functions, Container Apps, storage, databases and queues in TypeScript, and let bindings assign each runtime's managed identity the roles its code needs.",
+      "area": "azure",
+      "group": "",
+      "slug": "azure",
+      "path": "references/azure/_overview.md",
+      "upstream": "website/src/content/docs/azure/index.mdx",
+      "url": "https://alchemy.run/azure",
+      "lines": 126,
+      "bytes": 6983
+    },
+    {
+      "title": "Local development",
+      "description": "Run Azure Functions and Azure Storage on your machine with alchemy dev — a local Node.js process, Azurite in Docker, restarts on save, and no Azure credentials.",
+      "area": "azure",
+      "group": "",
+      "slug": "azure/local-development",
+      "path": "references/azure/local-development.md",
+      "upstream": "website/src/content/docs/azure/local-development.mdx",
+      "url": "https://alchemy.run/azure/local-development",
+      "lines": 172,
+      "bytes": 6127
+    },
+    {
+      "title": "Event Grid",
+      "description": "Publish events to an Event Grid topic from an Azure Function, handle events from topics and Azure resources in a Function, route them to queues, and pull them from namespace topics.",
+      "area": "azure",
+      "group": "messaging",
+      "slug": "azure/messaging/event-grid",
+      "path": "references/azure/messaging/event-grid.md",
+      "upstream": "website/src/content/docs/azure/messaging/event-grid.mdx",
+      "url": "https://alchemy.run/azure/messaging/event-grid",
+      "lines": 332,
+      "bytes": 10650
+    },
+    {
+      "title": "Event Hubs",
+      "description": "Send events to an Azure event hub from an Azure Function, route them with partition keys, and consume them in batches with a native Event Hubs trigger.",
+      "area": "azure",
+      "group": "messaging",
+      "slug": "azure/messaging/event-hubs",
+      "path": "references/azure/messaging/event-hubs.md",
+      "upstream": "website/src/content/docs/azure/messaging/event-hubs.mdx",
+      "url": "https://alchemy.run/azure/messaging/event-hubs",
+      "lines": 271,
+      "bytes": 8695
+    },
+    {
+      "title": "IoT Hub",
+      "description": "Connect devices to Azure IoT Hub — create a hub, give each reading service its own consumer group on the built-in Event Hubs endpoint, tune cloud-to-device messaging, and export the device registry from a runtime.",
+      "area": "azure",
+      "group": "messaging",
+      "slug": "azure/messaging/iot-hub",
+      "path": "references/azure/messaging/iot-hub.md",
+      "upstream": "website/src/content/docs/azure/messaging/iot-hub.mdx",
+      "url": "https://alchemy.run/azure/messaging/iot-hub",
+      "lines": 99,
+      "bytes": 3687
+    },
+    {
+      "title": "Service Bus",
+      "description": "Send to Service Bus queues and topics from an Azure Function, consume them with native triggers or peek-lock receives, filter subscriptions, and dead-letter failures.",
+      "area": "azure",
+      "group": "messaging",
+      "slug": "azure/messaging/service-bus",
+      "path": "references/azure/messaging/service-bus.md",
+      "upstream": "website/src/content/docs/azure/messaging/service-bus.mdx",
+      "url": "https://alchemy.run/azure/messaging/service-bus",
+      "lines": 337,
+      "bytes": 10948
+    },
+    {
+      "title": "Storage queues",
+      "description": "Create an Azure Storage queue, send messages from one Azure Function, and consume them in another with a queue trigger or your own receive loop.",
+      "area": "azure",
+      "group": "messaging",
+      "slug": "azure/messaging/storage-queues",
+      "path": "references/azure/messaging/storage-queues.md",
+      "upstream": "website/src/content/docs/azure/messaging/storage-queues.mdx",
+      "url": "https://alchemy.run/azure/messaging/storage-queues",
+      "lines": 247,
+      "bytes": 8262
+    },
+    {
+      "title": "DNS & custom domains",
+      "description": "Serve a domain from an Azure DNS zone, point names at Azure resources with alias records, delegate a subdomain, and put a custom domain with TLS on a Web App.",
+      "area": "azure",
+      "group": "networking",
+      "slug": "azure/networking/dns",
+      "path": "references/azure/networking/dns.md",
+      "upstream": "website/src/content/docs/azure/networking/dns.mdx",
+      "url": "https://alchemy.run/azure/networking/dns",
+      "lines": 190,
+      "bytes": 5784
+    },
+    {
+      "title": "Front Door & CDN",
+      "description": "Put Azure Front Door in front of a Web App, a Container App, or a static site — endpoints, origin groups, routes, edge caching, rules, a custom domain, a WAF policy — and fail over between regions with Traffic Manager.",
+      "area": "azure",
+      "group": "networking",
+      "slug": "azure/networking/front-door",
+      "path": "references/azure/networking/front-door.md",
+      "upstream": "website/src/content/docs/azure/networking/front-door.mdx",
+      "url": "https://alchemy.run/azure/networking/front-door",
+      "lines": 275,
+      "bytes": 8688
+    },
+    {
+      "title": "Virtual networks",
+      "description": "Create a virtual network and subnets, filter traffic, put VMs and Container Apps in it, give outbound traffic a fixed IP, and peer two networks.",
+      "area": "azure",
+      "group": "networking",
+      "slug": "azure/networking",
+      "path": "references/azure/networking/_overview.md",
+      "upstream": "website/src/content/docs/azure/networking/index.mdx",
+      "url": "https://alchemy.run/azure/networking",
+      "lines": 201,
+      "bytes": 7112
+    },
+    {
+      "title": "Private access",
+      "description": "Close Storage and Key Vault to the internet and reach them over private endpoints, route a Web App's traffic through your network, and name your own hosts with private DNS.",
+      "area": "azure",
+      "group": "networking",
+      "slug": "azure/networking/private-access",
+      "path": "references/azure/networking/private-access.md",
+      "upstream": "website/src/content/docs/azure/networking/private-access.mdx",
+      "url": "https://alchemy.run/azure/networking/private-access",
+      "lines": 139,
+      "bytes": 5073
+    },
+    {
+      "title": "Alerts",
+      "description": "Alert when a KQL query over your logs crosses a threshold, notify people with an action group, mute alerts on a schedule, and watch Application Insights with smart detectors.",
+      "area": "azure",
+      "group": "observability",
+      "slug": "azure/observability/alerts",
+      "path": "references/azure/observability/alerts.md",
+      "upstream": "website/src/content/docs/azure/observability/alerts.mdx",
+      "url": "https://alchemy.run/azure/observability/alerts",
+      "lines": 147,
+      "bytes": 4734
+    },
+    {
+      "title": "Application Insights",
+      "description": "Trace your app with Application Insights — a component that stores telemetry in a Log Analytics workspace, a Function that sends it requests and traces, KQL over the App tables, and a smart detector that alerts on failure anomalies.",
+      "area": "azure",
+      "group": "observability",
+      "slug": "azure/observability/application-insights",
+      "path": "references/azure/observability/application-insights.md",
+      "upstream": "website/src/content/docs/azure/observability/application-insights.mdx",
+      "url": "https://alchemy.run/azure/observability/application-insights",
+      "lines": 141,
+      "bytes": 5068
+    },
+    {
+      "title": "Logs & queries",
+      "description": "Declare a Log Analytics workspace and custom tables in the same Stack as your app, send Container Apps and resource logs to it, then query logs, send rows, and read metrics from a Function.",
+      "area": "azure",
+      "group": "observability",
+      "slug": "azure/observability/monitor",
+      "path": "references/azure/observability/monitor.md",
+      "upstream": "website/src/content/docs/azure/observability/monitor.mdx",
+      "url": "https://alchemy.run/azure/observability/monitor",
+      "lines": 275,
+      "bytes": 8517
+    },
+    {
+      "title": "Prometheus & Grafana",
+      "description": "Store Prometheus metrics in an Azure Monitor workspace, precompute series and alert with managed rule groups, and chart them in Azure Managed Grafana.",
+      "area": "azure",
+      "group": "observability",
+      "slug": "azure/observability/prometheus-grafana",
+      "path": "references/azure/observability/prometheus-grafana.md",
+      "upstream": "website/src/content/docs/azure/observability/prometheus-grafana.mdx",
+      "url": "https://alchemy.run/azure/observability/prometheus-grafana",
+      "lines": 136,
+      "bytes": 4520
+    },
+    {
+      "title": "App Configuration",
+      "description": "Keep settings and feature flags in an Azure App Configuration store — declare key-values per label, reference Key Vault secrets, snapshot a release, and read or change settings from a runtime with Entra ID.",
+      "area": "azure",
+      "group": "security",
+      "slug": "azure/security/app-configuration",
+      "path": "references/azure/security/app-configuration.md",
+      "upstream": "website/src/content/docs/azure/security/app-configuration.mdx",
+      "url": "https://alchemy.run/azure/security/app-configuration",
+      "lines": 186,
+      "bytes": 6230
+    },
+    {
+      "title": "Managed identity & bindings",
+      "description": "See which identity an Azure binding assigns its role to, which role it assigns on which resource, how hosts on AWS, Google Cloud and Cloudflare sign in, and how removing a binding revokes the role.",
+      "area": "azure",
+      "group": "security",
+      "slug": "azure/security/identity",
+      "path": "references/azure/security/identity.md",
+      "upstream": "website/src/content/docs/azure/security/identity.mdx",
+      "url": "https://alchemy.run/azure/security/identity",
+      "lines": 407,
+      "bytes": 16454
+    },
+    {
+      "title": "Key Vault",
+      "description": "Keep secrets and keys in Azure Key Vault, read a secret on every request, rotate it from code, and encrypt and sign without ever holding key material.",
+      "area": "azure",
+      "group": "security",
+      "slug": "azure/security/key-vault",
+      "path": "references/azure/security/key-vault.md",
+      "upstream": "website/src/content/docs/azure/security/key-vault.mdx",
+      "url": "https://alchemy.run/azure/security/key-vault",
+      "lines": 366,
+      "bytes": 11818
+    },
+    {
+      "title": "Setup",
+      "description": "Connect Alchemy to Azure — a subscription, a service principal, a profile, and the default location and resource group.",
+      "area": "azure",
+      "group": "",
+      "slug": "azure/setup",
+      "path": "references/azure/setup.md",
+      "upstream": "website/src/content/docs/azure/setup.mdx",
+      "url": "https://alchemy.run/azure/setup",
+      "lines": 214,
+      "bytes": 6872
+    },
+    {
+      "title": "Subscriptions and resource groups",
+      "description": "How Azure tenants, subscriptions and resource groups hold your resources, how a profile signs in with a service principal, and how stages and profiles choose where each Alchemy deploy goes.",
+      "area": "azure",
+      "group": "",
+      "slug": "azure/subscriptions-and-resource-groups",
+      "path": "references/azure/subscriptions-and-resource-groups.md",
+      "upstream": "website/src/content/docs/azure/subscriptions-and-resource-groups.mdx",
+      "url": "https://alchemy.run/azure/subscriptions-and-resource-groups",
+      "lines": 98,
+      "bytes": 5158
+    },
+    {
+      "title": "Part 1: Your First Stack",
+      "description": "Install Alchemy, create a Stack with an Azure storage account and a blob container, and deploy it to your subscription.",
+      "area": "azure",
+      "group": "tutorial",
+      "slug": "azure/tutorial/part-1",
+      "path": "references/azure/tutorial/part-1.md",
+      "upstream": "website/src/content/docs/azure/tutorial/part-1.mdx",
+      "url": "https://alchemy.run/azure/tutorial/part-1",
+      "lines": 240,
+      "bytes": 5923
+    },
+    {
+      "title": "Part 2: Add an Azure Function",
+      "description": "Put an HTTP API on Azure Functions, bind the blob container, and implement GET/PUT routes.",
+      "area": "azure",
+      "group": "tutorial",
+      "slug": "azure/tutorial/part-2",
+      "path": "references/azure/tutorial/part-2.md",
+      "upstream": "website/src/content/docs/azure/tutorial/part-2.mdx",
+      "url": "https://alchemy.run/azure/tutorial/part-2",
+      "lines": 313,
+      "bytes": 9267
+    },
+    {
+      "title": "Part 3: Testing",
+      "description": "Write integration tests that deploy your stack and make HTTP requests against the live Azure Function.",
+      "area": "azure",
+      "group": "tutorial",
+      "slug": "azure/tutorial/part-3",
+      "path": "references/azure/tutorial/part-3.md",
+      "upstream": "website/src/content/docs/azure/tutorial/part-3.mdx",
+      "url": "https://alchemy.run/azure/tutorial/part-3",
+      "lines": 193,
+      "bytes": 5517
+    },
+    {
+      "title": "Part 4: Stages",
+      "description": "Deploy isolated dev, staging, and prod copies of your stack with --stage, each in its own resource group, and tune the Function per stage.",
+      "area": "azure",
+      "group": "tutorial",
+      "slug": "azure/tutorial/part-4",
+      "path": "references/azure/tutorial/part-4.md",
+      "upstream": "website/src/content/docs/azure/tutorial/part-4.mdx",
+      "url": "https://alchemy.run/azure/tutorial/part-4",
+      "lines": 207,
+      "bytes": 6315
+    },
+    {
+      "title": "Part 5: CI/CD",
+      "description": "Deploy from GitHub Actions — production on main, a preview stage per pull request — with a deployer service principal and its secret created as code.",
+      "area": "azure",
+      "group": "tutorial",
+      "slug": "azure/tutorial/part-5",
+      "path": "references/azure/tutorial/part-5.md",
+      "upstream": "website/src/content/docs/azure/tutorial/part-5.mdx",
+      "url": "https://alchemy.run/azure/tutorial/part-5",
+      "lines": 412,
+      "bytes": 12160
+    },
+    {
+      "title": "What is Azure?",
+      "description": "The concepts behind Microsoft Azure — tenants, subscriptions, resource groups, Microsoft Entra ID and role assignments, regions, runtimes, storage, messaging and networking — and how @alchemy.run/azure models each of them.",
+      "area": "azure",
+      "group": "",
+      "slug": "azure/what-is-azure",
+      "path": "references/azure/what-is-azure.md",
+      "upstream": "website/src/content/docs/azure/what-is-azure.mdx",
+      "url": "https://alchemy.run/azure/what-is-azure",
+      "lines": 113,
+      "bytes": 8015
     },
     {
       "title": "Aurora Data API",
@@ -2466,8 +3318,8 @@
       "path": "references/cli/drift.md",
       "upstream": "website/src/content/docs/cli/drift.mdx",
       "url": "https://alchemy.run/cli/drift",
-      "lines": 74,
-      "bytes": 3197
+      "lines": 90,
+      "bytes": 3885
     },
     {
       "title": "CLI",
@@ -2538,8 +3390,8 @@
       "path": "references/cli/profile.md",
       "upstream": "website/src/content/docs/cli/profile.mdx",
       "url": "https://alchemy.run/cli/profile",
-      "lines": 350,
-      "bytes": 15305
+      "lines": 351,
+      "bytes": 15414
     },
     {
       "title": "state",
@@ -2646,8 +3498,8 @@
       "path": "references/cloudflare/apis/effect-rpc.md",
       "upstream": "website/src/content/docs/cloudflare/apis/effect-rpc.mdx",
       "url": "https://alchemy.run/cloudflare/apis/effect-rpc",
-      "lines": 939,
-      "bytes": 32140
+      "lines": 938,
+      "bytes": 32114
     },
     {
       "title": "Schemaless RPC",
@@ -2742,8 +3594,8 @@
       "path": "references/cloudflare/compute/cross-worker-durable-object.md",
       "upstream": "website/src/content/docs/cloudflare/compute/cross-worker-durable-object.mdx",
       "url": "https://alchemy.run/cloudflare/compute/cross-worker-durable-object",
-      "lines": 527,
-      "bytes": 18272
+      "lines": 525,
+      "bytes": 18296
     },
     {
       "title": "Durable Objects",
@@ -2754,8 +3606,8 @@
       "path": "references/cloudflare/compute/durable-objects.md",
       "upstream": "website/src/content/docs/cloudflare/compute/durable-objects.mdx",
       "url": "https://alchemy.run/cloudflare/compute/durable-objects",
-      "lines": 813,
-      "bytes": 30840
+      "lines": 820,
+      "bytes": 30972
     },
     {
       "title": "Effect workflows",
@@ -2768,6 +3620,18 @@
       "url": "https://alchemy.run/cloudflare/compute/effect-workflows",
       "lines": 289,
       "bytes": 9880
+    },
+    {
+      "title": "Worker entrypoints",
+      "description": "Declare named WorkerEntrypoint classes as class tags, add them to a Worker beside its default export, and bind them from other Workers, from the Worker's own code, or as the route for a Container's outbound requests.",
+      "area": "cloudflare",
+      "group": "compute",
+      "slug": "cloudflare/compute/entrypoints",
+      "path": "references/cloudflare/compute/entrypoints.md",
+      "upstream": "website/src/content/docs/cloudflare/compute/entrypoints.mdx",
+      "url": "https://alchemy.run/cloudflare/compute/entrypoints",
+      "lines": 351,
+      "bytes": 11853
     },
     {
       "title": "Gradual deployments",
@@ -2866,6 +3730,18 @@
       "bytes": 5552
     },
     {
+      "title": "A Worker per tenant",
+      "description": "Build a multi-tenant platform on Workers for Platforms — a template Worker, a Worker per tenant put at runtime with WriteScripts, an outbound Worker for egress, limits, and the namespace's protection.",
+      "area": "cloudflare",
+      "group": "compute",
+      "slug": "cloudflare/compute/workers-for-platforms-multi-tenant",
+      "path": "references/cloudflare/compute/workers-for-platforms-multi-tenant.md",
+      "upstream": "website/src/content/docs/cloudflare/compute/workers-for-platforms-multi-tenant.mdx",
+      "url": "https://alchemy.run/cloudflare/compute/workers-for-platforms-multi-tenant",
+      "lines": 318,
+      "bytes": 13520
+    },
+    {
       "title": "Workers for Platforms",
       "description": "Run your customers' Workers in your own account — create a dispatch namespace, upload user Workers into it, and route requests from a platform Worker with the Get binding.",
       "area": "cloudflare",
@@ -2874,8 +3750,8 @@
       "path": "references/cloudflare/compute/workers-for-platforms.md",
       "upstream": "website/src/content/docs/cloudflare/compute/workers-for-platforms.mdx",
       "url": "https://alchemy.run/cloudflare/compute/workers-for-platforms",
-      "lines": 340,
-      "bytes": 12338
+      "lines": 343,
+      "bytes": 12509
     },
     {
       "title": "Workers",
@@ -2886,8 +3762,8 @@
       "path": "references/cloudflare/compute/workers.md",
       "upstream": "website/src/content/docs/cloudflare/compute/workers.mdx",
       "url": "https://alchemy.run/cloudflare/compute/workers",
-      "lines": 801,
-      "bytes": 26756
+      "lines": 834,
+      "bytes": 28527
     },
     {
       "title": "Workflows",
@@ -3054,8 +3930,8 @@
       "path": "references/cloudflare/data/r2.md",
       "upstream": "website/src/content/docs/cloudflare/data/r2.mdx",
       "url": "https://alchemy.run/cloudflare/data/r2",
-      "lines": 122,
-      "bytes": 5572
+      "lines": 149,
+      "bytes": 6711
     },
     {
       "title": "Shared database across stages",
@@ -3394,6 +4270,18 @@
       "bytes": 7369
     },
     {
+      "title": "Migrating from Wrangler",
+      "description": "Move a Worker deployed by Wrangler, with its Durable Objects and R2 Buckets, to Alchemy without recreating it.",
+      "area": "cloudflare",
+      "group": "",
+      "slug": "cloudflare/migrating-from-wrangler",
+      "path": "references/cloudflare/migrating-from-wrangler.md",
+      "upstream": "website/src/content/docs/cloudflare/migrating-from-wrangler.mdx",
+      "url": "https://alchemy.run/cloudflare/migrating-from-wrangler",
+      "lines": 132,
+      "bytes": 4805
+    },
+    {
       "title": "Custom domains & routes",
       "description": "Serve Workers from your own domain — create or adopt a Zone, attach custom domains, route hostname patterns, manage DNS records, and control the workers.dev subdomain.",
       "area": "cloudflare",
@@ -3474,8 +4362,8 @@
       "path": "references/cloudflare/observability/workers-tracing.md",
       "upstream": "website/src/content/docs/cloudflare/observability/workers-tracing.mdx",
       "url": "https://alchemy.run/cloudflare/observability/workers-tracing",
-      "lines": 187,
-      "bytes": 6177
+      "lines": 198,
+      "bytes": 6687
     },
     {
       "title": "Protect a Worker with Access",
@@ -3896,6 +4784,18 @@
       "url": "https://alchemy.run/cluster/what-is-effect-cluster",
       "lines": 216,
       "bytes": 11607
+    },
+    {
+      "title": "workerd",
+      "description": "Run an Effect Cluster's entities, workflows, singletons and crons on the Durable Objects of a workerd cluster you host yourself, with no database.",
+      "area": "cluster",
+      "group": "",
+      "slug": "cluster/workerd",
+      "path": "references/cluster/workerd.md",
+      "upstream": "website/src/content/docs/cluster/workerd.mdx",
+      "url": "https://alchemy.run/cluster/workerd",
+      "lines": 101,
+      "bytes": 4950
     },
     {
       "title": "Workflows",
@@ -5082,8 +5982,8 @@
       "path": "references/docker/containers.md",
       "upstream": "website/src/content/docs/docker/containers.mdx",
       "url": "https://alchemy.run/docker/containers",
-      "lines": 193,
-      "bytes": 7742
+      "lines": 234,
+      "bytes": 9105
     },
     {
       "title": "Effectful services",
@@ -5106,8 +6006,8 @@
       "path": "references/docker/engines-and-contexts.md",
       "upstream": "website/src/content/docs/docker/engines-and-contexts.mdx",
       "url": "https://alchemy.run/docker/engines-and-contexts",
-      "lines": 128,
-      "bytes": 4969
+      "lines": 192,
+      "bytes": 6898
     },
     {
       "title": "Docker",
@@ -5119,7 +6019,7 @@
       "upstream": "website/src/content/docs/docker/index.mdx",
       "url": "https://alchemy.run/docker",
       "lines": 72,
-      "bytes": 2380
+      "bytes": 2381
     },
     {
       "title": "Limits & security",
@@ -5130,8 +6030,8 @@
       "path": "references/docker/limits-and-security.md",
       "upstream": "website/src/content/docs/docker/limits-and-security.mdx",
       "url": "https://alchemy.run/docker/limits-and-security",
-      "lines": 99,
-      "bytes": 5960
+      "lines": 114,
+      "bytes": 6510
     },
     {
       "title": "Local Postgres",
@@ -5142,8 +6042,8 @@
       "path": "references/docker/local-services.md",
       "upstream": "website/src/content/docs/docker/local-services.mdx",
       "url": "https://alchemy.run/docker/local-services",
-      "lines": 138,
-      "bytes": 5810
+      "lines": 155,
+      "bytes": 7210
     },
     {
       "title": "Networks",
@@ -5190,8 +6090,8 @@
       "path": "references/docker/services.md",
       "upstream": "website/src/content/docs/docker/services.mdx",
       "url": "https://alchemy.run/docker/services",
-      "lines": 160,
-      "bytes": 6443
+      "lines": 220,
+      "bytes": 7838
     },
     {
       "title": "Setup",
@@ -5382,8 +6282,8 @@
       "path": "references/domain/crypto-shredding.md",
       "upstream": "website/src/content/docs/domain/crypto-shredding.mdx",
       "url": "https://alchemy.run/domain/crypto-shredding",
-      "lines": 559,
-      "bytes": 24074
+      "lines": 693,
+      "bytes": 30390
     },
     {
       "title": "Deadlines",
@@ -5406,8 +6306,8 @@
       "path": "references/domain/decision.md",
       "upstream": "website/src/content/docs/domain/decision.mdx",
       "url": "https://alchemy.run/domain/decision",
-      "lines": 555,
-      "bytes": 23515
+      "lines": 556,
+      "bytes": 23690
     },
     {
       "title": "Effect Cluster",
@@ -5419,7 +6319,7 @@
       "upstream": "website/src/content/docs/domain/effect-cluster.mdx",
       "url": "https://alchemy.run/domain/effect-cluster",
       "lines": 151,
-      "bytes": 7481
+      "bytes": 7768
     },
     {
       "title": "Effect UI",
@@ -5430,8 +6330,8 @@
       "path": "references/domain/effect-ui.md",
       "upstream": "website/src/content/docs/domain/effect-ui.mdx",
       "url": "https://alchemy.run/domain/effect-ui",
-      "lines": 603,
-      "bytes": 29494
+      "lines": 634,
+      "bytes": 31094
     },
     {
       "title": "Erasing personal data",
@@ -5682,8 +6582,8 @@
       "path": "references/domain/sealed-value.md",
       "upstream": "website/src/content/docs/domain/sealed-value.mdx",
       "url": "https://alchemy.run/domain/sealed-value",
-      "lines": 230,
-      "bytes": 9305
+      "lines": 259,
+      "bytes": 10590
     },
     {
       "title": "Sessions and middleware",
@@ -5863,7 +6763,7 @@
       "upstream": "website/src/content/docs/domain/verifiable-code.mdx",
       "url": "https://alchemy.run/domain/verifiable-code",
       "lines": 4270,
-      "bytes": 179869
+      "bytes": 179915
     },
     {
       "title": "Verifying a model",
@@ -5912,6 +6812,18 @@
       "url": "https://alchemy.run/domain/what-is-ddd",
       "lines": 536,
       "bytes": 28877
+    },
+    {
+      "title": "workerd",
+      "description": "Host a domain model on the Durable Objects of a workerd pool you run yourself, and serve its Apis from the Worker that hosts it.",
+      "area": "domain",
+      "group": "",
+      "slug": "domain/workerd",
+      "path": "references/domain/workerd.md",
+      "upstream": "website/src/content/docs/domain/workerd.mdx",
+      "url": "https://alchemy.run/domain/workerd",
+      "lines": 121,
+      "bytes": 4582
     },
     {
       "title": "Team & API keys",
@@ -6210,8 +7122,8 @@
       "path": "references/environments/profiles.md",
       "upstream": "website/src/content/docs/environments/profiles.mdx",
       "url": "https://alchemy.run/environments/profiles",
-      "lines": 223,
-      "bytes": 9039
+      "lines": 224,
+      "bytes": 9225
     },
     {
       "title": "Secret providers",
@@ -6798,8 +7710,8 @@
       "path": "references/gcp/compute/cloud-run.md",
       "upstream": "website/src/content/docs/gcp/compute/cloud-run.mdx",
       "url": "https://alchemy.run/gcp/compute/cloud-run",
-      "lines": 339,
-      "bytes": 10085
+      "lines": 380,
+      "bytes": 11748
     },
     {
       "title": "GKE",
@@ -6822,8 +7734,8 @@
       "path": "references/gcp/compute/jobs.md",
       "upstream": "website/src/content/docs/gcp/compute/jobs.mdx",
       "url": "https://alchemy.run/gcp/compute/jobs",
-      "lines": 183,
-      "bytes": 5768
+      "lines": 205,
+      "bytes": 6500
     },
     {
       "title": "Cloud Run sidecars",
@@ -6870,8 +7782,8 @@
       "path": "references/gcp/data/cloud-sql.md",
       "upstream": "website/src/content/docs/gcp/data/cloud-sql.mdx",
       "url": "https://alchemy.run/gcp/data/cloud-sql",
-      "lines": 189,
-      "bytes": 6135
+      "lines": 190,
+      "bytes": 6220
     },
     {
       "title": "Firestore",
@@ -6906,8 +7818,8 @@
       "path": "references/gcp/data/storage.md",
       "upstream": "website/src/content/docs/gcp/data/storage.mdx",
       "url": "https://alchemy.run/gcp/data/storage",
-      "lines": 157,
-      "bytes": 4580
+      "lines": 172,
+      "bytes": 5154
     },
     {
       "title": "Astro",
@@ -7206,8 +8118,8 @@
       "path": "references/gcp/networking/vpc.md",
       "upstream": "website/src/content/docs/gcp/networking/vpc.mdx",
       "url": "https://alchemy.run/gcp/networking/vpc",
-      "lines": 115,
-      "bytes": 3994
+      "lines": 120,
+      "bytes": 4253
     },
     {
       "title": "Logging & Monitoring",
@@ -7266,8 +8178,8 @@
       "path": "references/gcp/security/secrets-kms.md",
       "upstream": "website/src/content/docs/gcp/security/secrets-kms.mdx",
       "url": "https://alchemy.run/gcp/security/secrets-kms",
-      "lines": 205,
-      "bytes": 6569
+      "lines": 223,
+      "bytes": 7171
     },
     {
       "title": "Setup",
@@ -8154,8 +9066,8 @@
       "path": "references/infrastructure-as-code/custom-provider.md",
       "upstream": "website/src/content/docs/infrastructure-as-code/custom-provider.mdx",
       "url": "https://alchemy.run/infrastructure-as-code/custom-provider",
-      "lines": 685,
-      "bytes": 22187
+      "lines": 687,
+      "bytes": 22314
     },
     {
       "title": "DNS Adapters",
@@ -8202,8 +9114,8 @@
       "path": "references/infrastructure-as-code/provider.md",
       "upstream": "website/src/content/docs/infrastructure-as-code/provider.mdx",
       "url": "https://alchemy.run/infrastructure-as-code/provider",
-      "lines": 368,
-      "bytes": 13613
+      "lines": 370,
+      "bytes": 13819
     },
     {
       "title": "References",
@@ -9418,6 +10330,426 @@
       "bytes": 6821
     },
     {
+      "title": "Aurora DSQL",
+      "description": "Keep an ontology's facts in Amazon Aurora DSQL. A Function signs in with its IAM identity, and the store asks for its indexes the way DSQL makes them.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/aurora-dsql",
+      "path": "references/ontology/aurora-dsql.md",
+      "upstream": "website/src/content/docs/ontology/aurora-dsql.mdx",
+      "url": "https://alchemy.run/ontology/aurora-dsql",
+      "lines": 40,
+      "bytes": 1669
+    },
+    {
+      "title": "BigQuery",
+      "description": "Keep an ontology's facts in BigQuery. Rows are streamed into one table of a dataset, and the tables and class views are views BigQuery answers over it.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/bigquery",
+      "path": "references/ontology/bigquery.md",
+      "upstream": "website/src/content/docs/ontology/bigquery.mdx",
+      "url": "https://alchemy.run/ontology/bigquery",
+      "lines": 52,
+      "bytes": 2324
+    },
+    {
+      "title": "Class",
+      "description": "A class is a kind of thing. Name one, say what it is a kind of, define it with an expression over properties, or state rules every member must keep.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/class",
+      "path": "references/ontology/class.md",
+      "upstream": "website/src/content/docs/ontology/class.mdx",
+      "url": "https://alchemy.run/ontology/class",
+      "lines": 160,
+      "bytes": 5826
+    },
+    {
+      "title": "ClickHouse",
+      "description": "Keep an ontology's facts in ClickHouse, over its HTTP interface: ClickHouse Cloud, or a server you run.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/clickhouse",
+      "path": "references/ontology/clickhouse.md",
+      "upstream": "website/src/content/docs/ontology/clickhouse.mdx",
+      "url": "https://alchemy.run/ontology/clickhouse",
+      "lines": 33,
+      "bytes": 1376
+    },
+    {
+      "title": "Cloud Spanner",
+      "description": "Keep an ontology's facts in Google Cloud Spanner. The store keeps the same tables, columns and views, and makes them in one schema change.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/cloud-spanner",
+      "path": "references/ontology/cloud-spanner.md",
+      "upstream": "website/src/content/docs/ontology/cloud-spanner.mdx",
+      "url": "https://alchemy.run/ontology/cloud-spanner",
+      "lines": 47,
+      "bytes": 2176
+    },
+    {
+      "title": "Data catalog",
+      "description": "Publish what an ontology's words mean to the catalog people search. A term per class and property, each carrying the definition the store evaluates.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/data-catalog",
+      "path": "references/ontology/data-catalog.md",
+      "upstream": "website/src/content/docs/ontology/data-catalog.mdx",
+      "url": "https://alchemy.run/ontology/data-catalog",
+      "lines": 47,
+      "bytes": 1829
+    },
+    {
+      "title": "Data lake on AWS",
+      "description": "Keep an ontology's data lake on AWS. Write its rows to an Iceberg table of an S3 table bucket, ask Athena what it holds, and describe it in the Glue Data Catalog's business glossary.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/data-lake-aws",
+      "path": "references/ontology/data-lake-aws.md",
+      "upstream": "website/src/content/docs/ontology/data-lake-aws.mdx",
+      "url": "https://alchemy.run/ontology/data-lake-aws",
+      "lines": 88,
+      "bytes": 4053
+    },
+    {
+      "title": "Data lake on Cloudflare",
+      "description": "Keep an ontology's data lake on Cloudflare. Rows go through a Pipelines stream into an Iceberg table of an R2 Data Catalog.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/data-lake-cloudflare",
+      "path": "references/ontology/data-lake-cloudflare.md",
+      "upstream": "website/src/content/docs/ontology/data-lake-cloudflare.mdx",
+      "url": "https://alchemy.run/ontology/data-lake-cloudflare",
+      "lines": 91,
+      "bytes": 3429
+    },
+    {
+      "title": "Data lake",
+      "description": "Keep an ontology's facts in a lake. Every statement is a row of one append-only table, and the same tables and class views are views over it, so nothing is ever overwritten.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/data-lake",
+      "path": "references/ontology/data-lake.md",
+      "upstream": "website/src/content/docs/ontology/data-lake.mdx",
+      "url": "https://alchemy.run/ontology/data-lake",
+      "lines": 130,
+      "bytes": 5675
+    },
+    {
+      "title": "Data warehouse",
+      "description": "Keep an ontology's facts in a data warehouse. Every statement is a row of one table in a data warehouse, and the same tables and class views are views the warehouse answers over it.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/data-warehouse",
+      "path": "references/ontology/data-warehouse.md",
+      "upstream": "website/src/content/docs/ontology/data-warehouse.mdx",
+      "url": "https://alchemy.run/ontology/data-warehouse",
+      "lines": 48,
+      "bytes": 2153
+    },
+    {
+      "title": "DataHub",
+      "description": "Publish what an ontology's words mean to DataHub's business glossary, through the REST API of its metadata service.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/datahub",
+      "path": "references/ontology/datahub.md",
+      "upstream": "website/src/content/docs/ontology/datahub.mdx",
+      "url": "https://alchemy.run/ontology/datahub",
+      "lines": 28,
+      "bytes": 1151
+    },
+    {
+      "title": "Google Dataplex",
+      "description": "Publish what an ontology's words mean to a business glossary of Dataplex Universal Catalog on Google Cloud.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/dataplex",
+      "path": "references/ontology/dataplex.md",
+      "upstream": "website/src/content/docs/ontology/dataplex.mdx",
+      "url": "https://alchemy.run/ontology/dataplex",
+      "lines": 24,
+      "bytes": 843
+    },
+    {
+      "title": "Datatype",
+      "description": "A property's values are described by an Effect Schema. Which schemas a range can be, how checks become conditions in a query, and what happens to a check a store has no words for.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/datatype",
+      "path": "references/ontology/datatype.md",
+      "upstream": "website/src/content/docs/ontology/datatype.mdx",
+      "url": "https://alchemy.run/ontology/datatype",
+      "lines": 69,
+      "bytes": 2405
+    },
+    {
+      "title": "Amazon DataZone",
+      "description": "Publish what an ontology's words mean to a business glossary of an Amazon DataZone domain, where its people search for data.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/datazone",
+      "path": "references/ontology/datazone.md",
+      "upstream": "website/src/content/docs/ontology/datazone.mdx",
+      "url": "https://alchemy.run/ontology/datazone",
+      "lines": 29,
+      "bytes": 1252
+    },
+    {
+      "title": "Facts",
+      "description": "State an ontology's properties from a Domain model's events. A Facts.Projection writes each property as its events arrive, reads what only a view can add up, and backfills from history.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/facts",
+      "path": "references/ontology/facts.md",
+      "upstream": "website/src/content/docs/ontology/facts.mdx",
+      "url": "https://alchemy.run/ontology/facts",
+      "lines": 144,
+      "bytes": 5055
+    },
+    {
+      "title": "AWS Glue",
+      "description": "Publish what an ontology's words mean to the AWS Glue Data Catalog's business glossary: a term per class and property.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/glue",
+      "path": "references/ontology/glue.md",
+      "upstream": "website/src/content/docs/ontology/glue.mdx",
+      "url": "https://alchemy.run/ontology/glue",
+      "lines": 31,
+      "bytes": 1255
+    },
+    {
+      "title": "Graph database",
+      "description": "Keep an ontology's facts as a property graph in any database that speaks openCypher. Individuals are nodes labelled with their classes, and properties are edges and node properties.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/graph-database",
+      "path": "references/ontology/graph-database.md",
+      "upstream": "website/src/content/docs/ontology/graph-database.mdx",
+      "url": "https://alchemy.run/ontology/graph-database",
+      "lines": 74,
+      "bytes": 2827
+    },
+    {
+      "title": "Ontology",
+      "description": "Gather classes and properties into one ontology. It names the store that keeps its facts, carries the rules for who may read, and gives every term an address.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/graph",
+      "path": "references/ontology/graph.md",
+      "upstream": "website/src/content/docs/ontology/graph.mdx",
+      "url": "https://alchemy.run/ontology/graph",
+      "lines": 78,
+      "bytes": 2997
+    },
+    {
+      "title": "In memory",
+      "description": "Keep an ontology's facts in memory. Ontology.MemoryStore evaluates every expression, needs no database, and is what tests run on.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/in-memory",
+      "path": "references/ontology/in-memory.md",
+      "upstream": "website/src/content/docs/ontology/in-memory.mdx",
+      "url": "https://alchemy.run/ontology/in-memory",
+      "lines": 61,
+      "bytes": 2127
+    },
+    {
+      "title": "Ontology",
+      "description": "Say what the words of your business mean, once. Define classes and properties over your Domain model, and derive SQL tables and views, a lake, a property graph and a catalog's glossary from the definitions.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology",
+      "path": "references/ontology/_overview.md",
+      "upstream": "website/src/content/docs/ontology/index.mdx",
+      "url": "https://alchemy.run/ontology",
+      "lines": 61,
+      "bytes": 2402
+    },
+    {
+      "title": "Memgraph",
+      "description": "Keep an ontology's facts as a graph in Memgraph, or any other database that speaks Bolt.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/memgraph",
+      "path": "references/ontology/memgraph.md",
+      "upstream": "website/src/content/docs/ontology/memgraph.mdx",
+      "url": "https://alchemy.run/ontology/memgraph",
+      "lines": 30,
+      "bytes": 1012
+    },
+    {
+      "title": "Neo4j",
+      "description": "Keep an ontology's facts as a graph in Neo4j, over its Query API: a server you run, or Neo4j Aura.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/neo4j",
+      "path": "references/ontology/neo4j.md",
+      "upstream": "website/src/content/docs/ontology/neo4j.mdx",
+      "url": "https://alchemy.run/ontology/neo4j",
+      "lines": 28,
+      "bytes": 961
+    },
+    {
+      "title": "Neon",
+      "description": "Keep an ontology's facts in a Neon Postgres branch. The store makes its tables and views there, and each Neon branch keeps its own copy of the facts.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/neon",
+      "path": "references/ontology/neon.md",
+      "upstream": "website/src/content/docs/ontology/neon.mdx",
+      "url": "https://alchemy.run/ontology/neon",
+      "lines": 47,
+      "bytes": 1788
+    },
+    {
+      "title": "Amazon Neptune",
+      "description": "Keep an ontology's facts as a graph in Amazon Neptune: a Neptune Analytics graph, or a Neptune database cluster in your VPC.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/neptune",
+      "path": "references/ontology/neptune.md",
+      "upstream": "website/src/content/docs/ontology/neptune.mdx",
+      "url": "https://alchemy.run/ontology/neptune",
+      "lines": 64,
+      "bytes": 2346
+    },
+    {
+      "title": "Exporting OWL",
+      "description": "An ontology's expressions are OWL 2's. Print a term as the sentence it is, and export the whole ontology as functional syntax or Turtle for the tools that read OWL.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/owl",
+      "path": "references/ontology/owl.md",
+      "upstream": "website/src/content/docs/ontology/owl.mdx",
+      "url": "https://alchemy.run/ontology/owl",
+      "lines": 88,
+      "bytes": 3292
+    },
+    {
+      "title": "PlanetScale",
+      "description": "Keep an ontology's facts in PlanetScale, in Postgres or in MySQL. The store speaks whichever the database does.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/planetscale",
+      "path": "references/ontology/planetscale.md",
+      "upstream": "website/src/content/docs/ontology/planetscale.mdx",
+      "url": "https://alchemy.run/ontology/planetscale",
+      "lines": 74,
+      "bytes": 2762
+    },
+    {
+      "title": "Property",
+      "description": "A property is what can be said of a thing. Declare its domain and range, say how many values it has, derive it from other properties, and name the events that state it.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/property",
+      "path": "references/ontology/property.md",
+      "upstream": "website/src/content/docs/ontology/property.mdx",
+      "url": "https://alchemy.run/ontology/property",
+      "lines": 125,
+      "bytes": 4489
+    },
+    {
+      "title": "Reading and access rules",
+      "description": "Read an ontology on behalf of whoever is calling. A rule per kind of thing says which individuals a caller may read, and it is applied inside the query.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/reading",
+      "path": "references/ontology/reading.md",
+      "upstream": "website/src/content/docs/ontology/reading.mdx",
+      "url": "https://alchemy.run/ontology/reading",
+      "lines": 100,
+      "bytes": 3799
+    },
+    {
+      "title": "Amazon Redshift",
+      "description": "Keep an ontology's facts in Amazon Redshift, on a Serverless workgroup or a provisioned cluster, over the Redshift Data API.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/redshift",
+      "path": "references/ontology/redshift.md",
+      "upstream": "website/src/content/docs/ontology/redshift.mdx",
+      "url": "https://alchemy.run/ontology/redshift",
+      "lines": 58,
+      "bytes": 2477
+    },
+    {
+      "title": "Relational database",
+      "description": "Keep an ontology's facts in Postgres, MySQL, SQLite or Cloud Spanner. Each kind of thing is a table, each single-valued property a column, and each defined class a view anything that speaks SQL can query.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/relational-database",
+      "path": "references/ontology/relational-database.md",
+      "upstream": "website/src/content/docs/ontology/relational-database.mdx",
+      "url": "https://alchemy.run/ontology/relational-database",
+      "lines": 107,
+      "bytes": 4262
+    },
+    {
+      "title": "Snowflake",
+      "description": "Keep an ontology's facts in Snowflake, over its SQL API, signed in with a programmatic access token.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/snowflake",
+      "path": "references/ontology/snowflake.md",
+      "upstream": "website/src/content/docs/ontology/snowflake.mdx",
+      "url": "https://alchemy.run/ontology/snowflake",
+      "lines": 34,
+      "bytes": 1203
+    },
+    {
+      "title": "SQLite",
+      "description": "Keep a small or per-tenant ontology in SQLite, in a Durable Object, Cloudflare D1 or Turso.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/sqlite",
+      "path": "references/ontology/sqlite.md",
+      "upstream": "website/src/content/docs/ontology/sqlite.mdx",
+      "url": "https://alchemy.run/ontology/sqlite",
+      "lines": 99,
+      "bytes": 4205
+    },
+    {
+      "title": "Store",
+      "description": "A store keeps an ontology's facts and answers its expressions. State and take back facts, list a class's members, follow a property, and find what breaks the ontology's rules.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/store",
+      "path": "references/ontology/store.md",
+      "upstream": "website/src/content/docs/ontology/store.mdx",
+      "url": "https://alchemy.run/ontology/store",
+      "lines": 95,
+      "bytes": 3541
+    },
+    {
+      "title": "Unity Catalog",
+      "description": "Register an ontology's lake in Unity Catalog, with each definition kept as a property of the table.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/unity-catalog",
+      "path": "references/ontology/unity-catalog.md",
+      "upstream": "website/src/content/docs/ontology/unity-catalog.mdx",
+      "url": "https://alchemy.run/ontology/unity-catalog",
+      "lines": 28,
+      "bytes": 1256
+    },
+    {
+      "title": "What is an ontology?",
+      "description": "The concepts of an ontology: individuals, classes, properties, defined classes, facts and rules, and how one definition of a business's words lays out every store that holds its data.",
+      "area": "ontology",
+      "group": "",
+      "slug": "ontology/what-is-an-ontology",
+      "path": "references/ontology/what-is-an-ontology.md",
+      "upstream": "website/src/content/docs/ontology/what-is-an-ontology.mdx",
+      "url": "https://alchemy.run/ontology/what-is-an-ontology",
+      "lines": 289,
+      "bytes": 12600
+    },
+    {
       "title": "Backups & restores",
       "description": "Restore a PlanetScale backup into a fresh branch with backupId, or seed a new branch from the last successful backup with seedData.",
       "area": "planetscale",
@@ -9467,15 +10799,15 @@
     },
     {
       "title": "Postgres",
-      "description": "PlanetScale Postgres as Stack resources — databases, branches, roles with least-privilege inherited roles, and direct vs pooled connection origins.",
+      "description": "PlanetScale Postgres as Stack resources — databases, branches, roles with least-privilege inherited roles, direct vs pooled connection origins, and dedicated PgBouncers.",
       "area": "planetscale",
       "group": "data",
       "slug": "planetscale/data/postgres",
       "path": "references/planetscale/data/postgres.md",
       "upstream": "website/src/content/docs/planetscale/data/postgres.mdx",
       "url": "https://alchemy.run/planetscale/data/postgres",
-      "lines": 214,
-      "bytes": 7881
+      "lines": 247,
+      "bytes": 8952
     },
     {
       "title": "Drizzle ORM with PlanetScale",
@@ -9548,6 +10880,318 @@
       "url": "https://alchemy.run/planetscale/what-is-planetscale",
       "lines": 109,
       "bytes": 6574
+    },
+    {
+      "title": "Money flow",
+      "description": "How a payment through Polar becomes your payout — Polar as merchant of record, sales tax and VAT, Polar's fees, and your balance.",
+      "area": "polar",
+      "group": "billing",
+      "slug": "polar/billing/money-flow",
+      "path": "references/polar/billing/money-flow.md",
+      "upstream": "website/src/content/docs/polar/billing/money-flow.mdx",
+      "url": "https://alchemy.run/polar/billing/money-flow",
+      "lines": 44,
+      "bytes": 2794
+    },
+    {
+      "title": "Orders, refunds and disputes",
+      "description": "Polar orders and why they're created, invoices and receipts, full and partial refunds, disputes and chargebacks, and charging a saved card off-session.",
+      "area": "polar",
+      "group": "billing",
+      "slug": "polar/billing/orders-refunds-disputes",
+      "path": "references/polar/billing/orders-refunds-disputes.md",
+      "upstream": "website/src/content/docs/polar/billing/orders-refunds-disputes.mdx",
+      "url": "https://alchemy.run/polar/billing/orders-refunds-disputes",
+      "lines": 75,
+      "bytes": 3785
+    },
+    {
+      "title": "Subscriptions",
+      "description": "How Polar subscriptions move through trialing, active, past due, paused and canceled — renewals, failed payments, plan changes and proration, trials, and cancelling — and how to drive them from a Worker.",
+      "area": "polar",
+      "group": "billing",
+      "slug": "polar/billing/subscriptions",
+      "path": "references/polar/billing/subscriptions.md",
+      "upstream": "website/src/content/docs/polar/billing/subscriptions.mdx",
+      "url": "https://alchemy.run/polar/billing/subscriptions",
+      "lines": 101,
+      "bytes": 5422
+    },
+    {
+      "title": "Benefits",
+      "description": "Feature flags, meter credits, license keys, downloads and integrations that a Polar purchase grants and revokes.",
+      "area": "polar",
+      "group": "catalog",
+      "slug": "polar/catalog/benefits",
+      "path": "references/polar/catalog/benefits.md",
+      "upstream": "website/src/content/docs/polar/catalog/benefits.mdx",
+      "url": "https://alchemy.run/polar/catalog/benefits",
+      "lines": 99,
+      "bytes": 3731
+    },
+    {
+      "title": "Discounts",
+      "description": "Polar discounts — percentage or fixed amounts off, for one payment, every payment, or some months — with codes, redemption limits and product scopes.",
+      "area": "polar",
+      "group": "catalog",
+      "slug": "polar/catalog/discounts",
+      "path": "references/polar/catalog/discounts.md",
+      "upstream": "website/src/content/docs/polar/catalog/discounts.mdx",
+      "url": "https://alchemy.run/polar/catalog/discounts",
+      "lines": 75,
+      "bytes": 2783
+    },
+    {
+      "title": "License keys",
+      "description": "Issue license keys with a Polar benefit, then activate, validate and deactivate them from your app or server — expiry, activation limits, usage limits and rotation.",
+      "area": "polar",
+      "group": "catalog",
+      "slug": "polar/catalog/license-keys",
+      "path": "references/polar/catalog/license-keys.md",
+      "upstream": "website/src/content/docs/polar/catalog/license-keys.mdx",
+      "url": "https://alchemy.run/polar/catalog/license-keys",
+      "lines": 85,
+      "bytes": 4047
+    },
+    {
+      "title": "Pricing as Code and Alchemy",
+      "description": "How Polar's own Pricing as Code (polar.config.ts and catalog versions) relates to declaring your catalog with Alchemy, and why one organization uses one or the other.",
+      "area": "polar",
+      "group": "catalog",
+      "slug": "polar/catalog/pricing-as-code",
+      "path": "references/polar/catalog/pricing-as-code.md",
+      "upstream": "website/src/content/docs/polar/catalog/pricing-as-code.mdx",
+      "url": "https://alchemy.run/polar/catalog/pricing-as-code",
+      "lines": 54,
+      "bytes": 3548
+    },
+    {
+      "title": "Products and pricing",
+      "description": "Declare Polar products — one-time purchases and subscriptions — with fixed, pay-what-you-want, per-seat, per-unit and metered prices, trials, currencies and tax behaviour.",
+      "area": "polar",
+      "group": "catalog",
+      "slug": "polar/catalog/products",
+      "path": "references/polar/catalog/products.md",
+      "upstream": "website/src/content/docs/polar/catalog/products.mdx",
+      "url": "https://alchemy.run/polar/catalog/products",
+      "lines": 144,
+      "bytes": 5835
+    },
+    {
+      "title": "Checkout",
+      "description": "Sell with Polar's hosted checkout, through permanent checkout links or a checkout per visitor, with discounts, custom fields and embedding.",
+      "area": "polar",
+      "group": "customers",
+      "slug": "polar/customers/checkout",
+      "path": "references/polar/customers/checkout.md",
+      "upstream": "website/src/content/docs/polar/customers/checkout.mdx",
+      "url": "https://alchemy.run/polar/customers/checkout",
+      "lines": 111,
+      "bytes": 5019
+    },
+    {
+      "title": "Customer portal",
+      "description": "Send customers to Polar's hosted customer portal with a customer session — what they can do there, how long a session lasts, and the settings that change what's allowed.",
+      "area": "polar",
+      "group": "customers",
+      "slug": "polar/customers/customer-portal",
+      "path": "references/polar/customers/customer-portal.md",
+      "upstream": "website/src/content/docs/polar/customers/customer-portal.mdx",
+      "url": "https://alchemy.run/polar/customers/customer-portal",
+      "lines": 45,
+      "bytes": 2751
+    },
+    {
+      "title": "Customers and entitlements",
+      "description": "Create Polar customers keyed by your user ids, check what they're entitled to, and send them to the customer portal, from a Worker or Lambda.",
+      "area": "polar",
+      "group": "customers",
+      "slug": "polar/customers/customers",
+      "path": "references/polar/customers/customers.md",
+      "upstream": "website/src/content/docs/polar/customers/customers.mdx",
+      "url": "https://alchemy.run/polar/customers/customers",
+      "lines": 68,
+      "bytes": 3462
+    },
+    {
+      "title": "Seats and teams",
+      "description": "Sell per-seat plans with Polar — team customers, assigning and revoking seats, invitations, and how benefits reach members.",
+      "area": "polar",
+      "group": "customers",
+      "slug": "polar/customers/seats",
+      "path": "references/polar/customers/seats.md",
+      "upstream": "website/src/content/docs/polar/customers/seats.mdx",
+      "url": "https://alchemy.run/polar/customers/seats",
+      "lines": 65,
+      "bytes": 3265
+    },
+    {
+      "title": "Polar",
+      "description": "Declare Polar products, prices, meters and benefits next to the code that sells them, and bill for usage from your Worker or Lambda.",
+      "area": "polar",
+      "group": "",
+      "slug": "polar",
+      "path": "references/polar/_overview.md",
+      "upstream": "website/src/content/docs/polar/index.mdx",
+      "url": "https://alchemy.run/polar",
+      "lines": 84,
+      "bytes": 3159
+    },
+    {
+      "title": "Metrics",
+      "description": "Read Polar's revenue, subscription, churn, cost and margin metrics from a Worker or Lambda, and how cost data from usage events feeds them.",
+      "area": "polar",
+      "group": "",
+      "slug": "polar/metrics",
+      "path": "references/polar/metrics.md",
+      "upstream": "website/src/content/docs/polar/metrics.mdx",
+      "url": "https://alchemy.run/polar/metrics",
+      "lines": 64,
+      "bytes": 2505
+    },
+    {
+      "title": "Organizations and tokens",
+      "description": "How a Polar organization holds your catalog, how sandbox and production stay apart, and which token your deploys and runtimes use.",
+      "area": "polar",
+      "group": "",
+      "slug": "polar/organizations-and-tokens",
+      "path": "references/polar/organizations-and-tokens.md",
+      "upstream": "website/src/content/docs/polar/organizations-and-tokens.mdx",
+      "url": "https://alchemy.run/polar/organizations-and-tokens",
+      "lines": 71,
+      "bytes": 4525
+    },
+    {
+      "title": "Setup",
+      "description": "Connect Alchemy to a Polar organization with an organization access token, in production or the sandbox.",
+      "area": "polar",
+      "group": "",
+      "slug": "polar/setup",
+      "path": "references/polar/setup.md",
+      "upstream": "website/src/content/docs/polar/setup.mdx",
+      "url": "https://alchemy.run/polar/setup",
+      "lines": 55,
+      "bytes": 2009
+    },
+    {
+      "title": "Part 1: Track usage",
+      "description": "Create a Worker that reports AI token usage to Polar, and a meter that adds it up.",
+      "area": "polar",
+      "group": "tutorial",
+      "slug": "polar/tutorial/part-1",
+      "path": "references/polar/tutorial/part-1.md",
+      "upstream": "website/src/content/docs/polar/tutorial/part-1.mdx",
+      "url": "https://alchemy.run/polar/tutorial/part-1",
+      "lines": 128,
+      "bytes": 4126
+    },
+    {
+      "title": "Part 2: Set up the catalog",
+      "description": "Sell a Pro plan with a monthly fee, 100,000 included tokens, and a price per token after that.",
+      "area": "polar",
+      "group": "tutorial",
+      "slug": "polar/tutorial/part-2",
+      "path": "references/polar/tutorial/part-2.md",
+      "upstream": "website/src/content/docs/polar/tutorial/part-2.mdx",
+      "url": "https://alchemy.run/polar/tutorial/part-2",
+      "lines": 50,
+      "bytes": 1825
+    },
+    {
+      "title": "Part 3: Checkout and customers",
+      "description": "Create a Polar customer per user, start a checkout for the Pro plan, and open the customer portal.",
+      "area": "polar",
+      "group": "tutorial",
+      "slug": "polar/tutorial/part-3",
+      "path": "references/polar/tutorial/part-3.md",
+      "upstream": "website/src/content/docs/polar/tutorial/part-3.mdx",
+      "url": "https://alchemy.run/polar/tutorial/part-3",
+      "lines": 118,
+      "bytes": 3801
+    },
+    {
+      "title": "Part 4: Sync customer state",
+      "description": "Gate usage on a customer's token balance, and keep each user's plan up to date with Polar's customer.state_changed webhook.",
+      "area": "polar",
+      "group": "tutorial",
+      "slug": "polar/tutorial/part-4",
+      "path": "references/polar/tutorial/part-4.md",
+      "upstream": "website/src/content/docs/polar/tutorial/part-4.mdx",
+      "url": "https://alchemy.run/polar/tutorial/part-4",
+      "lines": 109,
+      "bytes": 3526
+    },
+    {
+      "title": "Part 5: Go live",
+      "description": "Deploy the same Stack to a production Polar organization and pass Polar's account review.",
+      "area": "polar",
+      "group": "tutorial",
+      "slug": "polar/tutorial/part-5",
+      "path": "references/polar/tutorial/part-5.md",
+      "upstream": "website/src/content/docs/polar/tutorial/part-5.mdx",
+      "url": "https://alchemy.run/polar/tutorial/part-5",
+      "lines": 33,
+      "bytes": 1814
+    },
+    {
+      "title": "Credits",
+      "description": "Include usage in a Polar plan with meter credits — when credits are granted, rollover, balances, overage, and crediting customers by hand.",
+      "area": "polar",
+      "group": "usage",
+      "slug": "polar/usage/credits",
+      "path": "references/polar/usage/credits.md",
+      "upstream": "website/src/content/docs/polar/usage/credits.mdx",
+      "url": "https://alchemy.run/polar/usage/credits",
+      "lines": 83,
+      "bytes": 3567
+    },
+    {
+      "title": "Events",
+      "description": "Send usage events to Polar from a Worker or Lambda — the event's shape, idempotency, LLM token and cost fields, and the rules that decide which bill an event lands on.",
+      "area": "polar",
+      "group": "usage",
+      "slug": "polar/usage/events",
+      "path": "references/polar/usage/events.md",
+      "upstream": "website/src/content/docs/polar/usage/events.mdx",
+      "url": "https://alchemy.run/polar/usage/events",
+      "lines": 97,
+      "bytes": 4097
+    },
+    {
+      "title": "Meters",
+      "description": "Turn Polar usage events into billable quantities with meters — filters, aggregations, units, and archiving.",
+      "area": "polar",
+      "group": "usage",
+      "slug": "polar/usage/meters",
+      "path": "references/polar/usage/meters.md",
+      "upstream": "website/src/content/docs/polar/usage/meters.mdx",
+      "url": "https://alchemy.run/polar/usage/meters",
+      "lines": 93,
+      "bytes": 3545
+    },
+    {
+      "title": "Webhooks",
+      "description": "Receive Polar events — orders paid, subscriptions canceled, benefits granted — in a Worker, verified with Standard Webhooks signatures.",
+      "area": "polar",
+      "group": "",
+      "slug": "polar/webhooks",
+      "path": "references/polar/webhooks.md",
+      "upstream": "website/src/content/docs/polar/webhooks.mdx",
+      "url": "https://alchemy.run/polar/webhooks",
+      "lines": 76,
+      "bytes": 3840
+    },
+    {
+      "title": "What is Polar?",
+      "description": "The concepts behind Polar — organizations, products and prices, meters and usage events, benefits, customers, checkout and webhooks — and how @alchemy.run/polar models each of them.",
+      "area": "polar",
+      "group": "",
+      "slug": "polar/what-is-polar",
+      "path": "references/polar/what-is-polar.md",
+      "upstream": "website/src/content/docs/polar/what-is-polar.mdx",
+      "url": "https://alchemy.run/polar/what-is-polar",
+      "lines": 103,
+      "bytes": 7527
     },
     {
       "title": "Apps",
@@ -10854,8 +12498,8 @@
       "path": "references/sql/drizzle/migrations.md",
       "upstream": "website/src/content/docs/sql/drizzle/migrations.mdx",
       "url": "https://alchemy.run/sql/drizzle/migrations",
-      "lines": 253,
-      "bytes": 7866
+      "lines": 258,
+      "bytes": 8105
     },
     {
       "title": "MySQL",
@@ -10926,8 +12570,8 @@
       "path": "references/sql/effect-sql/migrations.md",
       "upstream": "website/src/content/docs/sql/effect-sql/migrations.mdx",
       "url": "https://alchemy.run/sql/effect-sql/migrations",
-      "lines": 305,
-      "bytes": 10610
+      "lines": 337,
+      "bytes": 12185
     },
     {
       "title": "MySQL",
@@ -11034,8 +12678,8 @@
       "path": "references/state-store/_overview.md",
       "upstream": "website/src/content/docs/state-store/index.mdx",
       "url": "https://alchemy.run/state-store",
-      "lines": 437,
-      "bytes": 19211
+      "lines": 439,
+      "bytes": 19469
     },
     {
       "title": "Accounts and API keys",
@@ -11384,6 +13028,414 @@
       "url": "https://alchemy.run/what-is-alchemy",
       "lines": 284,
       "bytes": 9408
+    },
+    {
+      "title": "AWS",
+      "description": "Run a workerd pool on ECS Fargate — tasks behind a Network Load Balancer, the cluster's state in an S3 bucket the tasks reach as their role, and its secrets in Secrets Manager.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/aws",
+      "path": "references/workerd/aws.md",
+      "upstream": "website/src/content/docs/workerd/aws.mdx",
+      "url": "https://alchemy.run/workerd/aws",
+      "lines": 126,
+      "bytes": 4880
+    },
+    {
+      "title": "Buckets and keys",
+      "description": "What holds a workerd cluster together — the bucket its instances share and the key they prove membership with — who can do what with each, and how to give a pool a bucket of your own.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/buckets-and-keys",
+      "path": "references/workerd/buckets-and-keys.md",
+      "upstream": "website/src/content/docs/workerd/buckets-and-keys.mdx",
+      "url": "https://alchemy.run/workerd/buckets-and-keys",
+      "lines": 118,
+      "bytes": 5373
+    },
+    {
+      "title": "Calling a Worker",
+      "description": "How a Worker calls another Worker of its pool — typed RPC methods with bindWorker, plain HTTP with Fetch, and a Durable Object class another Worker hosts.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/calling",
+      "path": "references/workerd/calling.md",
+      "upstream": "website/src/content/docs/workerd/calling.mdx",
+      "url": "https://alchemy.run/workerd/calling",
+      "lines": 127,
+      "bytes": 4501
+    },
+    {
+      "title": "Cron",
+      "description": "Run a Worker on a schedule on a workerd pool — declare the cron beside the code that handles it, and what the pool's one scheduler does when a run fails or overlaps.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/cron",
+      "path": "references/workerd/cron.md",
+      "upstream": "website/src/content/docs/workerd/cron.mdx",
+      "url": "https://alchemy.run/workerd/cron",
+      "lines": 50,
+      "bytes": 2016
+    },
+    {
+      "title": "D1",
+      "description": "A D1 database on a workerd pool is a SQLite database in one Durable Object — declare it, query it with prepared statements or Effect SQL, and create its schema.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/d1",
+      "path": "references/workerd/d1.md",
+      "upstream": "website/src/content/docs/workerd/d1.mdx",
+      "url": "https://alchemy.run/workerd/d1",
+      "lines": 99,
+      "bytes": 4214
+    },
+    {
+      "title": "Databases and analytics",
+      "description": "Reach a database outside the pool through a Hyperdrive binding, and forward Analytics Engine data points to a Worker.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/databases",
+      "path": "references/workerd/databases.md",
+      "upstream": "website/src/content/docs/workerd/databases.mdx",
+      "url": "https://alchemy.run/workerd/databases",
+      "lines": 68,
+      "bytes": 2393
+    },
+    {
+      "title": "Differences from Cloudflare",
+      "description": "What a Worker written for Cloudflare finds different on a workerd pool — the services that aren't there, the ones that behave differently, and the props that have no meaning off Cloudflare's network.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/differences-from-cloudflare",
+      "path": "references/workerd/differences-from-cloudflare.md",
+      "upstream": "website/src/content/docs/workerd/differences-from-cloudflare.mdx",
+      "url": "https://alchemy.run/workerd/differences-from-cloudflare",
+      "lines": 90,
+      "bytes": 4831
+    },
+    {
+      "title": "Docker",
+      "description": "Run a workerd pool on a Docker swarm — on your machine with a store of the pool's own, or on a remote swarm with a bucket you bring.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/docker",
+      "path": "references/workerd/docker.md",
+      "upstream": "website/src/content/docs/workerd/docker.mdx",
+      "url": "https://alchemy.run/workerd/docker",
+      "lines": 120,
+      "bytes": 4533
+    },
+    {
+      "title": "Durable Objects",
+      "description": "A Durable Object on a workerd pool is one instance per name with its own SQLite database — define one as an Effect, persist state, expose typed RPC methods, and hold WebSockets.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/durable-objects",
+      "path": "references/workerd/durable-objects.md",
+      "upstream": "website/src/content/docs/workerd/durable-objects.mdx",
+      "url": "https://alchemy.run/workerd/durable-objects",
+      "lines": 182,
+      "bytes": 6646
+    },
+    {
+      "title": "Dynamic Workers",
+      "description": "Load and run a Worker at runtime from code held as a string on a workerd pool — code a customer uploads or a model writes — and what isolation it does and doesn't give you.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/dynamic-workers",
+      "path": "references/workerd/dynamic-workers.md",
+      "upstream": "website/src/content/docs/workerd/dynamic-workers.mdx",
+      "url": "https://alchemy.run/workerd/dynamic-workers",
+      "lines": 65,
+      "bytes": 2475
+    },
+    {
+      "title": "Fly",
+      "description": "Run a workerd pool on Fly Machines — one App whose Machines cluster over its private IPv6 network, with each Worker's port published with TLS on the App's hostname.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/fly",
+      "path": "references/workerd/fly.md",
+      "upstream": "website/src/content/docs/workerd/fly.mdx",
+      "url": "https://alchemy.run/workerd/fly",
+      "lines": 65,
+      "bytes": 2837
+    },
+    {
+      "title": "GCP",
+      "description": "Run a workerd pool on Google Cloud — Compute Engine VMs behind a passthrough load balancer, or a Cloud Run worker pool with a public front per Worker, with the cluster's state in a Cloud Storage bucket the nodes reach as their service account.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/gcp",
+      "path": "references/workerd/gcp.md",
+      "upstream": "website/src/content/docs/workerd/gcp.mdx",
+      "url": "https://alchemy.run/workerd/gcp",
+      "lines": 89,
+      "bytes": 4540
+    },
+    {
+      "title": "Hetzner",
+      "description": "Run a workerd pool on Hetzner Cloud — Servers running workerd in Docker that cluster over a private Network, with each Worker's port open on the Servers' public addresses.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/hetzner",
+      "path": "references/workerd/hetzner.md",
+      "upstream": "website/src/content/docs/workerd/hetzner.mdx",
+      "url": "https://alchemy.run/workerd/hetzner",
+      "lines": 57,
+      "bytes": 2788
+    },
+    {
+      "title": "workerd",
+      "description": "Build on workerd with Alchemy. Declare Workers, Durable Objects, KV, R2, D1 and Queues in TypeScript, and run them on a workerd cluster you host on Docker, Kubernetes or AWS.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd",
+      "path": "references/workerd/_overview.md",
+      "upstream": "website/src/content/docs/workerd/index.mdx",
+      "url": "https://alchemy.run/workerd",
+      "lines": 118,
+      "bytes": 3936
+    },
+    {
+      "title": "Kubernetes",
+      "description": "Run a workerd pool on Kubernetes — a Deployment of workerd pods and a Service with a port for each Worker, with the cluster's state in a bucket the pods' identity can write.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/kubernetes",
+      "path": "references/workerd/kubernetes.md",
+      "upstream": "website/src/content/docs/workerd/kubernetes.mdx",
+      "url": "https://alchemy.run/workerd/kubernetes",
+      "lines": 86,
+      "bytes": 3754
+    },
+    {
+      "title": "KV",
+      "description": "A KV namespace on a workerd pool is a key-value store kept in Durable Objects — declare it, bind it for reading or writing, and what that makes different from Cloudflare KV.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/kv",
+      "path": "references/workerd/kv.md",
+      "upstream": "website/src/content/docs/workerd/kv.mdx",
+      "url": "https://alchemy.run/workerd/kv",
+      "lines": 70,
+      "bytes": 2521
+    },
+    {
+      "title": "Leaders and durability",
+      "description": "The two promises a workerd cluster makes — one instance runs a Durable Object at a time, and no acknowledged write is lost — and what happens when an instance stops or fails.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/leaders-and-durability",
+      "path": "references/workerd/leaders-and-durability.md",
+      "upstream": "website/src/content/docs/workerd/leaders-and-durability.mdx",
+      "url": "https://alchemy.run/workerd/leaders-and-durability",
+      "lines": 74,
+      "bytes": 4088
+    },
+    {
+      "title": "Workflows",
+      "description": "Run a native Workflow on a workerd pool — a class whose steps are recorded as they finish, with durable sleeps and events, on workerd's own Workflows engine.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/native-workflows",
+      "path": "references/workerd/native-workflows.md",
+      "upstream": "website/src/content/docs/workerd/native-workflows.mdx",
+      "url": "https://alchemy.run/workerd/native-workflows",
+      "lines": 120,
+      "bytes": 4260
+    },
+    {
+      "title": "Networks",
+      "description": "The two ports of a workerd instance — the one that serves a Worker and the one instances reach each other on — and how each platform's pool exposes the first and protects the second.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/networks",
+      "path": "references/workerd/networks.md",
+      "upstream": "website/src/content/docs/workerd/networks.mdx",
+      "url": "https://alchemy.run/workerd/networks",
+      "lines": 66,
+      "bytes": 3239
+    },
+    {
+      "title": "Pools",
+      "description": "A workerd pool is the group of instances that run your Workers — how to declare one, put Workers on it, scale it, split it, and choose the workerd release it runs.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/pools",
+      "path": "references/workerd/pools.md",
+      "upstream": "website/src/content/docs/workerd/pools.mdx",
+      "url": "https://alchemy.run/workerd/pools",
+      "lines": 135,
+      "bytes": 5628
+    },
+    {
+      "title": "Queues",
+      "description": "A queue on a workerd pool delivers messages from Workers that send them to the one Worker that consumes them — declare it, send to it, consume it, and retry what fails.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/queues",
+      "path": "references/workerd/queues.md",
+      "upstream": "website/src/content/docs/workerd/queues.mdx",
+      "url": "https://alchemy.run/workerd/queues",
+      "lines": 117,
+      "bytes": 4168
+    },
+    {
+      "title": "R2",
+      "description": "An R2 bucket on a workerd pool stores each object in the pool's own bucket — declare it, bind it for reading or writing, and what the binding does and doesn't cover.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/r2",
+      "path": "references/workerd/r2.md",
+      "upstream": "website/src/content/docs/workerd/r2.mdx",
+      "url": "https://alchemy.run/workerd/r2",
+      "lines": 81,
+      "bytes": 2693
+    },
+    {
+      "title": "Railway",
+      "description": "Run a workerd pool on a Railway Service — replicas that cluster over the project's private IPv6 network, with each Worker on a generated domain of its own.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/railway",
+      "path": "references/workerd/railway.md",
+      "upstream": "website/src/content/docs/workerd/railway.mdx",
+      "url": "https://alchemy.run/workerd/railway",
+      "lines": 65,
+      "bytes": 3121
+    },
+    {
+      "title": "Rate limiting",
+      "description": "Limit how often a key may call a Worker on a workerd pool, and what counting on each instance means for the limit you set.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/rate-limiting",
+      "path": "references/workerd/rate-limiting.md",
+      "upstream": "website/src/content/docs/workerd/rate-limiting.mdx",
+      "url": "https://alchemy.run/workerd/rate-limiting",
+      "lines": 50,
+      "bytes": 1782
+    },
+    {
+      "title": "Rollouts",
+      "description": "What a deploy does to a running workerd pool — a new image rolled out instance by instance, objects handed over as each one stops, and what both versions must tolerate meanwhile.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/rollouts",
+      "path": "references/workerd/rollouts.md",
+      "upstream": "website/src/content/docs/workerd/rollouts.mdx",
+      "url": "https://alchemy.run/workerd/rollouts",
+      "lines": 81,
+      "bytes": 4348
+    },
+    {
+      "title": "Secret keys and caches",
+      "description": "Sign and encrypt with a key a Worker's code can't read, and cache computed values in an instance's memory.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/secret-keys",
+      "path": "references/workerd/secret-keys.md",
+      "upstream": "website/src/content/docs/workerd/secret-keys.mdx",
+      "url": "https://alchemy.run/workerd/secret-keys",
+      "lines": 59,
+      "bytes": 2336
+    },
+    {
+      "title": "Secrets",
+      "description": "How a secret reaches a Worker on a workerd pool — read with Config, kept out of the node image, and delivered through the platform's own secret store.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/secrets",
+      "path": "references/workerd/secrets.md",
+      "upstream": "website/src/content/docs/workerd/secrets.mdx",
+      "url": "https://alchemy.run/workerd/secrets",
+      "lines": 97,
+      "bytes": 3175
+    },
+    {
+      "title": "Setup",
+      "description": "Install the workerd provider and the provider for the platform you run it on, and get Docker ready to run a workerd cluster on your machine.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/setup",
+      "path": "references/workerd/setup.md",
+      "upstream": "website/src/content/docs/workerd/setup.mdx",
+      "url": "https://alchemy.run/workerd/setup",
+      "lines": 66,
+      "bytes": 2047
+    },
+    {
+      "title": "Tail Workers",
+      "description": "Send a Worker's logs, exceptions and request outcomes to another Worker of the pool, and route its outbound requests through one.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/tail-workers",
+      "path": "references/workerd/tail-workers.md",
+      "upstream": "website/src/content/docs/workerd/tail-workers.mdx",
+      "url": "https://alchemy.run/workerd/tail-workers",
+      "lines": 77,
+      "bytes": 2564
+    },
+    {
+      "title": "Part 1: Your First Cluster",
+      "description": "Run a three-instance workerd cluster on Docker, and deploy a Worker to it.",
+      "area": "workerd",
+      "group": "tutorial",
+      "slug": "workerd/tutorial/part-1",
+      "path": "references/workerd/tutorial/part-1.md",
+      "upstream": "website/src/content/docs/workerd/tutorial/part-1.mdx",
+      "url": "https://alchemy.run/workerd/tutorial/part-1",
+      "lines": 133,
+      "bytes": 4130
+    },
+    {
+      "title": "Part 2: A Room for Each Name",
+      "description": "Give each chat room a Durable Object with its own SQLite database, and call it from the Worker.",
+      "area": "workerd",
+      "group": "tutorial",
+      "slug": "workerd/tutorial/part-2",
+      "path": "references/workerd/tutorial/part-2.md",
+      "upstream": "website/src/content/docs/workerd/tutorial/part-2.mdx",
+      "url": "https://alchemy.run/workerd/tutorial/part-2",
+      "lines": 154,
+      "bytes": 5187
+    },
+    {
+      "title": "What is workerd?",
+      "description": "The concepts behind workerd — instances, clusters, the bucket, leaders, Workers, Durable Objects and the services built on them — and how @alchemy.run/workerd models each of them.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/what-is-workerd",
+      "path": "references/workerd/what-is-workerd.md",
+      "upstream": "website/src/content/docs/workerd/what-is-workerd.mdx",
+      "url": "https://alchemy.run/workerd/what-is-workerd",
+      "lines": 121,
+      "bytes": 7591
+    },
+    {
+      "title": "Workers",
+      "description": "A Worker on a workerd pool is the same two-phase program it is on Cloudflare — declare it with its handler in one file, bind resources with full type safety, and give it a pool to run on.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/workers",
+      "path": "references/workerd/workers.md",
+      "upstream": "website/src/content/docs/workerd/workers.mdx",
+      "url": "https://alchemy.run/workerd/workers",
+      "lines": 232,
+      "bytes": 8434
+    },
+    {
+      "title": "Effect Workflows",
+      "description": "Run durable Effect workflows on a workerd pool — each run is a Durable Object that journals its steps, sleeps without compute, waits for signals, and survives its instance stopping.",
+      "area": "workerd",
+      "group": "",
+      "slug": "workerd/workflows",
+      "path": "references/workerd/workflows.md",
+      "upstream": "website/src/content/docs/workerd/workflows.mdx",
+      "url": "https://alchemy.run/workerd/workflows",
+      "lines": 151,
+      "bytes": 5120
     }
   ]
 }

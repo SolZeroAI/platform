@@ -1,6 +1,6 @@
 <!-- source: https://alchemy.run/cloudflare/networking/tunnel
      upstream: website/src/content/docs/cloudflare/networking/tunnel.mdx
-     alchemy 2.0.0-beta.88 @ 489dac8 -->
+     alchemy 2.0.0-beta.88 @ 51c5efb -->
 
 # Expose private origins with Tunnel
 
