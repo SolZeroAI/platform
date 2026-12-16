@@ -4,6 +4,10 @@ import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { describe, expect, test } from "e2e"
+import { lt } from "drizzle-orm"
+import { drizzle } from "drizzle-orm/postgres-js"
+import postgres from "postgres"
+import { verification } from "../packages/api/src/server/effect/db/schema.pg"
 import * as Effect from "effect/Effect"
 import { copyControlPlane } from "../packages/api/src/cli/d1-to-planetscale-copy"
 import { planPlanetscaleCutoverEdits } from "../packages/api/src/cli/d1-to-planetscale-cutover-diff"
@@ -71,6 +75,42 @@ describe("offline migration contracts", { platforms: ["tools"] }, () => {
         ).toBe(false)
       } finally {
         await rm(directory, { recursive: true, force: true })
+      }
+    })
+  })
+
+  test("Better Auth clears expired OAuth state from Postgres text columns", async () => {
+    await withMigrationDatabases(async ({ url }) => {
+      const client = postgres(url, { max: 1, prepare: false, fetch_types: false })
+      const db = drizzle({ client })
+      const createdAt = new Date("2026-01-01T00:00:00.000Z")
+      const expired = new Date("2026-01-01T00:05:00.000Z")
+      const cutoff = new Date("2026-01-01T00:10:00.000Z")
+      const current = new Date("2026-01-01T00:15:00.000Z")
+
+      try {
+        await db.insert(verification).values(
+          [expired, current].map((expiresAt) => ({
+            id: expiresAt.toISOString(),
+            identifier: expiresAt.toISOString(),
+            value: "fixture",
+            createdAt,
+            updatedAt: createdAt,
+            expiresAt,
+          })),
+        )
+
+        const removed = await db
+          .delete(verification)
+          .where(lt(verification.expiresAt, cutoff))
+          .returning({ expiresAt: verification.expiresAt })
+
+        const remaining = await db.select({ expiresAt: verification.expiresAt }).from(verification)
+
+        expect(removed).toEqual([{ expiresAt: expired.toISOString() }])
+        expect(remaining).toEqual([{ expiresAt: current.toISOString() }])
+      } finally {
+        await client.end({ timeout: 1 })
       }
     })
   })
