@@ -46,7 +46,12 @@ const RepositoryFileLimit = PositiveInt.check(Schema.isLessThanOrEqualTo(500))
 const SearchResultLimit = PositiveInt.check(Schema.isLessThanOrEqualTo(100))
 const GitLogDepth = PositiveInt.check(Schema.isLessThanOrEqualTo(50))
 
-class EmptyToolInput extends Schema.Class<EmptyToolInput>("EmptyToolInput")({}) {}
+// Empty tool arguments must still have an object schema for OpenAI-compatible providers.
+const emptyToolInput = jsonSchema<Record<string, never>>({
+  type: "object",
+  properties: {},
+  additionalProperties: false,
+})
 
 class ReadFileToolInput extends Schema.Class<ReadFileToolInput>("ReadFileToolInput")({
   path: NonEmptyString,
@@ -356,7 +361,7 @@ export function buildIsolateTools(context: IsolateToolContext): ToolSet {
       }),
       git_status: tool({
         description: "Get git status for the attached repository workspace.",
-        inputSchema: inputSchema(EmptyToolInput),
+        inputSchema: emptyToolInput,
         execute: () =>
           runEffectPromise(
             runIsolateTool(
@@ -372,7 +377,7 @@ export function buildIsolateTools(context: IsolateToolContext): ToolSet {
       }),
       git_diff: tool({
         description: "Get changed files from git diff for the attached repository workspace.",
-        inputSchema: inputSchema(EmptyToolInput),
+        inputSchema: emptyToolInput,
         execute: () =>
           runEffectPromise(
             runIsolateTool(
@@ -465,7 +470,7 @@ export function buildIsolateTools(context: IsolateToolContext): ToolSet {
       get_workflow_node_catalog: tool({
         description:
           "Return the workflow node catalog, port definitions, and bundled workflow templates.",
-        inputSchema: inputSchema(EmptyToolInput),
+        inputSchema: emptyToolInput,
         execute: () =>
           runEffectPromise(
             runIsolateTool(
@@ -550,7 +555,7 @@ export function buildIsolateTools(context: IsolateToolContext): ToolSet {
     }),
     list_bot_routines: tool({
       description: "List standing and temporary routines owned by the bot for this session.",
-      inputSchema: inputSchema(EmptyToolInput),
+      inputSchema: emptyToolInput,
       execute: () =>
         runEffectPromise(
           runIsolateTool(

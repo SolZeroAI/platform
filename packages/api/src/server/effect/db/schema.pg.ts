@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm"
 import {
   bigint,
   boolean,
+  customType,
   index,
   integer,
   pgTable,
@@ -9,6 +10,7 @@ import {
   text,
   uniqueIndex,
 } from "drizzle-orm/pg-core"
+import * as Match from "effect/Match"
 import { DEFAULT_ISOLATE_STEP_LIMIT, DEFAULT_SUBAGENT_MODE } from "@solzero/shared"
 
 function unixMs(name: string) {
@@ -477,6 +479,16 @@ export const adminAuditEvents = pgTable(
   ],
 )
 
+// Better Auth passes Date objects, and the migrated auth tables store ISO dates as text.
+const authDateText = customType<{ data: string | Date; driverData: string }>({
+  dataType: () => "text",
+  toDriver: (value) =>
+    Match.value(value).pipe(
+      Match.when(Match.string, (text) => text),
+      Match.orElse((date) => date.toISOString()),
+    ),
+})
+
 export const user = pgTable(
   "user",
   {
@@ -485,8 +497,8 @@ export const user = pgTable(
     email: text("email").notNull(),
     emailVerified: boolean("emailVerified").notNull().default(false),
     image: text("image"),
-    createdAt: text("createdAt").notNull(),
-    updatedAt: text("updatedAt").notNull(),
+    createdAt: authDateText("createdAt").notNull(),
+    updatedAt: authDateText("updatedAt").notNull(),
   },
   (table) => [uniqueIndex("idx_user_email").on(table.email)],
 )
@@ -497,11 +509,11 @@ export const session = pgTable(
     id: text("id").primaryKey().notNull(),
     userId: text("userId").notNull(),
     token: text("token").notNull(),
-    expiresAt: text("expiresAt").notNull(),
+    expiresAt: authDateText("expiresAt").notNull(),
     ipAddress: text("ipAddress"),
     userAgent: text("userAgent"),
-    createdAt: text("createdAt").notNull(),
-    updatedAt: text("updatedAt").notNull(),
+    createdAt: authDateText("createdAt").notNull(),
+    updatedAt: authDateText("updatedAt").notNull(),
   },
   (table) => [
     uniqueIndex("idx_session_token").on(table.token),
@@ -519,12 +531,12 @@ export const account = pgTable(
     accessToken: text("accessToken"),
     refreshToken: text("refreshToken"),
     idToken: text("idToken"),
-    accessTokenExpiresAt: text("accessTokenExpiresAt"),
-    refreshTokenExpiresAt: text("refreshTokenExpiresAt"),
+    accessTokenExpiresAt: authDateText("accessTokenExpiresAt"),
+    refreshTokenExpiresAt: authDateText("refreshTokenExpiresAt"),
     scope: text("scope"),
     password: text("password"),
-    createdAt: text("createdAt").notNull(),
-    updatedAt: text("updatedAt").notNull(),
+    createdAt: authDateText("createdAt").notNull(),
+    updatedAt: authDateText("updatedAt").notNull(),
   },
   (table) => [
     uniqueIndex("idx_account_provider_account").on(table.providerId, table.accountId),
@@ -538,9 +550,9 @@ export const verification = pgTable(
     id: text("id").primaryKey().notNull(),
     identifier: text("identifier").notNull(),
     value: text("value").notNull(),
-    expiresAt: text("expiresAt").notNull(),
-    createdAt: text("createdAt").notNull(),
-    updatedAt: text("updatedAt").notNull(),
+    expiresAt: authDateText("expiresAt").notNull(),
+    createdAt: authDateText("createdAt").notNull(),
+    updatedAt: authDateText("updatedAt").notNull(),
   },
   (table) => [index("idx_verification_identifier").on(table.identifier)],
 )

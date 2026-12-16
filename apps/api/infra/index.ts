@@ -330,7 +330,10 @@ function workflowActionsBinding(workerName: string) {
 }
 
 function dynamicWorkflowBinding(appName: string, stageMetadata: StageMetadata, workerName: string) {
-  return Cloudflare.Workflow(getDynamicWorkflowName(appName, stageMetadata.name), {
+  const workflowName = getDynamicWorkflowName(appName, stageMetadata.name)
+
+  return Cloudflare.Workflow(workflowName, {
+    workflowName,
     className: DYNAMIC_WORKFLOW_CLASS_NAME,
     scriptName: workerName,
   })
