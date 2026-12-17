@@ -45,7 +45,7 @@ Cloud-agent proof follows [Cloud-agent PR artifacts](../../../AGENTS.md#cloud-ag
 
 ## Scope and cleanup
 
-Use only the isolated e2e profile and disposable fixtures. Do not run `infra:deploy:*` or `db:copy-d1-to-planetscale` during verification. Preserve pinned Alchemy, Effect, Wrangler, and provider versions unless the requested fix requires a change. The e2e launcher owns process cleanup; preserve unrelated development stacks. Delete temporary integration fixtures and revoke minted tokens in `finally` blocks.
+Use only the isolated e2e profile and disposable fixtures. Do not run `infra:deploy:*` during verification. Preserve pinned Alchemy, Effect, Wrangler, and provider versions unless the requested fix requires a change. The e2e launcher owns process cleanup; preserve unrelated development stacks. Delete temporary integration fixtures and revoke minted tokens in `finally` blocks.
 
 When e2e stops the app target, the target stops `alchemy dev`, removes the run's labelled Docker containers and images, and removes `.e2e/runs/<UUID>/`. The ordinary core launcher never calls the Cloudflare API. The separate AI Search launcher creates unique owned namespaces, deletes their instances and namespaces, verifies absence, and records ownership receipts. Preserve the replay cache, the shared `default` gateway, and unrelated resources. Runs are local only, so there is no recovery command; after a SIGKILL, stop leftover processes by hand. See `docs/e2e.md` for remote preview limitations.
 
