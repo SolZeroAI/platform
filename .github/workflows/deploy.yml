@@ -33,6 +33,7 @@ jobs:
     environment: ${{ inputs.environment }}
     env:
       S0_CONFIG_PROFILE: ${{ vars.S0_CONFIG_PROFILE }}
+      S0_ALCHEMY_STACK_NAME: ${{ vars.S0_ALCHEMY_STACK_NAME }}
       DATABASE: ${{ vars.DATABASE || 'd1' }}
       APP_DB_MODE: ${{ vars.APP_DB_MODE || 'remote' }}
       PLANETSCALE_ORGANIZATION: ${{ vars.PLANETSCALE_ORGANIZATION }}

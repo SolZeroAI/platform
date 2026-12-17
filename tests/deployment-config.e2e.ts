@@ -200,6 +200,35 @@ describe("deployment configuration contracts", { platforms: ["tools"] }, () => {
     })
   })
 
+  test("stage configuration validates stack identity and infrastructure protection settings", () => {
+    const source = exampleDeploymentConfig()
+
+    const deployment = {
+      ...source.deployment,
+      alchemy: {
+        stackName: "ExampleFork",
+        adoptExistingResources: false,
+        protectResources: true,
+        requireRemotePlanetscale: true,
+      },
+      planetscale: { ...DEFAULT_PLANETSCALE_CONFIG, deletionProtection: true },
+    }
+
+    expect(resolveS0Config({ ...source, deployment }).deployment).toEqual(deployment)
+    let error = ""
+
+    try {
+      resolveS0Config({
+        ...source,
+        deployment: { ...deployment, alchemy: { stackName: "other/stack" } },
+      })
+    } catch (cause) {
+      error = cause instanceof Error ? cause.message : String(cause)
+    }
+
+    expect(error).toContain("stackName")
+  })
+
   test("OpenAPI identity uses the configured runtime brand", async () => {
     const document = OpenApi.fromApi(apiForBrand("Example Fork"))
     expect(document.info.title).toBe("Example Fork Agent API")

@@ -15,6 +15,22 @@
         "webFqdn": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
         "useApiShield": { "type": "boolean" },
         "aiSearchEnabledInDev": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+        "alchemy": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "stackName": { "type": "string" },
+                "adoptExistingResources": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+                "protectResources": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+                "requireRemotePlanetscale": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] }
+              },
+              "required": ["stackName"],
+              "additionalProperties": false
+            },
+            { "type": "null" }
+          ]
+        },
         "planetscale": {
           "anyOf": [
             {
@@ -33,6 +49,7 @@
                     { "type": "null" }
                   ]
                 },
+                "deletionProtection": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
                 "majorVersion": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
               },
               "required": ["clusterSize", "logicalDatabaseName"],

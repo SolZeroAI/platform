@@ -72,6 +72,7 @@ jobs:
     environment: pre
     env:
       S0_CONFIG_PROFILE: ${{ vars.S0_CONFIG_PROFILE }}
+      S0_ALCHEMY_STACK_NAME: ${{ vars.S0_ALCHEMY_STACK_NAME }}
       # Ephemeral previews stay on D1. Paid PlanetScale is for standing pre/prod.
       DATABASE: d1
       APP_DB_MODE: ${{ vars.APP_DB_MODE || 'remote' }}
@@ -214,6 +215,7 @@ jobs:
     environment: pre
     env:
       S0_CONFIG_PROFILE: ${{ vars.S0_CONFIG_PROFILE }}
+      S0_ALCHEMY_STACK_NAME: ${{ vars.S0_ALCHEMY_STACK_NAME }}
       DATABASE: d1
     permissions:
       contents: read
