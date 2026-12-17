@@ -193,6 +193,7 @@ export function s0StackRuntime() {
 
     return {
       appName: s0Config.deployment.appName,
+      alchemy: s0Config.deployment.alchemy,
       brand: s0Config.brand,
       planetscaleConfig: s0Config.deployment.planetscale,
       apiEnv,

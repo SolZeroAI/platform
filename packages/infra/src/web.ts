@@ -36,6 +36,13 @@ export function createWeb(options: CreateWebOptions) {
   const { appName, brand, stageMetadata, deploymentMetadata, repoRoot, dev } = options
   const [primaryDomain, ...domainAliases] = stageMetadata.infra.webDomains
 
+  const {
+    apiObservabilityLogsDestinations: logsDestinations,
+    apiObservabilityTracesDestinations: tracesDestinations,
+    apiObservabilityLogsHeadSamplingRate: logsHeadSamplingRate,
+    apiObservabilityTracesHeadSamplingRate: tracesHeadSamplingRate,
+  } = stageMetadata.infra
+
   const website = {
     name: deployedWebWorkerName(appName, stageMetadata.name),
     rootDir: resolve(repoRoot, "apps/web"),
@@ -45,6 +52,23 @@ export function createWeb(options: CreateWebOptions) {
     },
     observability: {
       enabled: true,
+      ...(logsDestinations.length > 0 && {
+        logs: {
+          enabled: true,
+          destinations: [...logsDestinations],
+          invocationLogs: false,
+          headSamplingRate: logsHeadSamplingRate,
+          persist: true,
+        },
+      }),
+      ...(tracesDestinations.length > 0 && {
+        traces: {
+          enabled: true,
+          destinations: [...tracesDestinations],
+          headSamplingRate: tracesHeadSamplingRate,
+          persist: true,
+        },
+      }),
     },
     ...webDevOptions(dev),
     env: {

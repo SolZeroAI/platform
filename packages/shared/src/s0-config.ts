@@ -55,6 +55,7 @@ export const S0PlanetscaleConfigSchema = Schema.Struct({
       Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(2)),
     ]),
   ),
+  deletionProtection: Schema.optional(Schema.Boolean),
   majorVersion: Schema.optional(Schema.String.check(Schema.isPattern(/^[0-9]+$/))),
 })
 
@@ -77,6 +78,14 @@ export const S0DeploymentConfigSchema = Schema.Struct({
   webFqdn: Schema.optional(Schema.String),
   useApiShield: Schema.Boolean,
   aiSearchEnabledInDev: Schema.optional(Schema.Boolean),
+  alchemy: Schema.optional(
+    Schema.Struct({
+      stackName: Schema.String.check(Schema.isPattern(/^[A-Za-z0-9][A-Za-z0-9_-]*$/)),
+      adoptExistingResources: Schema.optional(Schema.Boolean),
+      protectResources: Schema.optional(Schema.Boolean),
+      requireRemotePlanetscale: Schema.optional(Schema.Boolean),
+    }),
+  ),
   planetscale: Schema.optional(S0PlanetscaleConfigSchema),
   observability: Schema.Struct({
     logsDestinations: Schema.Array(Schema.String),

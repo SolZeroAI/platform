@@ -20,6 +20,30 @@ Run `nub run config:check` and `nub run test:config` before requesting cloud cre
 uses the existing e2e runner against the real config compiler and CLI with owned local fixtures. It
 does not start an app, allocate cloud resources, or replace the full Worker/browser suite.
 
+## Alchemy state and deployment protection
+
+The full-stack entry point uses `S0` by default. For an existing fork, set
+`S0_ALCHEMY_STACK_NAME` to the exact name already recorded in Alchemy. Set it in
+`config/.env` for local plans and in the repository Actions variables for CI.
+
+Set `deployment.alchemy` in the stage profile to confirm the intended stack name and
+optionally control adoption and removal protection. For example:
+
+```jsonc
+"alchemy": {
+  "stackName": "ExampleFork",
+  "adoptExistingResources": false,
+  "protectResources": true,
+  "requireRemotePlanetscale": true
+}
+```
+
+The full-stack entry point rejects a stage profile whose expected stack name differs from
+the selected name. Adoption defaults to enabled. Protection blocks deletion and
+replacement of managed resources in the named stages. The PlanetScale guard requires
+`DATABASE=planetscale` and `APP_DB_MODE=remote`. Ephemeral PR previews can still
+be cleaned up. Split API and web entry points retain their existing stack identities.
+
 ## Product identity
 
 An optional, complete `brand` object configures the browser name and assets:
@@ -137,7 +161,7 @@ Release ownership guards remain in force.
 ```
 
 Supply both cluster size and logical name when overriding. Without this object, the existing `PS_10`
-size and `s0` logical database remain unchanged. Optional fields otherwise retain provider defaults.
+size and `s0` logical database remain unchanged. Set `deletionProtection: true` to enable PlanetScale and Alchemy database deletion protection in standing stages. Ephemeral PR previews remain removable. Optional fields otherwise retain provider defaults.
 Replicas must be zero or at least two. Choose available SKUs and regions for the destination organization;
 validation checks shape, not live availability. Review Alchemy's plan before changing existing databases:
 region, architecture and replica changes can require replacement in the provider.

@@ -1,4 +1,5 @@
 import { resolve } from "node:path"
+import * as Alchemy from "alchemy"
 import * as Output from "alchemy/Output"
 import * as Planetscale from "@alchemy.run/planetscale"
 import * as PlanetscaleLogicalDb from "alchemy-planetscale-logical-db"
@@ -14,14 +15,21 @@ export interface CreatePlanetscaleAppDatabaseInput {
 
 export function createPlanetscaleAppDatabase(input: CreatePlanetscaleAppDatabaseInput) {
   return Effect.gen(function* () {
-    const { logicalDatabaseName, region, ...provisioning } =
+    const { logicalDatabaseName, region, deletionProtection, ...provisioning } =
       input.config ?? DEFAULT_PLANETSCALE_CONFIG
 
-    const database = yield* Planetscale.PostgresDatabase("postgres", {
+    const protect = deletionProtection === true && !input.stageName.startsWith("pre-")
+
+    const databaseResource = Planetscale.PostgresDatabase("postgres", {
       ...provisioning,
+      deletionProtection: deletionProtection === true ? protect : deletionProtection,
       region: region ? { slug: region } : undefined,
       name: `${input.appName}-postgres-${input.stageName}`,
     })
+
+    const database = yield* protect
+      ? databaseResource.pipe(Alchemy.RemovalPolicy.protect())
+      : databaseResource
 
     const adminRole = yield* Planetscale.PostgresRole("postgres-admin", {
       branch: "main",
