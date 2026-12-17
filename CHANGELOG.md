@@ -1,3 +1,25 @@
+## solzero@4.0.0
+
+### Restore Isolate prompts on OpenAI-compatible providers
+
+Isolate agents now send an object schema for tools that take no arguments. This lets providers such as LiteLLM accept requests that include these tools.
+
+### Restore sign-in on PlanetScale
+
+Sign-in now clears expired OAuth state correctly on PlanetScale. Existing authentication data and table types are preserved.
+
+### Restore Workflow execution after deployment
+
+Deployments now bind the API Worker to the registered Cloudflare Workflow so runs can start.
+
+### Configure fork infrastructure from stage profiles
+
+Forks can retain their Alchemy stack identity, choose adoption and resource protection, and enable PlanetScale deletion protection. Configured log and trace destinations also receive Web Worker telemetry.
+
+### Retire the offline deployment transfer tools
+
+The D1-to-PlanetScale copier and offline storage transfer commands have been removed. D1 and PlanetScale deployments continue to use their existing schema migrations.
+
 ## solzero@3.0.1
 
 ### Deploy with Alchemy 2.0.0-beta.85 and Effect 4.1.2
