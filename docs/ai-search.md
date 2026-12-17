@@ -42,7 +42,7 @@ Perform a staged copy before retiring any legacy source:
 1. Export the source configuration from Admin. Keep the original registry, instance, and source
    content intact. Record existing session, bot, and workflow source references.
 2. Pause writes to that source or establish a fixed content snapshot. Export the original R2
-   objects using the storage-transfer procedure in [Migration](migration.md). For a website source,
+   objects from the source bucket. For a website source,
    obtain original documents or an explicit crawler snapshot. Search results and indexed chunks
    are not a complete original-content export.
 3. Inventory filenames, byte lengths, content types, and SHA-256 digests. Resolve filename

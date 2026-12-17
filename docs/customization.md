@@ -152,7 +152,6 @@ Database copy tooling moves relational rows only. Inventory workflow/skill R2 ob
 encrypted values, Durable Object conversation history, active Workflow executions, schedules,
 AI Search sources, and observability destinations separately. Preserve workflow IDs and webhook IDs.
 Do not assume that copying a session index row moves its Durable Object history or running work.
-See [offline migration](migration.md) for transfer tooling and compatibility gates.
 
 Keep the old stack available until data and functional checks pass. A rollback after new database
 writes needs explicit reconciliation; it is not just a previous Worker version.

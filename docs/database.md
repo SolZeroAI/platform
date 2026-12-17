@@ -94,51 +94,6 @@ nub run db:generate:pg
 D1 hand SQL is not applied to postgres. The postgres tree starts at
 `packages/infra/migrations/pg/0000_control_plane.sql`.
 
-## Copy D1 to PlanetScale (one-shot convenience CLI)
-
-This is **not** an online or zero-downtime migration. The operator copies
-control-plane rows once from a D1 dump, then deploys. Production stays on D1
-until cutover. Freeze writes and drain work before the final export. Keep the destination offline
-until independent verification and cutover checks pass.
-
-The first-party path is a typed Effect CLI that reuses the same Drizzle schemas
-and `DATABASE` contract as the app. Control-plane tables only. It does not copy
-Durable Object sqlite, R2, or AI Search.
-
-```sh
-# Export the operator D1 database (sqlite dump or SQL).
-wrangler d1 export <D1_NAME> --output ./d1-export.sql --remote
-
-# Supply DATABASE_URL securely through the environment, not command-line arguments.
-# Default: plan only, bounded reads, no destination writes.
-nub run db:copy-d1-to-planetscale -- --source-sqlite ./d1-export.sql
-
-# Write the copy. Deploy yourself after it succeeds.
-nub run db:copy-d1-to-planetscale -- --apply --source-writes-frozen --source-sqlite ./d1-export.sql
-
-# Independently re-read all keys, counts and checksums.
-nub run db:copy-d1-to-planetscale -- --verify-only --source-sqlite ./d1-export.sql
-```
-
-After copy succeeds, set process env `DATABASE=planetscale` before the next
-deploy. Missing or empty `DATABASE` stays `d1`. Do not add a second engine
-field to jsonc. For remote PlanetScale also set `PLANETSCALE_SERVICE_TOKEN_ID`,
-`PLANETSCALE_SERVICE_TOKEN`, and `PLANETSCALE_ORGANIZATION`. The dry-run prints
-that jsonc and env diff. It never rewrites the live jsonc and never deploys.
-
-`--apply` verifies inside a serializable transaction, then re-reads after commit. Reports contain actual
-counts and checksums, not row data or secret values. `--batch-size` is bounded to 1–500 rows. Unknown
-source tables/columns, unrelated destination rows, duplicate built-ins and changed destination seeds
-fail closed. Missing tables in older sources are listed explicitly and must have no destination rows.
-Only the untouched canonical PR skill seed can be reconciled to its legacy identity; existing IDs and
-preferences remain intact. Conflicting rows require a fresh destination or explicit `--overwrite`.
-
-The selected profile determines the default prod JSONC path; use `--config` for a different stage.
-Printed cutover diffs omit secret values and unrelated assignments. Optional `--patch-out` files are
-created exclusively with mode 0600 and never rewrite deployment files. See [offline migration](migration.md)
-for portable-state transfers, source inventory requirements and rollback limits. Relational copy alone
-is not a cutover gate.
-
 ## What does not change
 
 - Durable Object sqlite for session messages, events, and artifacts

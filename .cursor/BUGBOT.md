@@ -81,11 +81,6 @@ Schema SQL lives in `SCHEMA_SQL` in `packages/api/src/server/background/session/
 D1 holds auth users, sessions, accounts, the session index, workflows, bots, secrets metadata, and the MCP registry.
 A second database must not move chat.
 
-When a copy CLI exists as `nub run db:copy-d1-to-planetscale`, dry-run is the default.
-That CLI must not rewrite live stage jsonc such as `config/prod.config.jsonc`.
-That CLI must not call `infra:deploy:*`.
-`.agents/skills/verify-solzero/SKILL.md` mentions the CLI and forbids running it during verification.
-
 ### Better Auth
 
 Stay on better-auth.
@@ -203,7 +198,7 @@ Local logs go to the console logger.
 Deployed pre and prod export through Cloudflare Worker Observability destinations in `stageMetadata.infra`.
 
 verify-solzero is not a place to hide product failures.
-Do not run `nub run infra:deploy:*` or `db:copy-d1-to-planetscale` from that skill during verification.
+Do not run `nub run infra:deploy:*` from that skill during verification.
 
 ## Flag these
 

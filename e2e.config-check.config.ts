@@ -4,8 +4,7 @@ export default {
   projectId: "solzero-config",
   tests: [
     "tests/deployment-config.e2e.ts",
-    "tests/migration.e2e.ts",
-    "tests/storage-transfer.e2e.ts",
+    "tests/postgres-auth.e2e.ts",
     "tests/api-routing.e2e.ts",
     "tests/ai-search-contracts.e2e.ts",
   ],

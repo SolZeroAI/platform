@@ -29,7 +29,6 @@ import * as Schema from "effect/Schema"
 import { decodeJson, parseJson, parseJsonArray, stringifyJson } from "../../lib/json"
 import { toError } from "../../lib/effect-errors"
 import { SessionRepository } from "./repository"
-import { durableMigration } from "../../../migration/durable-state"
 import { projectSubagentSessionEvent } from "../isolate/agent/subagent-event-projection"
 import type { MessageRow, ParticipantRow, RuntimeActivityRow, SessionRow } from "./types"
 import { type SessionWebSocketManager } from "./websocket-manager"
@@ -242,19 +241,6 @@ export class SessionDO extends DurableObject<Env> {
     const url = new URL(request.url)
 
     return this.routeRequest(request, url)
-  }
-
-  /** Privileged binding RPC for an opt-in operator Worker; intentionally absent from HTTP routing. */
-  migrationState(request: unknown): Promise<unknown> {
-    this.ensureInitialized()
-
-    const busy = this.sql
-      .exec<{ count: number }>(
-        "SELECT count(*) AS count FROM messages WHERE status IN ('pending', 'processing', 'running')",
-      )
-      .one().count
-
-    return durableMigration(this.ctx, request, { empty: !this.getSession(), quiescent: busy === 0 })
   }
 
   async persistIsolateSubagentToolEvent(
