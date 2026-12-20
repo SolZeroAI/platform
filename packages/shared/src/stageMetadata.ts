@@ -494,6 +494,11 @@ export function stageDefaultsToAlchemyDev(stage: string): boolean {
   })
 }
 
+/** Ephemeral PR preview stages use the `pre-` prefix. Standing `pre` is not included. */
+export function stageIsEphemeralPreview(stage: string): boolean {
+  return stage.startsWith("pre-")
+}
+
 export function getStageMetadataFromStr(
   stageStr: string,
   config: StageInfraConfig = EMPTY_STAGE_INFRA_CONFIG,
