@@ -27,13 +27,11 @@ export interface SessionRuntimeCapabilities {
   supportsRepoWorkspace: boolean
 }
 
-// User info for commit attribution
 export interface GitUser {
   name: string
   email: string
 }
 
-// Attachment to a message
 export interface Attachment {
   type: "file" | "image" | "url"
   name: string
@@ -56,7 +54,6 @@ export interface SessionArtifactMetadata {
   prNumber?: number
 }
 
-// Pull request info
 export interface PullRequest {
   number: number
   title: string
@@ -152,7 +149,6 @@ export type {
   SessionState,
 } from "./session-events"
 
-// Repository types for GitHub repositories visible to a user
 export interface InstallationRepository {
   id: number
   owner: string

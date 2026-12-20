@@ -2,10 +2,6 @@ import { parseJson, stringifyJson } from "@solzero/shared"
 import * as Option from "effect/Option"
 import * as Schema from "effect/Schema"
 
-// Centralized JSON boundary helpers. Importing these keeps `JSON.parse`/`JSON.stringify`
-// and try/catch out of caller modules without forcing those modules to depend on `effect`
-// directly (which would otherwise activate the Effect-file lint rules across them).
-
 export { parseJson, stringifyJson }
 
 const decodeRecordOption = Schema.decodeUnknownOption(
