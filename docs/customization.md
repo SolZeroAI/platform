@@ -172,10 +172,10 @@ New account credentials do not transfer old resource identities. Plan separate s
 destination-write access. Select the new zone and exact web/API hosts before changing deployment
 profiles, auth callbacks, GitHub webhook URLs, Slack callbacks, or external workflow webhooks.
 
-Database copy tooling moves relational rows only. Inventory workflow/skill R2 objects, persistent KV,
+A database flavor change does not move Durable Object sqlite, R2, KV, or AI Search. Inventory workflow/skill R2 objects, persistent KV,
 encrypted values, Durable Object conversation history, active Workflow executions, schedules,
 AI Search sources, and observability destinations separately. Preserve workflow IDs and webhook IDs.
-Do not assume that copying a session index row moves its Durable Object history or running work.
+Do not assume that moving a session index row moves its Durable Object history or running work.
 
 Keep the old stack available until data and functional checks pass. A rollback after new database
 writes needs explicit reconciliation; it is not just a previous Worker version.
