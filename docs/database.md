@@ -99,4 +99,4 @@ D1 hand SQL is not applied to postgres. The postgres tree starts at
 - Durable Object sqlite for session messages, events, and artifacts
 - R2 buckets
 - Cloudflare AI Search
-- Alchemy `2.0.0-beta.85`, Effect `4.1.7`, wrangler `4.149.0`, and better-auth `1.7.7`
+- Alchemy `2.0.0-beta.88`, Effect `4.2.1`, wrangler `4.156.1`, and better-auth `1.7.7`

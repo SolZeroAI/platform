@@ -45,8 +45,8 @@ function requiredServiceToken(name: (typeof PLANETSCALE_REMOTE_SERVICE_TOKEN_ENV
 }
 
 /**
- * alchemy.new supplies service-token names. Alchemy 2.0.0-beta.85 AuthProvider
- * still reads PLANETSCALE_API_TOKEN_*. Copy only when the Alchemy names are empty.
+ * alchemy.new supplies service-token names. Alchemy AuthProvider still reads
+ * PLANETSCALE_API_TOKEN_*. Copy only when the Alchemy names are empty.
  */
 export function bindPlanetscaleAlchemyAuthFromServiceTokens() {
   const tokenId = requiredServiceToken(PLANETSCALE_SERVICE_TOKEN_ID_ENV)
