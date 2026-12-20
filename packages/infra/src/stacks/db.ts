@@ -4,7 +4,11 @@ import * as Output from "alchemy/Output"
 import * as Planetscale from "@alchemy.run/planetscale"
 import * as PlanetscaleLogicalDb from "alchemy-planetscale-logical-db"
 import * as Effect from "effect/Effect"
-import { DEFAULT_PLANETSCALE_CONFIG, type S0PlanetscaleConfig } from "@solzero/shared"
+import {
+  DEFAULT_PLANETSCALE_CONFIG,
+  stageIsEphemeralPreview,
+  type S0PlanetscaleConfig,
+} from "@solzero/shared"
 import { INFRA_DIR } from "./runtime"
 
 export interface CreatePlanetscaleAppDatabaseInput {
@@ -18,7 +22,7 @@ export function createPlanetscaleAppDatabase(input: CreatePlanetscaleAppDatabase
     const { logicalDatabaseName, region, deletionProtection, ...provisioning } =
       input.config ?? DEFAULT_PLANETSCALE_CONFIG
 
-    const protect = deletionProtection === true && !input.stageName.startsWith("pre-")
+    const protect = deletionProtection === true && !stageIsEphemeralPreview(input.stageName)
 
     const databaseResource = Planetscale.PostgresDatabase("postgres", {
       ...provisioning,
