@@ -762,7 +762,7 @@ export const getLinkedProviderAccountIdForUser = Effect.fn(
   )
 })
 
-export function normalizeUserId(value: string): string {
+function normalizeUserId(value: string): string {
   const normalized = value
     .trim()
     .replace(/^\/+|\/+$/g, "")

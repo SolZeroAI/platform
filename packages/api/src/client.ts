@@ -21,7 +21,7 @@ function applyControlPlaneHeaders(
   return nextRequest
 }
 
-export function controlPlaneAuthClient(options: { bearerToken?: string | Redacted.Redacted }) {
+function controlPlaneAuthClient(options: { bearerToken?: string | Redacted.Redacted }) {
   return HttpApiMiddleware.layerClient(ControlPlaneAuth, ({ request, next }) =>
     next(applyControlPlaneHeaders(request, options)),
   )
