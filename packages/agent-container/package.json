@@ -9,17 +9,17 @@
     "typecheck": "tsrs --noEmit"
   },
   "dependencies": {
-    "@ai-sdk/harness": "1.0.41",
-    "@ai-sdk/harness-claude-code": "1.0.42",
-    "@ai-sdk/harness-codex": "1.0.43",
-    "@ai-sdk/harness-opencode": "1.0.42",
-    "@ai-sdk/provider-utils": "5.0.12",
-    "@modelcontextprotocol/sdk": "1.32.0",
+    "@ai-sdk/harness": "1.0.211",
+    "@ai-sdk/harness-claude-code": "1.0.215",
+    "@ai-sdk/harness-codex": "1.0.213",
+    "@ai-sdk/harness-opencode": "1.0.214",
+    "@ai-sdk/provider-utils": "5.0.96",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "effect": "4.2.1"
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
-    "tsrs": "7.1.0-beta.tsrs7",
-    "typescript": "^7.0.2"
+    "@types/node": "24.19.5",
+    "tsrs": "7.1.0-rc.5",
+    "typescript": "7.1.2"
   }
 }

@@ -39,17 +39,17 @@
     "@solzero/shared": "workspace:*",
     "alchemy": "2.0.0-beta.88",
     "alchemy-planetscale-logical-db": "2.2.0",
-    "dotenv": "^17.4.2",
+    "dotenv": "17.4.2",
     "effect": "4.2.1",
-    "jsonc-parser": "^3.3.1"
+    "jsonc-parser": "3.3.1"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260702.1",
-    "@types/node": "24.19.2",
+    "@cloudflare/workers-types": "4.20260702.1",
+    "@types/node": "24.19.5",
     "drizzle-kit": "1.0.0-rc.5-ab785fc",
     "oxlint": "1.96.0",
-    "tsrs": "7.1.0-beta.tsrs7",
-    "tsx": "^4.23.13",
-    "typescript": "^7.0.2"
+    "tsrs": "7.1.0-rc.5",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
   }
 }
