@@ -103,7 +103,7 @@
     "oxlint-plugin-solzero": "^0.1.0",
     "postgres": "3.4.9",
     "semver": "7.8.6",
-    "tegami": "1.5.0",
+    "tegami": "1.6.0",
     "tsrs": "7.1.0-beta.tsrs7",
     "tsx": "^4.23.13",
     "turbo": "2.11.10",
