@@ -9,7 +9,7 @@
     "typecheck": "tsrs --noEmit"
   },
   "dependencies": {
-    "@ai-sdk/harness": "1.0.41",
+    "@ai-sdk/harness": "2.0.12",
     "@ai-sdk/harness-claude-code": "1.0.42",
     "@ai-sdk/harness-codex": "1.0.43",
     "@ai-sdk/harness-opencode": "1.0.42",
