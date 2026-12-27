@@ -1,4 +1,4 @@
-import { Predicate, Schema } from "effect"
+import { Schema } from "effect"
 
 export class UnauthorizedError extends Schema.TaggedError<UnauthorizedError>()(
   "UnauthorizedError",
@@ -6,11 +6,7 @@ export class UnauthorizedError extends Schema.TaggedError<UnauthorizedError>()(
     message: Schema.String,
   },
   { httpApiStatus: 401 },
-) {
-  static is(value: unknown): value is UnauthorizedError {
-    return Predicate.isTagged(value, "UnauthorizedError")
-  }
-}
+) {}
 
 export class ForbiddenError extends Schema.TaggedError<ForbiddenError>()(
   "ForbiddenError",
