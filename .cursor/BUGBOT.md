@@ -161,20 +161,18 @@ Neither job is a Cloudflare deploy.
 
 `solzero/no-colocated-tests` comes from the shared `oxlint-plugin-solzero` package.
 `*.test.*` and `*.spec.*` must live under `test`, `tests`, or `__tests__`.
-AGENTS.md puts web tests under `apps/web/tests`.
-Cross-package suites live under root `tests/<suite>`.
-Current suites are `tests/integration`, `tests/infra`, `tests/workflows`, `tests/api`, and `tests/e2e`.
+AGENTS.md stores executable tests at `tests/**/*.e2e.ts`. Helpers belong in `tests/support`.
 
 ### Stack versions
 
 Master uses Cloudflare Workers, Durable Objects, D1, KV, and R2.
 Pinned versions on this master:
 
-- Effect `4.0.0-beta.107`
-- Alchemy `2.0.0-beta.74`
-- better-auth `1.6.24`
-- wrangler `4.143.0`
-- drizzle-orm `1.0.0-rc.5-ab785fc` as a D1 query adapter only
+- Effect `4.2.1`
+- Alchemy `2.0.0-beta.88`
+- better-auth `1.7.7`
+- wrangler `4.156.1`
+- drizzle-orm `1.0.0-rc.5-ab785fc` as the D1 and PlanetScale query adapter
 
 There is no Clerk.
 Do not recommend Clerk.
@@ -223,8 +221,6 @@ When a PR moves chat out of Durable Object sqlite, flag it.
 When numbered D1 migrations are broken or untested, flag it.
 When Durable Object sqlite schema changes without a matching apply story in `SCHEMA_SQL` or `initSchema`, flag it.
 Do not flag SessionDO `initSchema` as a D1 apply-on-read gap.
-When the copy CLI rewrites `config/prod.config.jsonc`, flag it.
-When the copy CLI calls `infra:deploy:*`, flag it.
 
 ### Secrets and deploy
 

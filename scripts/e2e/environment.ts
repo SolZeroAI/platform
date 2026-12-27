@@ -85,7 +85,7 @@ export const appEnvironment = Object.fromEntries(
 
     if (value === undefined) return false
 
-    // e2e 0.21 forks each worker with these variables after the runner has
+    // e2e forks each worker with these variables after the runner has
     // digested the config. The worker re-imports this module, and the command
     // env key set is part of that digest, so a worker-only key fails the run
     // with CONFIG_NOT_DETERMINISTIC before any test starts.
