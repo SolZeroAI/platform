@@ -4,7 +4,6 @@ Load this reference when implementing, changing, or reviewing Workflow Node beha
 
 ## File Map
 
-- `CONTEXT.md`: domain language for **Workflow**, **Workflow Node**, **Workflow Run**, **Workflow Lifecycle**, and **Workflow Artifact**.
 - `packages/shared/src/workflow-nodes.ts`: canonical node type list, catalog metadata, ports, default options, type guards, option validation, and template-reference validation.
 - `packages/shared/src/workflows.ts`: manifest shape, draft normalization, validation entrypoints, execution ordering.
 - `packages/api/src/server/background/workflows/actions.ts`: thin RPC-facing executor. It should delegate node execution through the registry and retain run completion/event RPC methods.
@@ -16,7 +15,7 @@ Load this reference when implementing, changing, or reviewing Workflow Node beha
 - `packages/api/src/server/background/workflows/nodes/notification.ts`: `slack-notification` and `email-notification` Adapter.
 - `packages/api/src/server/background/workflows/nodes/storage.ts`: R2, KV, and secret storage Adapter.
 - `packages/api/src/server/background/workflows/compiler.ts`: generated workflow runtime, inline logic nodes, redaction, and calls into `WorkflowActionExecutor`.
-- `tests/workflows/`: focused tests for shared metadata, compiler behavior, Adapters, registry, lifecycle, and executor regressions.
+- `tests/workflows.e2e.ts`: live manifest save, execution, persisted output, and run events.
 
 ## Category Routing
 
@@ -66,7 +65,7 @@ When adding a node type, update:
 3. `getWorkflowNodeDefaultOptions(...)`
 4. `validateWorkflowNodeOptions(...)` only when options have real portability or authoring invariants
 5. `validateWorkflowNodeTemplateReferences(...)` only when new templated option fields are introduced
-6. Tests in `tests/workflows.e2e.ts` or `tests/workflows.e2e.ts`
+6. Tests in `tests/workflows.e2e.ts`
 
 Port ids are part of the authored graph contract. Keep names stable and simple.
 
@@ -85,13 +84,7 @@ For action nodes:
 
 ## Test Checklist
 
-Add focused tests before relying on broad executor coverage:
-
-- Direct Adapter tests for success, failure modes, templating, auth/identity, and provider request shape.
-- Registry tests when category routing changes.
-- Shared node tests for catalog defaults and option validation.
-- Compiler tests for logic nodes, ordering, inline behavior, redaction, or generated runtime changes.
-- Execute the node in `tests/workflows.e2e.ts` through the live Worker and assert its persisted output; a catalog-only check is insufficient.
+Add a flow to `tests/workflows.e2e.ts` that saves a manifest using the node, executes it through the real Worker, and asserts its output, storage artifact, and run events. A catalog-only check is insufficient. Keep executable tests under `tests/**/*.e2e.ts`.
 
 Always finish with:
 
