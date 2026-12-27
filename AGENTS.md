@@ -78,7 +78,7 @@ A cloud-agent pull request that changes user-visible behavior must attach proof.
 ## Security and observability
 
 - Generate authentication signing secrets at runtime or load them from private dotenv/CI bindings. Never commit static credential values, including test fixtures and fallback values.
-- Use Effect logs, spans, and request telemetry for server-side observability. Prefer the existing request-scoped logger, `RequestEffectLogger`, or `createApiRequestObserver(...)` for internal/background paths instead of raw `console.*` logging.
+- Use Effect logs, spans, and request telemetry for server-side observability. Prefer the existing request-scoped logger, `EffectRequestLogger`, or `createApiRequestObserver(...)` for internal/background paths instead of raw `console.*` logging.
 - Cloudflare Worker Observability is the pre/prod collection path for logs and traces. Keep route instrumentation in Effect logs/spans and do not add ad hoc local-only debug endpoints.
 - Local development writes Effect logs through the configured console logger. Deployed pre/prod Workers export logs and traces through the Cloudflare Observability destinations configured in stage metadata.
 - For local debugging, run `nub run dev`, trigger the behavior you are investigating, and inspect the Worker console output before concluding a request emitted no logs. Deployed stages export through Cloudflare Worker Observability destinations configured in `stageMetadata.infra`.

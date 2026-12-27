@@ -9,9 +9,6 @@ Each release creates an immutable `vX.Y.Z` Git tag and a GitHub Release with the
 
 ## Version policy
 
-The first Tegami-managed release is `v1.5.0`. The release setup adopts `1.4.4` as the previous
-product version. Its pending minor entry prepares `v1.5.0`.
-
 Follow Semantic Versioning. Compatible fixes increment the patch number. Compatible features
 increment the minor number. Breaking changes increment the major number.
 
