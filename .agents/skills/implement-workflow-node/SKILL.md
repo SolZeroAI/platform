@@ -9,9 +9,8 @@ Use this skill when implementing or reviewing a new **Workflow Node** in this re
 
 ## Start Here
 
-1. Read `CONTEXT.md` for domain terms, especially **Workflow**, **Workflow Node**, and **Workflow Run**.
-2. Read `references/node-architecture.md` for the current file map and Adapter pattern.
-3. Inspect the closest existing node category before editing:
+1. Read `references/node-architecture.md` for the current file map and Adapter pattern.
+2. Inspect the closest existing node category before editing:
    - Runtime action Adapter: `packages/api/src/server/background/workflows/nodes/*.ts`
    - Shared catalog/options: `packages/shared/src/workflow-nodes.ts`
    - Inline logic execution: `packages/api/src/server/background/workflows/compiler.ts`
