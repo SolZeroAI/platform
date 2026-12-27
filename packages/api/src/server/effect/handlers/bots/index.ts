@@ -151,5 +151,3 @@ export function completeRoutine({ params }: { params: BotRoutineParams }) {
     }),
   )
 }
-
-export { BotNotFoundError, BotRoutineNotFoundError }

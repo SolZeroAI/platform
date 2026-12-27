@@ -136,10 +136,6 @@ export interface RuntimeActivityEvent {
   durationSincePreviousMs: number | null
 }
 
-export interface RuntimeActivityResponse {
-  activity: RuntimeActivityEvent[]
-}
-
 export type {
   ClientMessage,
   ParticipantPresence,
@@ -305,10 +301,3 @@ export interface WorkflowCallbackContext {
 }
 
 export type SessionCallbackContext = SlackCallbackContext | WorkflowCallbackContext
-
-export interface UpdateSessionToolsRequest {
-  tools?: SessionToolSpec[]
-  customMcpServers?: OpenCodeMcpServers
-  isolateStepLimit?: number
-  subagents?: SubagentMode
-}
