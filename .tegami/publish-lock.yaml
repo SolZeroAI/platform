@@ -1,13 +1,25 @@
 core:changelogs:
-  - content: "---\npackages:\n  release:solzero:\n    type: patch\n---\n\n## Deploy with Alchemy 2.0.0-beta.85 and Effect 4.1.2\n\nDeploys use Alchemy 2.0.0-beta.85 with its `@alchemy.run/cloudflare` and `@alchemy.run/planetscale` provider packages, and Effect 4.1.2.\n"
-    filename: 2026-11-07-alchemy-effect-bump.md
+  - content: "---\npackages:\n  release:solzero:\n    type: patch\n---\n\n## Restore Isolate prompts on OpenAI-compatible providers\n\nIsolate agents now send an object schema for tools that take no arguments. This lets providers such as LiteLLM accept requests that include these tools.\n"
+    filename: 2026-12-16-isolate-tool-schema.md
     v: 0.0.0
-  - content: "---\npackages:\n  release:solzero:\n    type: patch\n---\n\n## Deploy a published SolZero package\n\nDeploying SolZero from the alchemy.new registry no longer fails while loading the API stack. The published package keeps the Alchemy Cloudflare libraries that the deployment loads.\n"
-    filename: 2026-11-13-deploy-published-package.md
+  - content: "---\npackages:\n  release:solzero:\n    type: patch\n---\n\n## Restore sign-in on PlanetScale\n\nSign-in now clears expired OAuth state correctly on PlanetScale. Existing authentication data and table types are preserved.\n"
+    filename: 2026-12-16-planetscale-sign-in.md
+    v: 0.0.0
+  - content: "---\npackages:\n  release:solzero:\n    type: patch\n---\n\n## Restore Workflow execution after deployment\n\nDeployments now bind the API Worker to the registered Cloudflare Workflow so runs can start.\n"
+    filename: 2026-12-16-workflow-binding.md
+    v: 0.0.0
+  - content: "---\npackages:\n  release:solzero:\n    type: minor\n---\n\n## Configure fork infrastructure from stage profiles\n\nForks can retain their Alchemy stack identity, choose adoption and resource protection, and enable PlanetScale deletion protection. Configured log and trace destinations also receive Web Worker telemetry.\n"
+    filename: 2026-12-17-configure-fork-infrastructure.md
+    v: 0.0.0
+  - content: "---\npackages:\n  release:solzero:\n    type: major\n---\n\n## Retire the offline deployment transfer tools\n\nThe D1-to-PlanetScale copier and offline storage transfer commands have been removed. D1 and PlanetScale deployments continue to use their existing schema migrations.\n"
+    filename: 2026-12-17-retire-offline-data-transfer.md
     v: 0.0.0
 core:packages:
   - changelogIds:
-      - 2026-11-07-alchemy-effect-bump.md
-      - 2026-11-13-deploy-published-package.md
+      - 2026-12-16-isolate-tool-schema.md
+      - 2026-12-16-planetscale-sign-in.md
+      - 2026-12-16-workflow-binding.md
+      - 2026-12-17-configure-fork-infrastructure.md
+      - 2026-12-17-retire-offline-data-transfer.md
     id: release:solzero
     updated: true
