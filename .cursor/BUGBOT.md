@@ -168,7 +168,7 @@ AGENTS.md stores executable tests at `tests/**/*.e2e.ts`. Helpers belong in `tes
 Master uses Cloudflare Workers, Durable Objects, D1, KV, and R2.
 Pinned versions on this master:
 
-- Effect `4.2.1`
+- Effect `4.2.2`
 - Alchemy `2.0.0-beta.88`
 - better-auth `1.7.7`
 - wrangler `4.156.1`
