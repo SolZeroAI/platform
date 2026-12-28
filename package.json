@@ -98,7 +98,7 @@
     "jsonc-parser": "^3.3.1",
     "lefthook": "^2.3.3",
     "miniflare": "5.20261101.0-beta",
-    "oxfmt": "0.83.0",
+    "oxfmt": "0.84.0",
     "oxlint": "1.96.0",
     "oxlint-plugin-solzero": "^0.1.0",
     "postgres": "3.4.9",
